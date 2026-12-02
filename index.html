@@ -38,7 +38,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     .gw-card {
@@ -347,9 +347,39 @@
           <input type="text" id="gw-reg-store" placeholder="Contoh: Warung Bu Siti Harapan Baru" class="gw-input" />
         </div>
 
-        <div id="gw-reg-vehicle-wrap" class="hidden">
-          <label for="gw-reg-vehicle" class="block text-xs font-bold text-slate-700 mb-1">Plat Nomor &amp; Jenis Motor</label>
-          <input type="text" id="gw-reg-vehicle" placeholder="Contoh: B 4123 KWB - Honda Beat" class="gw-input" />
+        <div id="gw-reg-vehicle-wrap" class="hidden space-y-3">
+          <div>
+            <label for="gw-reg-vehicle" class="block text-xs font-bold text-slate-700 mb-1">Plat Nomor &amp; Jenis Motor</label>
+            <input type="text" id="gw-reg-vehicle" placeholder="Contoh: B 4123 KWB - Honda Beat" class="gw-input" />
+          </div>
+
+          <div class="rounded-2xl bg-white border border-emerald-200 p-3 space-y-2.5">
+            <div class="text-xs font-extrabold text-emerald-800 flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+              <span>Verifikasi Identitas &amp; Kendaraan Mitra</span>
+            </div>
+
+            <div>
+              <label for="gw-reg-driver-face-input" class="block text-xs font-bold text-slate-700 mb-1">Upload Foto Wajah Driver *</label>
+              <input type="file" id="gw-reg-driver-face-input" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-900 hover:file:bg-emerald-200" />
+              <div id="gw-reg-driver-face-preview-wrap" class="hidden mt-2 flex items-center gap-2.5 bg-emerald-50/70 p-2 rounded-xl border border-emerald-200">
+                <img id="gw-reg-driver-face-preview" src="" alt="Preview Foto Wajah Driver" class="w-16 h-16 rounded-xl object-cover border border-emerald-300 shrink-0" />
+                <div class="text-[11px] text-emerald-900 font-semibold">Foto wajah driver siap diunggah.</div>
+              </div>
+            </div>
+
+            <div>
+              <label for="gw-reg-driver-plate-input" class="block text-xs font-bold text-slate-700 mb-1">Upload Foto Motor (Terlihat Plat Nomor Kendaraan) *</label>
+              <input type="file" id="gw-reg-driver-plate-input" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-100 file:text-sky-900 hover:file:bg-sky-200" />
+              <div id="gw-reg-driver-plate-preview-wrap" class="hidden mt-2 flex items-center gap-2.5 bg-sky-50/70 p-2 rounded-xl border border-sky-200">
+                <img id="gw-reg-driver-plate-preview" src="" alt="Preview Foto Motor & Plat Nomor" class="w-20 h-16 rounded-xl object-cover border border-sky-300 shrink-0" />
+                <div class="text-[11px] text-sky-900 font-semibold">Foto motor dengan plat nomor terlihat siap diunggah.</div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div>
@@ -386,7 +416,7 @@
         </button>
       </div>
 
-      <!-- Customer Tab 1: Beranda (Pesan Ojek, Kuliner, Upload Foto Toko) -->
+      <!-- Customer Tab 1: Beranda -->
       <div id="gw-cust-tab-beranda" class="space-y-3">
         <div class="gw-card p-4 space-y-3.5">
           <div class="flex items-start justify-between gap-2">
@@ -613,18 +643,40 @@
 
     <!-- ==================== DRIVER PORTAL ==================== -->
     <section id="gw-driver-portal" class="hidden space-y-3">
-      <div class="gw-card p-3.5 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="text-xs font-bold text-emerald-700">Portal Mitra Driver Ojek</div>
-          <div class="font-extrabold text-slate-900 text-base truncate" id="gw-drv-greeting">Halo Mitra Driver</div>
+      <div class="gw-card p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-emerald-700">Portal Mitra Driver Ojek</div>
+            <div class="font-extrabold text-slate-900 text-base truncate" id="gw-drv-greeting">Halo Mitra Driver</div>
+            <div class="text-[11px] text-slate-500 truncate" id="gw-drv-vehicle-label">Kendaraan Mitra</div>
+          </div>
+          <button type="button" data-back-home="driver" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+            <span>Back ke Beranda</span>
+          </button>
         </div>
-        <button type="button" data-back-home="driver" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
-          </svg>
-          <span>Back ke Beranda</span>
-        </button>
+
+        <!-- Driver ON / OFF Status Switcher -->
+        <div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+              <span id="gw-drv-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span id="gw-drv-status-text">Status: ON (Sedang Aktif)</span>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-0.5" id="gw-drv-status-hint">Siap menerima order masuk warga</div>
+          </div>
+          <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white border border-slate-200 shrink-0">
+            <button type="button" id="gw-drv-btn-on" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-xs transition">
+              ON
+            </button>
+            <button type="button" id="gw-drv-btn-off" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+              OFF
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Driver Tab 1: Order Masuk -->
@@ -634,11 +686,37 @@
             <h2 class="font-extrabold text-slate-900 text-base">Order Masuk &amp; Aktif</h2>
             <span class="text-xs font-bold text-emerald-700" id="gw-drv-balance">Saldo: Rp0</span>
           </div>
+          <div id="gw-drv-off-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+            <span class="font-extrabold">Anda sedang OFF (Tidak Aktif).</span> Order baru dijeda sementara. Tekan tombol <span class="font-bold">ON</span> di atas untuk mulai menerima order baru.
+          </div>
           <div id="gw-drv-orders-list" class="space-y-3"></div>
         </div>
       </div>
 
-      <!-- Driver Tab 2: Setor Tunai -->
+      <!-- Driver Tab 2: Pendapatan & Status Transfer Master Admin -->
+      <div id="gw-drv-tab-pendapatan" class="hidden space-y-3">
+        <div class="gw-card p-4 space-y-3">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">Pendapatan Driver &amp; Status Transfer</h2>
+            <p class="text-xs text-slate-500">Pantau pendapatan yang <span class="font-bold text-amber-700">BELUM DITRANSFER</span> maupun yang sudah <span class="font-bold text-emerald-700">SOLVED</span> beserta bukti transfer Master Admin</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+              <div class="text-[11px] font-bold text-amber-800">Belum Ditransfer</div>
+              <div id="gw-drv-earn-pending" class="text-base font-extrabold text-amber-900 mt-0.5">Rp0</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+              <div class="text-[11px] font-bold text-emerald-800">Sudah Ditransfer (SOLVED)</div>
+              <div id="gw-drv-earn-solved" class="text-base font-extrabold text-emerald-900 mt-0.5">Rp0</div>
+            </div>
+          </div>
+
+          <div id="gw-drv-earnings-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Driver Tab 3: Setor Tunai -->
       <div id="gw-drv-tab-setor" class="hidden space-y-3">
         <div class="gw-card p-4 space-y-3.5">
           <h2 class="font-extrabold text-slate-900 text-base">Setoran Tunai Mitra</h2>
@@ -665,7 +743,7 @@
 
       <!-- Driver Bottom Navigation -->
       <nav class="gw-bottom-nav px-2 py-1.5">
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-3 gap-1">
           <button type="button" data-drv-nav="orders" class="gw-drv-nav-btn flex flex-col items-center py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700">
             <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="5.5" cy="17.5" r="3.5" />
@@ -673,6 +751,14 @@
               <path d="M15 6h-5l-2 5h7l3 6" />
             </svg>
             <span>Order Masuk</span>
+          </button>
+
+          <button type="button" data-drv-nav="pendapatan" class="gw-drv-nav-btn flex flex-col items-center py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-50">
+            <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span>Pendapatan</span>
           </button>
 
           <button type="button" data-drv-nav="setor" class="gw-drv-nav-btn flex flex-col items-center py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-50">
@@ -828,9 +914,32 @@
         </div>
       </div>
 
+      <!-- Merchant Tab 3: Pesanan & Pendapatan (BELUM DITRANSFER vs SOLVED + Bukti Transfer) -->
+      <div id="gw-mrc-tab-pendapatan" class="hidden space-y-3">
+        <div class="gw-card p-4 space-y-3">
+          <div>
+            <h2 class="font-extrabold text-slate-900 text-base">Pendapatan Toko &amp; Status Transfer</h2>
+            <p class="text-xs text-slate-500">Pesanan selesai ditandai <span class="font-bold text-amber-700">BELUM DITRANSFER</span> hingga Master Admin mencairkan (<span class="font-bold text-emerald-700">SOLVED</span>) &amp; mengunggah bukti transfer</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3">
+              <div class="text-[11px] font-bold text-amber-800">Belum Ditransfer</div>
+              <div id="gw-mrc-earn-pending" class="text-base font-extrabold text-amber-900 mt-0.5">Rp0</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3">
+              <div class="text-[11px] font-bold text-emerald-800">Sudah Ditransfer (SOLVED)</div>
+              <div id="gw-mrc-earn-solved" class="text-base font-extrabold text-emerald-900 mt-0.5">Rp0</div>
+            </div>
+          </div>
+
+          <div id="gw-mrc-earnings-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
       <!-- Merchant Bottom Navigation -->
       <nav class="gw-bottom-nav px-2 py-1.5">
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-3 gap-1">
           <button type="button" data-mrc-nav="toko" class="gw-mrc-nav-btn flex flex-col items-center py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800">
             <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -849,6 +958,14 @@
             </svg>
             <span>Daftar Menu</span>
           </button>
+
+          <button type="button" data-mrc-nav="pendapatan" class="gw-mrc-nav-btn flex flex-col items-center py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-50">
+            <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+            <span>Pendapatan</span>
+          </button>
         </div>
       </nav>
     </section>
@@ -859,7 +976,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <div class="text-xs font-extrabold text-blue-700">Panel Master Admin</div>
-            <p class="text-xs text-slate-500">Kelola tarif, top-up, rekening tujuan, setoran, batch &amp; laporan</p>
+            <p class="text-xs text-slate-500">Kelola tarif, PIN utama, top-up, setoran, batch transfer &amp; pengguna</p>
           </div>
           <button type="button" data-back-home="admin" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
@@ -872,7 +989,7 @@
 
         <!-- Horizontal Admin Tabs -->
         <div class="gw-scroll-tabs pt-1">
-          <button type="button" data-adm-tab="tarif" class="gw-adm-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-700 text-white whitespace-nowrap">1. Tarif &amp; Kas</button>
+          <button type="button" data-adm-tab="tarif" class="gw-adm-tab-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-700 text-white whitespace-nowrap">1. Tarif &amp; PIN Utama</button>
           <button type="button" data-adm-tab="topup" class="gw-adm-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-sky-50 text-sky-900 whitespace-nowrap">2. Top-Up</button>
           <button type="button" data-adm-tab="setoran" class="gw-adm-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-sky-50 text-sky-900 whitespace-nowrap">3. Setoran</button>
           <button type="button" data-adm-tab="batch" class="gw-adm-tab-btn px-3 py-2 rounded-xl text-xs font-bold bg-sky-50 text-sky-900 whitespace-nowrap">4. Batch SOLVED</button>
@@ -881,44 +998,78 @@
         </div>
       </div>
 
-      <!-- Admin Tab 1: Tarif & Kas -->
-      <div id="gw-adm-panel-tarif" class="gw-card p-4 space-y-3.5">
-        <h3 class="font-extrabold text-slate-900 text-sm">Pengaturan Tarif Ojek, Komisi &amp; Guard Saldo</h3>
-        <form id="gw-admin-config-form" class="space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="gw-cfg-base" class="block font-bold text-slate-700 mb-1">Tarif Dasar (Rp)</label>
-              <input type="number" id="gw-cfg-base" class="gw-input font-bold" required />
+      <!-- Admin Tab 1: Tarif & Ganti PIN Default Master Admin via PIN Utama -->
+      <div id="gw-adm-panel-tarif" class="space-y-3">
+        <div class="gw-card p-4 space-y-3.5">
+          <h3 class="font-extrabold text-slate-900 text-sm">Pengaturan Tarif Ojek, Komisi &amp; Guard Saldo</h3>
+          <form id="gw-admin-config-form" class="space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="gw-cfg-base" class="block font-bold text-slate-700 mb-1">Tarif Dasar (Rp)</label>
+                <input type="number" id="gw-cfg-base" class="gw-input font-bold" required />
+              </div>
+              <div>
+                <label for="gw-cfg-perkm" class="block font-bold text-slate-700 mb-1">Tarif Per KM (Rp)</label>
+                <input type="number" id="gw-cfg-perkm" class="gw-input font-bold" required />
+              </div>
+              <div>
+                <label for="gw-cfg-min" class="block font-bold text-slate-700 mb-1">Tarif Minimum (Rp)</label>
+                <input type="number" id="gw-cfg-min" class="gw-input font-bold" required />
+              </div>
+              <div>
+                <label for="gw-cfg-comm" class="block font-bold text-slate-700 mb-1">Komisi Driver (%)</label>
+                <input type="number" id="gw-cfg-comm" min="0" max="100" class="gw-input font-bold" required />
+              </div>
             </div>
-            <div>
-              <label for="gw-cfg-perkm" class="block font-bold text-slate-700 mb-1">Tarif Per KM (Rp)</label>
-              <input type="number" id="gw-cfg-perkm" class="gw-input font-bold" required />
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="gw-cfg-fee" class="block font-bold text-slate-700 mb-1">Biaya Layanan (%)</label>
+                <input type="number" id="gw-cfg-fee" min="0" max="100" class="gw-input font-bold" required />
+              </div>
+              <div class="flex items-end pb-1">
+                <label class="inline-flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
+                  <input type="checkbox" id="gw-cfg-zeroguard" class="w-4 h-4 rounded accent-blue-700" />
+                  <span>Zero Balance Guard</span>
+                </label>
+              </div>
             </div>
-            <div>
-              <label for="gw-cfg-min" class="block font-bold text-slate-700 mb-1">Tarif Minimum (Rp)</label>
-              <input type="number" id="gw-cfg-min" class="gw-input font-bold" required />
-            </div>
-            <div>
-              <label for="gw-cfg-comm" class="block font-bold text-slate-700 mb-1">Komisi Driver (%)</label>
-              <input type="number" id="gw-cfg-comm" min="0" max="100" class="gw-input font-bold" required />
-            </div>
+
+            <button type="submit" class="w-full gw-btn-primary text-sm">Simpan &amp; Sinkronkan Tarif</button>
+          </form>
+        </div>
+
+        <!-- Master Primary PIN Authorization to Rotate Default Master Admin PIN -->
+        <div class="gw-card p-4 space-y-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-blue-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>Otorisasi PIN Utama — Ganti PIN Default Master Admin</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Masukkan PIN Utama untuk mengganti PIN Default Master Admin dan menyinkronkannya ke seluruh perangkat.</p>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
+          <form id="gw-rotate-admin-pin-form" class="gw-soft-box p-3 space-y-2.5 text-xs">
             <div>
-              <label for="gw-cfg-fee" class="block font-bold text-slate-700 mb-1">Biaya Layanan (%)</label>
-              <input type="number" id="gw-cfg-fee" min="0" max="100" class="gw-input font-bold" required />
+              <label for="gw-master-primary-pin-input" class="block font-bold text-slate-700 mb-1">PIN Utama Otorisasi (6 Digit)</label>
+              <input type="password" id="gw-master-primary-pin-input" inputmode="numeric" maxlength="6" placeholder="••••••" class="gw-input tracking-widest font-bold" required />
             </div>
-            <div class="flex items-end pb-1">
-              <label class="inline-flex items-center gap-2 font-bold text-slate-800 cursor-pointer">
-                <input type="checkbox" id="gw-cfg-zeroguard" class="w-4 h-4 rounded accent-blue-700" />
-                <span>Zero Balance Guard</span>
-              </label>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="gw-new-default-admin-pin" class="block font-bold text-slate-700 mb-1">PIN Default Baru (6 Digit)</label>
+                <input type="password" id="gw-new-default-admin-pin" inputmode="numeric" maxlength="6" placeholder="••••••" class="gw-input tracking-widest font-bold" required />
+              </div>
+              <div>
+                <label for="gw-confirm-default-admin-pin" class="block font-bold text-slate-700 mb-1">Ulangi PIN Baru</label>
+                <input type="password" id="gw-confirm-default-admin-pin" inputmode="numeric" maxlength="6" placeholder="••••••" class="gw-input tracking-widest font-bold" required />
+              </div>
             </div>
-          </div>
-
-          <button type="submit" class="w-full gw-btn-primary text-sm">Simpan &amp; Sinkronkan Tarif</button>
-        </form>
+            <button type="submit" class="w-full gw-btn-primary text-xs sm:text-sm">Ganti &amp; Sinkronkan PIN Default Admin</button>
+          </form>
+        </div>
       </div>
 
       <!-- Admin Tab 2: Top-Up + Rekening / GoPay Manual + Search + Pagination 5..100 -->
@@ -989,30 +1140,70 @@
         <div id="gw-adm-deposits-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- Admin Tab 4: Batch SOLVED -->
-      <div id="gw-adm-panel-batch" class="hidden gw-card p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h3 class="font-extrabold text-slate-900 text-sm">Pencairan &amp; Rekonsiliasi Batch SOLVED</h3>
-            <p class="text-xs text-slate-500">Tandai pesanan selesai ke status batch SOLVED</p>
-          </div>
-          <button type="button" id="gw-create-batch-btn" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">
-            + Buat Batch SOLVED
-          </button>
+      <!-- Admin Tab 4: Batch SOLVED & Upload Bukti Transfer Mitra -->
+      <div id="gw-adm-panel-batch" class="hidden gw-card p-4 space-y-3.5">
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-sm">Pencairan Pendapatan Mitra &amp; Batch SOLVED</h3>
+          <p class="text-xs text-slate-500">Upload bukti transfer Master Admin agar status pendapatan di menu Merchant &amp; Driver berubah dari <span class="font-bold text-amber-700">BELUM DITRANSFER</span> menjadi <span class="font-bold text-emerald-700">SOLVED</span>.</p>
         </div>
+
+        <form id="gw-create-batch-form" class="gw-soft-box p-3 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-slate-900">Pesanan Selesai Siap Transfer:</span>
+            <span id="gw-batch-eligible-count" class="px-2.5 py-0.5 rounded-full font-extrabold bg-amber-100 text-amber-900">0 Pesanan</span>
+          </div>
+
+          <div>
+            <label for="gw-batch-proof-input" class="block font-bold text-slate-700 mb-1">Upload Bukti Transfer Master Admin *</label>
+            <input type="file" id="gw-batch-proof-input" accept="image/*" class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-900 hover:file:bg-emerald-200" />
+            <div id="gw-batch-proof-preview-wrap" class="hidden mt-2">
+              <img id="gw-batch-proof-preview" src="" alt="Preview Bukti Transfer" class="w-full h-32 object-cover rounded-xl border border-emerald-300" />
+            </div>
+          </div>
+
+          <div>
+            <label for="gw-batch-note-input" class="block font-bold text-slate-700 mb-1">Catatan / Nomor Referensi Transfer</label>
+            <input type="text" id="gw-batch-note-input" placeholder="Contoh: Transfer BCA/GoPay ke Merchant & Driver Batch Hari Ini" class="gw-input" />
+          </div>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-sm">
+            Proses Transfer &amp; Tandai SOLVED
+          </button>
+        </form>
+
         <div id="gw-adm-batches-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- Admin Tab 5: User & PIN -->
+      <!-- Admin Tab 5: User & PIN (Reset, Delete, Page Size 5, 10, 15, 25, 50, 100) -->
       <div id="gw-adm-panel-users" class="hidden gw-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="font-extrabold text-slate-900 text-sm">Daftar Pengguna &amp; PIN</h3>
-          <button type="button" id="gw-toggle-all-pins-btn" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold">
-            Lihat Semua PIN
-          </button>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-sm">Daftar Pengguna &amp; PIN</h3>
+            <p class="text-[11px] text-slate-500">Reset PIN, hapus akun &amp; filter halaman (5–100)</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select id="gw-adm-users-pagesize" class="border border-sky-200 rounded-xl px-2 py-1.5 text-xs font-extrabold bg-sky-50 text-sky-900">
+              <option value="5">5 / hal</option>
+              <option value="10" selected>10 / hal</option>
+              <option value="15">15 / hal</option>
+              <option value="25">25 / hal</option>
+              <option value="50">50 / hal</option>
+              <option value="100">100 / hal</option>
+            </select>
+            <button type="button" id="gw-toggle-all-pins-btn" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-bold whitespace-nowrap">
+              Lihat PIN
+            </button>
+          </div>
         </div>
-        <input type="text" id="gw-adm-users-search" placeholder="Cari nama, peran, atau nomor HP..." class="gw-input text-xs" />
-        <div id="gw-adm-users-list" class="space-y-2"></div>
+        <input type="text" id="gw-adm-users-search" placeholder="Cari nama, peran, plat nomor, atau nomor HP..." class="gw-input text-xs" />
+        <div id="gw-adm-users-list" class="space-y-2.5"></div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+          <span id="gw-adm-users-pageinfo" class="text-slate-600 font-semibold">0 pengguna</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="gw-adm-users-prev" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 disabled:opacity-40">Prev</button>
+            <button type="button" id="gw-adm-users-next" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 disabled:opacity-40">Next</button>
+          </div>
+        </div>
       </div>
 
       <!-- Admin Tab 6: Laporan .xlsx -->
@@ -1135,6 +1326,54 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL RESET PIN USER (MASTER ADMIN) ==================== -->
+  <div id="gw-reset-pin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[390px] rounded-3xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-slate-900 text-base">Reset PIN Pengguna</h3>
+        <button type="button" id="gw-close-reset-pin-btn" class="px-2.5 py-1 rounded-lg bg-slate-100 text-xs font-bold">Tutup</button>
+      </div>
+      <p class="text-xs text-slate-600" id="gw-reset-pin-user-desc">Atur PIN 6 digit baru atau buat otomatis secara acak.</p>
+      <form id="gw-reset-pin-form" class="space-y-3 text-xs">
+        <input type="hidden" id="gw-reset-pin-user-id" />
+        <div>
+          <label for="gw-reset-pin-new-val" class="block font-bold text-slate-700 mb-1">PIN 6 Digit Baru</label>
+          <div class="flex gap-2">
+            <input type="text" id="gw-reset-pin-new-val" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" class="gw-input tracking-widest font-extrabold" required />
+            <button type="button" id="gw-random-pin-btn" class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold shrink-0">Acak PIN</button>
+          </div>
+        </div>
+        <button type="submit" class="w-full gw-btn-primary text-sm">Simpan &amp; Sinkronkan PIN Baru</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL HAPUS USER (MASTER ADMIN) ==================== -->
+  <div id="gw-delete-user-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[380px] rounded-3xl p-4 space-y-3 shadow-2xl">
+      <h3 class="font-extrabold text-slate-900 text-base">Hapus Akun Pengguna?</h3>
+      <p class="text-xs text-slate-600" id="gw-delete-user-desc">Akun yang dihapus akan hilang dari seluruh perangkat.</p>
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button type="button" id="gw-cancel-delete-user-btn" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">Batal</button>
+        <button type="button" id="gw-confirm-delete-user-btn" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-xs font-extrabold text-white">Ya, Hapus Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PRATINJAU BUKTI TRANSFER / FOTO ==================== -->
+  <div id="gw-proof-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-[420px] rounded-3xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-slate-900 text-sm" id="gw-proof-modal-title">Bukti Transfer Master Admin</h3>
+        <button type="button" id="gw-close-proof-modal-btn" class="px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">Tutup</button>
+      </div>
+      <div id="gw-proof-modal-note" class="text-xs text-slate-600"></div>
+      <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+        <img id="gw-proof-modal-img" src="" alt="Bukti Transfer / Foto" class="w-full max-h-[65vh] object-contain mx-auto" />
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== UNIFIED MODULE SCRIPT ==================== -->
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -1143,7 +1382,6 @@
       collection,
       doc,
       setDoc,
-      updateDoc,
       deleteDoc,
       onSnapshot,
       getDocs
@@ -1160,7 +1398,8 @@
       measurementId: 'G-JE79P3SB8S'
     };
 
-    const ADMIN_PINS = ['882026', '769108'];
+    const MASTER_PRIMARY_PIN = '769108';
+    const INITIAL_DEFAULT_ADMIN_PIN = '882026';
     const TAB_SESSION_KEY = 'gw_tab_session_v1_' + (Math.random().toString(36).slice(2, 10));
     const LOCAL_STORAGE_KEY = 'gw_local_cache_v1_aplikasi_toko_1ff5f';
     const BROADCAST_CHANNEL_NAME = 'gw_sync_channel_aplikasi_toko_1ff5f';
@@ -1173,6 +1412,7 @@
       driverCommissionPct: 10,
       serviceFeePct: 5,
       zeroBalanceGuard: true,
+      defaultAdminPin: INITIAL_DEFAULT_ADMIN_PIN,
       paymentMethods: [
         {
           id: 'pm-gopay-default',
@@ -1197,7 +1437,7 @@
         name: 'Master Admin Warga',
         phone: '081211110000',
         role: 'admin',
-        pin: '882026',
+        pin: INITIAL_DEFAULT_ADMIN_PIN,
         balance: 0,
         active: true,
         address: 'Perumahan Harapan Baru 1, Bekasi Barat'
@@ -1220,7 +1460,10 @@
         pin: '234567',
         balance: 45000,
         active: true,
+        isOnline: true,
         vehicle: 'B 4512 KWB - Honda Vario',
+        facePhoto: '',
+        platePhoto: '',
         address: 'Perumahan Harapan Baru 2, Kota Baru, Bekasi Barat'
       },
       {
@@ -1405,14 +1648,18 @@
       routeInfo: null,
       cartItems: [],
       customerShopPhoto: '',
+      regDriverFacePhoto: '',
+      regDriverPlatePhoto: '',
       newStoreImages: [],
       newMenuImage: '',
+      batchProofPhoto: '',
       showAllPins: false,
       adminTopupSearch: '',
       adminTopupPageSize: 10,
       adminTopupPage: 1,
       adminUsersSearch: '',
-      cloudConnected: false
+      adminUsersPageSize: 10,
+      adminUsersPage: 1
     };
 
     // -------------------- LOCAL CACHE & BROADCAST SYNC --------------------
@@ -1524,15 +1771,27 @@
     async function seedDefaultsIfMissing() {
       if (!db) return;
       try {
-        await setDoc(doc(db, 'gw_config', DEFAULT_CONFIG.id), sanitizeForFirestore(DEFAULT_CONFIG), { merge: true });
-        for (const u of DEFAULT_USERS) {
-          await setDoc(doc(db, 'gw_users', u.id), sanitizeForFirestore(u), { merge: true });
+        const cfgSnap = await getDocs(collection(db, 'gw_config'));
+        if (cfgSnap.empty) {
+          await setDoc(doc(db, 'gw_config', DEFAULT_CONFIG.id), sanitizeForFirestore(DEFAULT_CONFIG), { merge: true });
         }
-        for (const s of DEFAULT_STORES) {
-          await setDoc(doc(db, 'gw_stores', s.id), sanitizeForFirestore(s), { merge: true });
+        const usrSnap = await getDocs(collection(db, 'gw_users'));
+        if (usrSnap.empty) {
+          for (const u of DEFAULT_USERS) {
+            await setDoc(doc(db, 'gw_users', u.id), sanitizeForFirestore(u), { merge: true });
+          }
         }
-        for (const m of DEFAULT_MENUS) {
-          await setDoc(doc(db, 'gw_menus', m.id), sanitizeForFirestore(m), { merge: true });
+        const strSnap = await getDocs(collection(db, 'gw_stores'));
+        if (strSnap.empty) {
+          for (const s of DEFAULT_STORES) {
+            await setDoc(doc(db, 'gw_stores', s.id), sanitizeForFirestore(s), { merge: true });
+          }
+        }
+        const mnSnap = await getDocs(collection(db, 'gw_menus'));
+        if (mnSnap.empty) {
+          for (const m of DEFAULT_MENUS) {
+            await setDoc(doc(db, 'gw_menus', m.id), sanitizeForFirestore(m), { merge: true });
+          }
         }
         setCloudStatus(true, 'Cloud Online');
         setCloudDiagnostic('');
@@ -1573,6 +1832,7 @@
           state.config = {
             ...DEFAULT_CONFIG,
             ...cfgDoc,
+            defaultAdminPin: cfgDoc.defaultAdminPin || INITIAL_DEFAULT_ADMIN_PIN,
             paymentMethods: Array.isArray(cfgDoc.paymentMethods) && cfgDoc.paymentMethods.length
               ? cfgDoc.paymentMethods
               : DEFAULT_CONFIG.paymentMethods
@@ -1711,29 +1971,48 @@
       }
     }
 
+    function getValidAdminPins() {
+      const currentDefault = normalizePin(state.config?.defaultAdminPin) || INITIAL_DEFAULT_ADMIN_PIN;
+      const dbAdminPins = state.users
+        .filter((u) => u.role === 'admin' && u.active !== false)
+        .map((u) => normalizePin(u.pin))
+        .filter(Boolean);
+      return Array.from(new Set([MASTER_PRIMARY_PIN, currentDefault, ...dbAdminPins]));
+    }
+
     async function handleLoginSubmit(e) {
       e.preventDefault();
       const pinInput = normalizePin(document.getElementById('gw-login-pin')?.value);
 
       if (state.selectedRole === 'admin') {
-        if (!ADMIN_PINS.includes(pinInput)) {
+        const validPins = getValidAdminPins();
+        if (!validPins.includes(pinInput)) {
           showToast('PIN Master Admin tidak valid.', 'error');
           return;
         }
-        const matchedAdmin = state.users.find((u) => u.role === 'admin' && normalizePin(u.pin) === pinInput) || {
-          id: 'usr-admin-session',
-          name: 'Master Admin Warga',
-          phone: '081211110000',
-          role: 'admin',
-          pin: pinInput,
-          balance: 0,
-          active: true
-        };
+        const matchedAdmin = state.users.find((u) => u.role === 'admin' && normalizePin(u.pin) === pinInput) ||
+          state.users.find((u) => u.role === 'admin') || {
+            id: 'usr-admin-utama',
+            name: 'Master Admin Warga',
+            phone: '081211110000',
+            role: 'admin',
+            pin: normalizePin(state.config?.defaultAdminPin) || INITIAL_DEFAULT_ADMIN_PIN,
+            balance: 0,
+            active: true
+          };
         state.sessionUser = matchedAdmin;
         saveTabSession(matchedAdmin);
         document.getElementById('gw-login-pin').value = '';
-        showToast('Selamat datang di Panel Master Admin!', 'success');
         renderAll();
+
+        if (pinInput === MASTER_PRIMARY_PIN) {
+          switchAdminTab('tarif');
+          const primaryInp = document.getElementById('gw-master-primary-pin-input');
+          if (primaryInp) primaryInp.value = MASTER_PRIMARY_PIN;
+          showToast('Masuk via PIN Utama! Silakan atur PIN Default baru jika diperlukan.', 'success');
+        } else {
+          showToast('Selamat datang di Panel Master Admin!', 'success');
+        }
         return;
       }
 
@@ -1780,6 +2059,17 @@
         return;
       }
 
+      if (state.selectedRole === 'driver') {
+        if (!vehicle) {
+          showToast('Masukkan plat nomor & jenis motor.', 'error');
+          return;
+        }
+        if (!state.regDriverFacePhoto || !state.regDriverPlatePhoto) {
+          showToast('Wajib unggah Foto Wajah Driver dan Foto Motor (terlihat plat nomor).', 'error');
+          return;
+        }
+      }
+
       const exists = state.users.some((u) => normalizePhone(u.phone) === phone && u.role === state.selectedRole);
       if (exists) {
         showToast('Nomor HP sudah terdaftar pada peran ini.', 'error');
@@ -1789,7 +2079,7 @@
       const generatedPin = String(Math.floor(100000 + Math.random() * 900000));
       const newUserId = 'usr-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
 
-      const newUser = {
+      const newUser = sanitizeForFirestore({
         id: newUserId,
         name,
         phone,
@@ -1797,18 +2087,21 @@
         pin: generatedPin,
         balance: 0,
         active: true,
+        isOnline: state.selectedRole === 'driver' ? true : null,
         address,
         storeName: state.selectedRole === 'merchant' ? (storeName || `Toko ${name}`) : null,
-        vehicle: state.selectedRole === 'driver' ? (vehicle || 'Motor Mitra Warga') : null,
+        vehicle: state.selectedRole === 'driver' ? vehicle : null,
+        facePhoto: state.selectedRole === 'driver' ? state.regDriverFacePhoto : null,
+        platePhoto: state.selectedRole === 'driver' ? state.regDriverPlatePhoto : null,
         createdAt: Date.now()
-      };
+      });
 
       state.users = [newUser, ...state.users.filter((u) => u.id !== newUserId)];
       await persistDoc('gw_users', newUser.id, newUser);
 
       if (state.selectedRole === 'merchant') {
         const defaultStoreId = 'str-' + Date.now();
-        const newStore = {
+        const newStore = sanitizeForFirestore({
           id: defaultStoreId,
           merchantPhone: phone,
           merchantName: name,
@@ -1818,10 +2111,17 @@
           lng: 106.981,
           isOpen: true,
           images: []
-        };
+        });
         state.stores = [newStore, ...state.stores];
         await persistDoc('gw_stores', newStore.id, newStore);
       }
+
+      state.regDriverFacePhoto = '';
+      state.regDriverPlatePhoto = '';
+      document.getElementById('gw-reg-driver-face-preview-wrap')?.classList.add('hidden');
+      document.getElementById('gw-reg-driver-plate-preview-wrap')?.classList.add('hidden');
+      if (document.getElementById('gw-reg-driver-face-input')) document.getElementById('gw-reg-driver-face-input').value = '';
+      if (document.getElementById('gw-reg-driver-plate-input')) document.getElementById('gw-reg-driver-plate-input').value = '';
 
       const pinBox = document.getElementById('gw-reg-result');
       const pinSpan = document.getElementById('gw-reg-generated-pin');
@@ -1874,6 +2174,7 @@
 
     function switchDriverTab(tab) {
       document.getElementById('gw-drv-tab-orders')?.classList.toggle('hidden', tab !== 'orders');
+      document.getElementById('gw-drv-tab-pendapatan')?.classList.toggle('hidden', tab !== 'pendapatan');
       document.getElementById('gw-drv-tab-setor')?.classList.toggle('hidden', tab !== 'setor');
       document.querySelectorAll('.gw-drv-nav-btn').forEach((btn) => {
         const active = btn.dataset.drvNav === tab;
@@ -1886,6 +2187,7 @@
     function switchMerchantTab(tab) {
       document.getElementById('gw-mrc-tab-toko')?.classList.toggle('hidden', tab !== 'toko');
       document.getElementById('gw-mrc-tab-menu')?.classList.toggle('hidden', tab !== 'menu');
+      document.getElementById('gw-mrc-tab-pendapatan')?.classList.toggle('hidden', tab !== 'pendapatan');
       document.querySelectorAll('.gw-mrc-nav-btn').forEach((btn) => {
         const active = btn.dataset.mrcNav === tab;
         btn.className = 'gw-mrc-nav-btn flex flex-col items-center py-1.5 rounded-xl text-xs ' + (
@@ -1950,6 +2252,27 @@
           active ? 'font-bold bg-blue-50 text-blue-700' : 'font-semibold text-slate-500 hover:bg-slate-50'
         );
       });
+    }
+
+    // -------------------- DRIVER ON / OFF AVAILABILITY --------------------
+    async function setDriverOnlineStatus(isOnline) {
+      if (!state.sessionUser || state.sessionUser.role !== 'driver') return;
+      const liveDrv = state.users.find((u) => u.id === state.sessionUser.id) || state.sessionUser;
+      const updated = sanitizeForFirestore({
+        ...liveDrv,
+        isOnline: Boolean(isOnline),
+        driverStatus: isOnline ? 'ON' : 'OFF'
+      });
+
+      state.users = state.users.map((u) => (u.id === updated.id ? updated : u));
+      state.sessionUser = updated;
+      saveTabSession(updated);
+      await persistDoc('gw_users', updated.id, updated);
+      showToast(
+        isOnline ? 'Status Driver ON — Siap menerima order warga!' : 'Status Driver OFF — Order baru dijeda sementara.',
+        isOnline ? 'success' : 'info'
+      );
+      renderAll();
     }
 
     // -------------------- ADDRESS AUTOCOMPLETE, GPS & OSRM ROUTING --------------------
@@ -2272,7 +2595,12 @@
         customerPhone: currentUser.phone,
         driverId: null,
         driverName: null,
+        driverPhone: null,
+        driverVehicle: null,
+        driverFacePhoto: null,
+        driverPlatePhoto: null,
         merchantId,
+        merchantPhone: matchedStore ? matchedStore.merchantPhone : null,
         storeName: matchedStore ? matchedStore.name : null,
         items: state.cartItems.map((i) => ({
           menuId: i.id,
@@ -2295,6 +2623,9 @@
         paymentMethod,
         notes: notes || null,
         batchId: null,
+        payoutStatus: 'BELUM DITRANSFER',
+        transferProofPhoto: null,
+        transferNote: null,
         createdAt: Date.now()
       });
 
@@ -2334,18 +2665,28 @@
       });
 
       if (nextStatus === 'Diambil' && state.sessionUser?.role === 'driver') {
-        updated.driverId = state.sessionUser.id;
-        updated.driverName = state.sessionUser.name;
+        const drvProfile = state.users.find((u) => u.id === state.sessionUser.id) || state.sessionUser;
+        updated.driverId = drvProfile.id;
+        updated.driverName = drvProfile.name;
+        updated.driverPhone = drvProfile.phone || null;
+        updated.driverVehicle = drvProfile.vehicle || 'Mitra Driver Warga';
+        updated.driverFacePhoto = drvProfile.facePhoto || null;
+        updated.driverPlatePhoto = drvProfile.platePhoto || null;
       }
 
       if (nextStatus === 'Selesai') {
+        const commPct = Number(state.config?.driverCommissionPct) || 10;
+        const driverNet = Math.max(0, Math.round((Number(updated.ongkir) || 0) * ((100 - commPct) / 100)));
+        const merchantNet = Number(updated.foodSubtotal) || 0;
+        updated.driverEarning = driverNet;
+        updated.merchantEarning = merchantNet;
+        updated.payoutStatus = updated.payoutStatus || 'BELUM DITRANSFER';
+
         const drvId = updated.driverId || state.sessionUser?.id;
         if (drvId) {
           const drv = state.users.find((u) => u.id === drvId);
           if (drv) {
-            const commPct = Number(state.config?.driverCommissionPct) || 10;
-            const earning = Math.round((Number(updated.ongkir) || 0) * (commPct / 100));
-            drv.balance = (Number(drv.balance) || 0) + earning;
+            drv.balance = (Number(drv.balance) || 0) + driverNet;
             await persistDoc('gw_users', drv.id, drv);
           }
         }
@@ -2527,8 +2868,8 @@
       });
     }
 
-    // -------------------- MERCHANT MULTI-STORE & MENU CRUD --------------------
-    function readImageAsDataUrl(file, maxWidth = 720) {
+    // -------------------- IMAGE HELPER & PROOF MODAL --------------------
+    function readImageAsDataUrl(file, maxWidth = 640) {
       return new Promise((resolve) => {
         if (!file) return resolve('');
         const reader = new FileReader();
@@ -2541,7 +2882,7 @@
             canvas.height = Math.max(1, Math.round((img.height || 300) * scale));
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.72));
+            resolve(canvas.toDataURL('image/jpeg', 0.7));
           };
           img.onerror = () => resolve(String(ev.target?.result || ''));
           img.src = String(ev.target?.result || '');
@@ -2551,6 +2892,24 @@
       });
     }
 
+    function openProofModal(title, imgUrl, noteText = '') {
+      if (!imgUrl) {
+        showToast('Gambar belum tersedia.', 'info');
+        return;
+      }
+      const titleEl = document.getElementById('gw-proof-modal-title');
+      const noteEl = document.getElementById('gw-proof-modal-note');
+      const imgEl = document.getElementById('gw-proof-modal-img');
+      if (titleEl) titleEl.textContent = title || 'Pratinjau Bukti Transfer';
+      if (noteEl) {
+        noteEl.textContent = noteText || '';
+        noteEl.classList.toggle('hidden', !noteText);
+      }
+      if (imgEl) imgEl.src = imgUrl;
+      document.getElementById('gw-proof-modal')?.classList.remove('hidden');
+    }
+
+    // -------------------- MERCHANT MULTI-STORE & MENU CRUD --------------------
     async function handleAddStoreSubmit(e) {
       e.preventDefault();
       if (!state.sessionUser || state.sessionUser.role !== 'merchant') return;
@@ -2691,6 +3050,104 @@
       document.getElementById('gw-delete-menu-modal')?.classList.add('hidden');
       await removeDoc('gw_menus', id);
       showToast('Menu berhasil dihapus.', 'info');
+      renderAll();
+    }
+
+    // -------------------- MASTER ADMIN: ROTATE DEFAULT PIN, RESET PIN, DELETE USER --------------------
+    async function handleRotateAdminPin(e) {
+      e.preventDefault();
+      const authPin = normalizePin(document.getElementById('gw-master-primary-pin-input')?.value);
+      const newPin = normalizePin(document.getElementById('gw-new-default-admin-pin')?.value);
+      const confirmPin = normalizePin(document.getElementById('gw-confirm-default-admin-pin')?.value);
+
+      if (authPin !== MASTER_PRIMARY_PIN) {
+        showToast('PIN Utama otorisasi tidak valid.', 'error');
+        return;
+      }
+      if (!/^\d{6}$/.test(newPin)) {
+        showToast('PIN Default baru harus tepat 6 digit angka.', 'error');
+        return;
+      }
+      if (newPin !== confirmPin) {
+        showToast('Konfirmasi PIN baru tidak cocok.', 'error');
+        return;
+      }
+
+      state.config = sanitizeForFirestore({
+        ...state.config,
+        defaultAdminPin: newPin
+      });
+      await persistDoc('gw_config', DEFAULT_CONFIG.id, state.config);
+
+      const adminUser = state.users.find((u) => u.id === 'usr-admin-utama') || state.users.find((u) => u.role === 'admin');
+      if (adminUser) {
+        const updatedAdmin = sanitizeForFirestore({ ...adminUser, pin: newPin });
+        state.users = state.users.map((u) => (u.id === updatedAdmin.id ? updatedAdmin : u));
+        await persistDoc('gw_users', updatedAdmin.id, updatedAdmin);
+      }
+
+      document.getElementById('gw-master-primary-pin-input').value = '';
+      document.getElementById('gw-new-default-admin-pin').value = '';
+      document.getElementById('gw-confirm-default-admin-pin').value = '';
+      showToast('PIN Default Master Admin berhasil diperbarui & disinkronkan ke seluruh perangkat!', 'success');
+      renderAll();
+    }
+
+    function openResetPinModal(userId) {
+      const u = state.users.find((x) => x.id === userId);
+      if (!u) return;
+      document.getElementById('gw-reset-pin-user-id').value = u.id;
+      document.getElementById('gw-reset-pin-user-desc').textContent = `Reset PIN 6 digit untuk ${u.name} (${String(u.role || '').toUpperCase()} • ${u.phone || '-'})`;
+      document.getElementById('gw-reset-pin-new-val').value = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById('gw-reset-pin-modal')?.classList.remove('hidden');
+    }
+
+    async function handleResetPinSubmit(e) {
+      e.preventDefault();
+      const userId = document.getElementById('gw-reset-pin-user-id')?.value;
+      const nextPin = normalizePin(document.getElementById('gw-reset-pin-new-val')?.value);
+      if (!/^\d{6}$/.test(nextPin)) {
+        showToast('PIN baru wajib 6 digit angka.', 'error');
+        return;
+      }
+      const target = state.users.find((u) => u.id === userId);
+      if (!target) return;
+
+      const updated = sanitizeForFirestore({ ...target, pin: nextPin });
+      state.users = state.users.map((u) => (u.id === userId ? updated : u));
+      await persistDoc('gw_users', updated.id, updated);
+
+      if (updated.role === 'admin') {
+        state.config = sanitizeForFirestore({ ...state.config, defaultAdminPin: nextPin });
+        await persistDoc('gw_config', DEFAULT_CONFIG.id, state.config);
+      }
+
+      document.getElementById('gw-reset-pin-modal')?.classList.add('hidden');
+      showToast(`PIN ${updated.name} berhasil direset menjadi ${nextPin}!`, 'success');
+      renderAll();
+    }
+
+    let pendingDeleteUserId = null;
+    function openDeleteUserModal(userId) {
+      const u = state.users.find((x) => x.id === userId);
+      if (!u) return;
+      if (state.sessionUser && state.sessionUser.id === u.id) {
+        showToast('Tidak dapat menghapus akun yang sedang aktif login.', 'error');
+        return;
+      }
+      pendingDeleteUserId = userId;
+      document.getElementById('gw-delete-user-desc').textContent = `Hapus akun "${u.name}" (${u.role} • ${u.phone || '-'}) secara permanen dari Firestore?`;
+      document.getElementById('gw-delete-user-modal')?.classList.remove('hidden');
+    }
+
+    async function confirmDeleteUser() {
+      if (!pendingDeleteUserId) return;
+      const id = pendingDeleteUserId;
+      pendingDeleteUserId = null;
+      state.users = state.users.filter((u) => u.id !== id);
+      document.getElementById('gw-delete-user-modal')?.classList.add('hidden');
+      await removeDoc('gw_users', id);
+      showToast('Akun pengguna berhasil dihapus.', 'info');
       renderAll();
     }
 
@@ -2874,13 +3331,20 @@
       renderAll();
     }
 
-    async function createSolvedBatch() {
-      const eligible = state.orders.filter((o) => o.status === 'Selesai' && !o.batchId);
+    async function createSolvedBatch(e) {
+      if (e) e.preventDefault();
+      const eligible = state.orders.filter((o) => o.status === 'Selesai' && o.payoutStatus !== 'SOLVED');
       if (!eligible.length) {
-        showToast('Tidak ada pesanan Selesai baru untuk dibatch SOLVED.', 'info');
+        showToast('Tidak ada pesanan Selesai yang berstatus BELUM DITRANSFER.', 'info');
         return;
       }
 
+      if (!state.batchProofPhoto) {
+        showToast('Upload gambar bukti transfer Master Admin terlebih dahulu.', 'error');
+        return;
+      }
+
+      const transferNote = (document.getElementById('gw-batch-note-input')?.value || '').trim() || 'Transfer pencairan mitra oleh Master Admin';
       const batchId = 'BATCH-SOLVED-' + Date.now();
       const totalAmount = eligible.reduce((s, o) => s + (Number(o.total) || 0), 0);
       const batchObj = sanitizeForFirestore({
@@ -2888,19 +3352,35 @@
         status: 'SOLVED',
         orderCount: eligible.length,
         totalAmount,
+        transferProofPhoto: state.batchProofPhoto,
+        transferNote,
         orderIds: eligible.map((o) => o.id),
         createdAt: Date.now()
       });
 
       for (const ord of eligible) {
-        const updOrd = sanitizeForFirestore({ ...ord, batchId, batchStatus: 'SOLVED' });
+        const updOrd = sanitizeForFirestore({
+          ...ord,
+          batchId,
+          batchStatus: 'SOLVED',
+          payoutStatus: 'SOLVED',
+          transferProofPhoto: state.batchProofPhoto,
+          transferNote,
+          settledAt: Date.now()
+        });
         state.orders = state.orders.map((x) => (x.id === ord.id ? updOrd : x));
         await persistDoc('gw_orders', updOrd.id, updOrd);
       }
 
       state.batches = [batchObj, ...state.batches];
       await persistDoc('gw_batches', batchObj.id, batchObj);
-      showToast(`${batchId} dibuat (${eligible.length} pesanan • ${formatRupiah(totalAmount)}).`, 'success');
+
+      state.batchProofPhoto = '';
+      if (document.getElementById('gw-batch-proof-input')) document.getElementById('gw-batch-proof-input').value = '';
+      if (document.getElementById('gw-batch-note-input')) document.getElementById('gw-batch-note-input').value = '';
+      document.getElementById('gw-batch-proof-preview-wrap')?.classList.add('hidden');
+
+      showToast(`${batchId} SOLVED (${eligible.length} pesanan • Bukti transfer terkirim ke Merchant & Driver)!`, 'success');
       renderAll();
     }
 
@@ -2919,11 +3399,13 @@
           ID_Pesanan: o.id,
           Tanggal: new Date(Number(o.createdAt) || Date.now()).toLocaleString('id-ID'),
           Jenis: o.type || '-',
-          Status: o.status || '-',
+          Status_Order: o.status || '-',
+          Status_Transfer_Mitra: o.payoutStatus === 'SOLVED' ? 'SOLVED' : 'BELUM DITRANSFER',
           Batch: o.batchId || '-',
           Customer: o.customerName || '-',
           HP_Customer: o.customerPhone || '-',
           Driver: o.driverName || '-',
+          Plat_Driver: o.driverVehicle || '-',
           Jemput_A: o.pickupAddress || '-',
           Tujuan_B: o.dropoffAddress || '-',
           Jarak_KM: Number(o.distanceKm) || 0,
@@ -2965,21 +3447,66 @@
           const ordChats = state.chats.filter((c) => c.orderId === ord.id);
           const chatInputId = `gw-chat-input-${roleCtx}-${idx}`;
 
+          // Lookup driver details (for Customer & Merchant recognition after approval)
+          const driverObj = ord.driverId ? state.users.find((u) => u.id === ord.driverId) : null;
+          const drvName = ord.driverName || driverObj?.name || '';
+          const drvVehicle = ord.driverVehicle || driverObj?.vehicle || 'Motor Mitra Warga';
+          const drvFace = ord.driverFacePhoto || driverObj?.facePhoto || '';
+          const drvPlate = ord.driverPlatePhoto || driverObj?.platePhoto || '';
+
+          const showDriverCard = Boolean(drvName && ord.status !== 'Menunggu Driver');
+
           let actionButtons = '';
-          if (roleCtx === 'driver') {
+          if (roleCtx === 'drv') {
             if (ord.status === 'Menunggu Driver') {
-              actionButtons = `<button type="button" data-ord-act="${ord.id}" data-ord-next="Diambil" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Terima Order</button>`;
+              actionButtons = `<button type="button" data-ord-act="${ord.id}" data-ord-next="Diambil" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs">Approve &amp; Ambil Order</button>`;
             } else if (ord.status === 'Diambil') {
-              actionButtons = `<button type="button" data-ord-act="${ord.id}" data-ord-next="Selesai" class="w-full py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold">Selesaikan Order</button>`;
+              actionButtons = `<button type="button" data-ord-act="${ord.id}" data-ord-next="Selesai" class="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold shadow-xs">Selesaikan Pengantaran</button>`;
             }
           }
 
           return `
-            <div class="rounded-2xl border border-sky-100 bg-sky-50/40 p-3.5 space-y-2 text-xs">
+            <div class="rounded-2xl border border-sky-100 bg-sky-50/40 p-3.5 space-y-2.5 text-xs">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-extrabold text-slate-900">${ord.id} • ${ord.type || 'Order'}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">${ord.status}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                  ord.status === 'Selesai'
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : ord.status === 'Diambil'
+                    ? 'bg-blue-100 text-blue-800'
+                    : 'bg-amber-100 text-amber-800'
+                }">${ord.status}</span>
               </div>
+
+              ${
+                showDriverCard
+                  ? `
+                  <div class="rounded-2xl bg-white border border-emerald-200 p-2.5 space-y-2 shadow-2xs">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[11px] font-extrabold text-emerald-800">Driver Mitra Bertugas (Sudah Approve)</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">${drvVehicle}</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                      ${
+                        drvFace
+                          ? `<img src="${drvFace}" alt="Foto Wajah ${drvName}" data-view-proof-title="Foto Wajah Driver: ${drvName}" data-view-proof-img="${drvFace}" data-view-proof-note="Kendaraan: ${drvVehicle}" class="gw-proof-trigger w-14 h-14 rounded-xl object-cover border border-emerald-300 cursor-pointer shrink-0" />`
+                          : `<div class="w-14 h-14 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-[10px] flex items-center justify-center text-center p-1 shrink-0">WAJAH<br/>DRIVER</div>`
+                      }
+                      ${
+                        drvPlate
+                          ? `<img src="${drvPlate}" alt="Foto Motor & Plat ${drvVehicle}" data-view-proof-title="Foto Motor & Plat: ${drvVehicle}" data-view-proof-img="${drvPlate}" data-view-proof-note="Driver: ${drvName}" class="gw-proof-trigger w-16 h-14 rounded-xl object-cover border border-sky-300 cursor-pointer shrink-0" />`
+                          : `<div class="w-16 h-14 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-[10px] flex items-center justify-center text-center p-1 shrink-0">PLAT<br/>MOTOR</div>`
+                      }
+                      <div class="min-w-0 flex-1">
+                        <div class="font-extrabold text-slate-900 text-xs truncate">${drvName}</div>
+                        <div class="text-[11px] font-bold text-sky-800 truncate">${drvVehicle}</div>
+                        <div class="text-[10px] text-slate-500 mt-0.5">Ketuk foto untuk memperbesar identitas driver</div>
+                      </div>
+                    </div>
+                  </div>`
+                  : ''
+              }
+
               <div class="text-slate-700"><span class="font-bold">Jemput (A):</span> ${ord.pickupAddress || '-'}</div>
               <div class="text-slate-700"><span class="font-bold">Tujuan (B):</span> ${ord.dropoffAddress || '-'}</div>
               ${
@@ -3015,6 +3542,66 @@
 
       container.querySelectorAll('[data-chat-order]').forEach((btn) => {
         btn.addEventListener('click', () => sendOrderChat(btn.dataset.chatOrder, btn.dataset.chatInp));
+      });
+
+      container.querySelectorAll('.gw-proof-trigger').forEach((img) => {
+        img.addEventListener('click', () =>
+          openProofModal(img.dataset.viewProofTitle, img.dataset.viewProofImg, img.dataset.viewProofNote)
+        );
+      });
+    }
+
+    function renderPartnerEarningsList(containerId, ordersList, mode) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      if (!ordersList.length) {
+        container.innerHTML = `<div class="text-xs text-slate-500 text-center py-4">Belum ada pesanan selesai untuk dicairkan.</div>`;
+        return;
+      }
+
+      container.innerHTML = ordersList
+        .map((ord) => {
+          const isSolved = ord.payoutStatus === 'SOLVED' || ord.batchStatus === 'SOLVED';
+          const commPct = Number(state.config?.driverCommissionPct) || 10;
+          const amount =
+            mode === 'driver'
+              ? Number(ord.driverEarning ?? Math.round((Number(ord.ongkir) || 0) * ((100 - commPct) / 100)))
+              : Number(ord.merchantEarning ?? ord.foodSubtotal ?? 0);
+
+          return `
+            <div class="rounded-2xl border ${isSolved ? 'border-emerald-200 bg-emerald-50/40' : 'border-amber-200 bg-amber-50/50'} p-3 space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-slate-900">${ord.id} • ${ord.type || 'Order'}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${
+                  isSolved ? 'bg-emerald-600 text-white' : 'bg-amber-500 text-white'
+                }">${isSolved ? 'SOLVED' : 'BELUM DITRANSFER'}</span>
+              </div>
+              <div class="text-[11px] text-slate-600">Customer: <span class="font-bold text-slate-800">${ord.customerName || '-'}</span> • ${new Date(Number(ord.createdAt) || Date.now()).toLocaleDateString('id-ID')}</div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-200/70">
+                <span class="text-slate-600 font-semibold">${mode === 'driver' ? 'Pendapatan Bersih Driver:' : 'Pendapatan Menu Toko:'}</span>
+                <span class="font-extrabold text-slate-900 text-sm">${formatRupiah(amount)}</span>
+              </div>
+              ${
+                isSolved
+                  ? `<div class="pt-1 flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold text-emerald-800 truncate">${ord.transferNote || 'Sudah ditransfer Master Admin'}</span>
+                      ${
+                        ord.transferProofPhoto
+                          ? `<button type="button" data-open-proof-img="${ord.transferProofPhoto}" data-open-proof-title="Bukti Transfer ${ord.id}" data-open-proof-note="${ord.transferNote || ''}" class="px-2.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold shrink-0">Lihat Bukti Transfer</button>`
+                          : `<span class="text-[11px] text-emerald-700 font-semibold">Terverifikasi</span>`
+                      }
+                    </div>`
+                  : `<div class="text-[11px] text-amber-800 font-semibold">Menunggu pencairan transfer dari Master Admin.</div>`
+              }
+            </div>`;
+        })
+        .join('');
+
+      container.querySelectorAll('[data-open-proof-img]').forEach((btn) => {
+        btn.addEventListener('click', () =>
+          openProofModal(btn.dataset.openProofTitle, btn.dataset.openProofImg, btn.dataset.openProofNote)
+        );
       });
     }
 
@@ -3091,12 +3678,54 @@
       }
 
       if (liveUser.role === 'driver') {
+        const isOnline = liveUser.isOnline !== false;
         document.getElementById('gw-drv-greeting').textContent = `Halo Mitra, ${liveUser.name}`;
+        document.getElementById('gw-drv-vehicle-label').textContent = liveUser.vehicle || 'Kendaraan Mitra Warga';
         document.getElementById('gw-drv-balance').textContent = `Saldo: ${formatRupiah(liveUser.balance)}`;
+
+        const dotEl = document.getElementById('gw-drv-status-dot');
+        const txtEl = document.getElementById('gw-drv-status-text');
+        const hintEl = document.getElementById('gw-drv-status-hint');
+        const btnOn = document.getElementById('gw-drv-btn-on');
+        const btnOff = document.getElementById('gw-drv-btn-off');
+        const offBanner = document.getElementById('gw-drv-off-banner');
+
+        if (dotEl) dotEl.className = 'w-2.5 h-2.5 rounded-full ' + (isOnline ? 'bg-emerald-500' : 'bg-rose-500');
+        if (txtEl) txtEl.textContent = isOnline ? 'Status: ON (Sedang Aktif)' : 'Status: OFF (Tidak Aktif)';
+        if (hintEl) hintEl.textContent = isOnline ? 'Siap menerima order masuk warga' : 'Order baru dijeda sampai Anda mengaktifkan ON';
+        if (btnOn) {
+          btnOn.className = isOnline
+            ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white shadow-xs transition'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
+        }
+        if (btnOff) {
+          btnOff.className = !isOnline
+            ? 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-rose-600 text-white shadow-xs transition'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition';
+        }
+        if (offBanner) offBanner.classList.toggle('hidden', isOnline);
+
         const drvOrders = state.orders.filter(
-          (o) => o.status === 'Menunggu Driver' || o.driverId === liveUser.id
+          (o) => (isOnline && o.status === 'Menunggu Driver') || o.driverId === liveUser.id
         );
         renderOrdersCards('gw-drv-orders-list', drvOrders, 'drv');
+
+        // Driver Earnings (BELUM DITRANSFER vs SOLVED)
+        const completedDrvOrders = state.orders.filter((o) => o.driverId === liveUser.id && o.status === 'Selesai');
+        const commPct = Number(state.config?.driverCommissionPct) || 10;
+        let pendingTotal = 0;
+        let solvedTotal = 0;
+        completedDrvOrders.forEach((o) => {
+          const earn = Number(o.driverEarning ?? Math.round((Number(o.ongkir) || 0) * ((100 - commPct) / 100)));
+          if (o.payoutStatus === 'SOLVED' || o.batchStatus === 'SOLVED') {
+            solvedTotal += earn;
+          } else {
+            pendingTotal += earn;
+          }
+        });
+        if (document.getElementById('gw-drv-earn-pending')) document.getElementById('gw-drv-earn-pending').textContent = formatRupiah(pendingTotal);
+        if (document.getElementById('gw-drv-earn-solved')) document.getElementById('gw-drv-earn-solved').textContent = formatRupiah(solvedTotal);
+        renderPartnerEarningsList('gw-drv-earnings-list', completedDrvOrders, 'driver');
 
         const myDeps = state.deposits.filter(
           (d) => d.driverId === liveUser.id || normalizePhone(d.driverPhone) === normalizePhone(liveUser.phone)
@@ -3213,6 +3842,31 @@
         menusListEl?.querySelectorAll('[data-del-menu]').forEach((btn) => {
           btn.addEventListener('click', () => openDeleteMenuModal(btn.dataset.delMenu));
         });
+
+        // Merchant Earnings (BELUM DITRANSFER vs SOLVED)
+        const myStoreNames = myStores.map((s) => (s.name || '').toLowerCase());
+        const completedMerchantOrders = state.orders.filter(
+          (o) =>
+            o.status === 'Selesai' &&
+            (Number(o.foodSubtotal) || 0) > 0 &&
+            (normalizePhone(o.merchantId) === normalizePhone(liveUser.phone) ||
+              normalizePhone(o.merchantPhone) === normalizePhone(liveUser.phone) ||
+              myStoreNames.includes((o.storeName || '').toLowerCase()))
+        );
+
+        let mrcPending = 0;
+        let mrcSolved = 0;
+        completedMerchantOrders.forEach((o) => {
+          const earn = Number(o.merchantEarning ?? o.foodSubtotal ?? 0);
+          if (o.payoutStatus === 'SOLVED' || o.batchStatus === 'SOLVED') {
+            mrcSolved += earn;
+          } else {
+            mrcPending += earn;
+          }
+        });
+        if (document.getElementById('gw-mrc-earn-pending')) document.getElementById('gw-mrc-earn-pending').textContent = formatRupiah(mrcPending);
+        if (document.getElementById('gw-mrc-earn-solved')) document.getElementById('gw-mrc-earn-solved').textContent = formatRupiah(mrcSolved);
+        renderPartnerEarningsList('gw-mrc-earnings-list', completedMerchantOrders, 'merchant');
       }
 
       if (liveUser.role === 'admin') {
@@ -3345,54 +3999,141 @@
           });
         }
 
-        // Render SOLVED Batches
+        // Render SOLVED Batches & Eligible Count
+        const eligibleBatchOrders = state.orders.filter((o) => o.status === 'Selesai' && o.payoutStatus !== 'SOLVED');
+        const eligBadge = document.getElementById('gw-batch-eligible-count');
+        if (eligBadge) eligBadge.textContent = `${eligibleBatchOrders.length} Pesanan`;
+
         const batchListEl = document.getElementById('gw-adm-batches-list');
         if (batchListEl) {
           batchListEl.innerHTML = state.batches.length
             ? state.batches
                 .map(
                   (b) => `
-                  <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-2.5 flex items-center justify-between text-xs">
-                    <div>
+                  <div class="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3 space-y-1.5 text-xs">
+                    <div class="flex items-center justify-between">
                       <div class="font-extrabold text-slate-900">${b.id}</div>
-                      <div class="text-[11px] text-slate-600">${b.orderCount || 0} pesanan • Total ${formatRupiah(b.totalAmount)}</div>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">SOLVED</span>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-600 text-white">SOLVED</span>
+                    <div class="text-[11px] text-slate-600">${b.orderCount || 0} pesanan • Total ${formatRupiah(b.totalAmount)}</div>
+                    ${b.transferNote ? `<div class="text-[11px] text-emerald-800 font-semibold">${b.transferNote}</div>` : ''}
+                    ${
+                      b.transferProofPhoto
+                        ? `<button type="button" data-batch-proof-img="${b.transferProofPhoto}" data-batch-proof-title="Bukti Transfer ${b.id}" data-batch-proof-note="${b.transferNote || ''}" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-[11px] font-bold">Lihat Bukti Transfer</button>`
+                        : ''
+                    }
                   </div>`
                 )
                 .join('')
             : `<div class="text-xs text-slate-400">Belum ada batch SOLVED.</div>`;
+
+          batchListEl.querySelectorAll('[data-batch-proof-img]').forEach((btn) => {
+            btn.addEventListener('click', () =>
+              openProofModal(btn.dataset.batchProofTitle, btn.dataset.batchProofImg, btn.dataset.batchProofNote)
+            );
+          });
         }
 
-        // Render Users & PINs
+        // Render Users & PINs with Reset, Delete & Pagination (5, 10, 15, 25, 50, 100)
         const uq = (state.adminUsersSearch || '').toLowerCase().trim();
         const filteredUsers = state.users.filter((u) => {
           if (!uq) return true;
           return (
             (u.name || '').toLowerCase().includes(uq) ||
             (u.role || '').toLowerCase().includes(uq) ||
-            (u.phone || '').toLowerCase().includes(uq)
+            (u.phone || '').toLowerCase().includes(uq) ||
+            (u.vehicle || '').toLowerCase().includes(uq)
           );
         });
 
+        const uPageSize = Number(state.adminUsersPageSize) || 10;
+        const uTotalPages = Math.max(1, Math.ceil(filteredUsers.length / uPageSize));
+        if (state.adminUsersPage > uTotalPages) state.adminUsersPage = uTotalPages;
+        if (state.adminUsersPage < 1) state.adminUsersPage = 1;
+
+        const uStartIdx = (state.adminUsersPage - 1) * uPageSize;
+        const pagedUsers = filteredUsers.slice(uStartIdx, uStartIdx + uPageSize);
+
         const admUsersEl = document.getElementById('gw-adm-users-list');
         if (admUsersEl) {
-          admUsersEl.innerHTML = filteredUsers.length
-            ? filteredUsers
+          admUsersEl.innerHTML = pagedUsers.length
+            ? pagedUsers
                 .map(
                   (u) => `
-                  <div class="rounded-xl border border-slate-100 bg-slate-50 p-2.5 flex items-center justify-between gap-2 text-xs">
-                    <div class="min-w-0">
-                      <div class="font-extrabold text-slate-900 truncate">${u.name} <span class="px-2 py-0.5 rounded-full text-[10px] bg-sky-100 text-sky-800">${u.role}</span></div>
-                      <div class="text-[11px] text-slate-600">HP: ${u.phone || '-'} • PIN: <span class="font-mono font-bold">${state.showAllPins ? (u.pin || '------') : '••••••'}</span></div>
+                  <div class="rounded-2xl border border-slate-100 bg-slate-50 p-3 space-y-2 text-xs">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="font-extrabold text-slate-900 truncate">
+                          ${u.name}
+                          <span class="px-2 py-0.5 rounded-full text-[10px] bg-sky-100 text-sky-800">${u.role}</span>
+                          ${
+                            u.role === 'driver'
+                              ? `<span class="px-2 py-0.5 rounded-full text-[10px] ${u.isOnline !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${u.isOnline !== false ? 'ON' : 'OFF'}</span>`
+                              : ''
+                          }
+                        </div>
+                        <div class="text-[11px] text-slate-600 mt-0.5">HP: ${u.phone || '-'} • PIN: <span class="font-mono font-bold">${state.showAllPins ? (u.pin || '------') : '••••••'}</span></div>
+                        ${u.vehicle ? `<div class="text-[11px] font-semibold text-emerald-800 mt-0.5">Motor/Plat: ${u.vehicle}</div>` : ''}
+                      </div>
+                      <div class="text-right font-extrabold text-sky-800 shrink-0">
+                        ${formatRupiah(u.balance)}
+                      </div>
                     </div>
-                    <div class="text-right font-extrabold text-sky-800 shrink-0">
-                      ${formatRupiah(u.balance)}
+
+                    ${
+                      u.role === 'driver' && (u.facePhoto || u.platePhoto)
+                        ? `<div class="flex items-center gap-2 pt-1">
+                            ${
+                              u.facePhoto
+                                ? `<button type="button" data-usr-photo-img="${u.facePhoto}" data-usr-photo-title="Foto Wajah: ${u.name}" data-usr-photo-note="${u.vehicle || ''}" class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">Lihat Foto Wajah</button>`
+                                : ''
+                            }
+                            ${
+                              u.platePhoto
+                                ? `<button type="button" data-usr-photo-img="${u.platePhoto}" data-usr-photo-title="Foto Motor & Plat: ${u.name}" data-usr-photo-note="${u.vehicle || ''}" class="px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 text-[10px] font-bold">Lihat Foto Motor/Plat</button>`
+                                : ''
+                            }
+                          </div>`
+                        : ''
+                    }
+
+                    <div class="flex items-center justify-end gap-1.5 pt-1.5 border-t border-slate-200/70">
+                      <button type="button" data-reset-user-pin="${u.id}" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-[11px] font-bold">
+                        Reset PIN
+                      </button>
+                      <button type="button" data-delete-user="${u.id}" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">
+                        Delete
+                      </button>
                     </div>
                   </div>`
                 )
                 .join('')
-            : `<div class="text-xs text-slate-400">Tidak ada pengguna ditemukan.</div>`;
+            : `<div class="text-xs text-slate-400 text-center py-4">Tidak ada pengguna ditemukan.</div>`;
+
+          admUsersEl.querySelectorAll('[data-reset-user-pin]').forEach((btn) => {
+            btn.addEventListener('click', () => openResetPinModal(btn.dataset.resetUserPin));
+          });
+          admUsersEl.querySelectorAll('[data-delete-user]').forEach((btn) => {
+            btn.addEventListener('click', () => openDeleteUserModal(btn.dataset.deleteUser));
+          });
+          admUsersEl.querySelectorAll('[data-usr-photo-img]').forEach((btn) => {
+            btn.addEventListener('click', () =>
+              openProofModal(btn.dataset.usrPhotoTitle, btn.dataset.usrPhotoImg, btn.dataset.usrPhotoNote)
+            );
+          });
+        }
+
+        const uPageInfoEl = document.getElementById('gw-adm-users-pageinfo');
+        if (uPageInfoEl) {
+          uPageInfoEl.textContent = filteredUsers.length
+            ? `Menampilkan ${uStartIdx + 1}–${Math.min(uStartIdx + uPageSize, filteredUsers.length)} dari ${filteredUsers.length} (Hal ${state.adminUsersPage}/${uTotalPages})`
+            : '0 pengguna';
+        }
+        if (document.getElementById('gw-adm-users-prev')) {
+          document.getElementById('gw-adm-users-prev').disabled = state.adminUsersPage <= 1;
+        }
+        if (document.getElementById('gw-adm-users-next')) {
+          document.getElementById('gw-adm-users-next').disabled = state.adminUsersPage >= uTotalPages;
         }
       }
     }
@@ -3416,6 +4157,31 @@
       document.getElementById('gw-login-form')?.addEventListener('submit', handleLoginSubmit);
       document.getElementById('gw-register-form')?.addEventListener('submit', handleRegisterSubmit);
 
+      // Driver registration face & plate photo uploads
+      document.getElementById('gw-reg-driver-face-input')?.addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        state.regDriverFacePhoto = await readImageAsDataUrl(f, 480);
+        const img = document.getElementById('gw-reg-driver-face-preview');
+        const wrap = document.getElementById('gw-reg-driver-face-preview-wrap');
+        if (img && wrap && state.regDriverFacePhoto) {
+          img.src = state.regDriverFacePhoto;
+          wrap.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('gw-reg-driver-plate-input')?.addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        state.regDriverPlatePhoto = await readImageAsDataUrl(f, 540);
+        const img = document.getElementById('gw-reg-driver-plate-preview');
+        const wrap = document.getElementById('gw-reg-driver-plate-preview-wrap');
+        if (img && wrap && state.regDriverPlatePhoto) {
+          img.src = state.regDriverPlatePhoto;
+          wrap.classList.remove('hidden');
+        }
+      });
+
       document.querySelectorAll('[data-back-home]').forEach((btn) => {
         btn.addEventListener('click', () => backToBeranda(btn.dataset.backHome));
       });
@@ -3435,6 +4201,10 @@
       document.querySelectorAll('[data-adm-nav]').forEach((btn) => {
         btn.addEventListener('click', () => switchAdminTab(btn.dataset.admNav));
       });
+
+      // Driver ON / OFF buttons
+      document.getElementById('gw-drv-btn-on')?.addEventListener('click', () => setDriverOnlineStatus(true));
+      document.getElementById('gw-drv-btn-off')?.addEventListener('click', () => setDriverOnlineStatus(false));
 
       // Address autocomplete & buttons
       let pickupTimer = null;
@@ -3550,7 +4320,28 @@
       });
       document.getElementById('gw-confirm-delete-menu-btn')?.addEventListener('click', confirmDeleteMenu);
 
-      // Admin Config, Payment Accounts, Top-Up Search & Pagination, Batch & Users
+      // Proof Preview Modal
+      document.getElementById('gw-close-proof-modal-btn')?.addEventListener('click', () => {
+        document.getElementById('gw-proof-modal')?.classList.add('hidden');
+      });
+
+      // Reset PIN & Delete User Modals (Master Admin)
+      document.getElementById('gw-close-reset-pin-btn')?.addEventListener('click', () => {
+        document.getElementById('gw-reset-pin-modal')?.classList.add('hidden');
+      });
+      document.getElementById('gw-random-pin-btn')?.addEventListener('click', () => {
+        const inp = document.getElementById('gw-reset-pin-new-val');
+        if (inp) inp.value = String(Math.floor(100000 + Math.random() * 900000));
+      });
+      document.getElementById('gw-reset-pin-form')?.addEventListener('submit', handleResetPinSubmit);
+
+      document.getElementById('gw-cancel-delete-user-btn')?.addEventListener('click', () => {
+        pendingDeleteUserId = null;
+        document.getElementById('gw-delete-user-modal')?.classList.add('hidden');
+      });
+      document.getElementById('gw-confirm-delete-user-btn')?.addEventListener('click', confirmDeleteUser);
+
+      // Admin Config, Rotate Default Admin PIN, Payment Accounts, Top-Up Search & Pagination, Batch & Users
       document.getElementById('gw-admin-config-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         state.config = sanitizeForFirestore({
@@ -3567,6 +4358,7 @@
         renderAll();
       });
 
+      document.getElementById('gw-rotate-admin-pin-form')?.addEventListener('submit', handleRotateAdminPin);
       document.getElementById('gw-pay-method-form')?.addEventListener('submit', handleAddPaymentMethod);
 
       document.getElementById('gw-adm-topup-search')?.addEventListener('input', (e) => {
@@ -3593,16 +4385,48 @@
         renderAll();
       });
 
-      document.getElementById('gw-create-batch-btn')?.addEventListener('click', createSolvedBatch);
+      // Batch Proof Upload & Submit
+      document.getElementById('gw-batch-proof-input')?.addEventListener('change', async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        state.batchProofPhoto = await readImageAsDataUrl(f, 640);
+        const img = document.getElementById('gw-batch-proof-preview');
+        const wrap = document.getElementById('gw-batch-proof-preview-wrap');
+        if (img && wrap && state.batchProofPhoto) {
+          img.src = state.batchProofPhoto;
+          wrap.classList.remove('hidden');
+        }
+      });
+      document.getElementById('gw-create-batch-form')?.addEventListener('submit', createSolvedBatch);
 
+      // Users Search & Pagination (5, 10, 15, 25, 50, 100)
       document.getElementById('gw-adm-users-search')?.addEventListener('input', (e) => {
         state.adminUsersSearch = e.target.value;
+        state.adminUsersPage = 1;
+        renderAll();
+      });
+
+      document.getElementById('gw-adm-users-pagesize')?.addEventListener('change', (e) => {
+        state.adminUsersPageSize = Number(e.target.value) || 10;
+        state.adminUsersPage = 1;
+        renderAll();
+      });
+
+      document.getElementById('gw-adm-users-prev')?.addEventListener('click', () => {
+        if (state.adminUsersPage > 1) {
+          state.adminUsersPage -= 1;
+          renderAll();
+        }
+      });
+
+      document.getElementById('gw-adm-users-next')?.addEventListener('click', () => {
+        state.adminUsersPage += 1;
         renderAll();
       });
 
       document.getElementById('gw-toggle-all-pins-btn')?.addEventListener('click', (e) => {
         state.showAllPins = !state.showAllPins;
-        e.currentTarget.textContent = state.showAllPins ? 'Sembunyikan PIN' : 'Lihat Semua PIN';
+        e.currentTarget.textContent = state.showAllPins ? 'Sembunyikan' : 'Lihat PIN';
         renderAll();
       });
 
