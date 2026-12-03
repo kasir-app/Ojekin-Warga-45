@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gojek Warga - Aplikasi Super App Warga</title>
+  <title>Ojekin Warga - Aplikasi Super App Warga</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -41,39 +41,69 @@
 
   <!-- Main Container -->
   <div class="max-w-[480px] mx-auto px-3 pt-3 space-y-3">
-    <!-- App Header -->
-    <header class="rounded-3xl bg-gradient-to-r from-sky-600 via-sky-500 to-cyan-500 text-white p-4 shadow-lg border border-sky-300/50">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-2xl bg-white/20 border border-white/40 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="5.5" cy="17.5" r="2.5"></circle>
-              <circle cx="18.5" cy="17.5" r="2.5"></circle>
-              <path d="M8 17.5h7l-2.5-5.5H8l-2.5 5.5zM15 6h3l2 5h-5l-2-5z"></path>
+    <!-- Top App Header with Ojekin Warga 45 Logo -->
+    <header class="card rounded-3xl p-4">
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-sky-400 shadow-md shrink-0 relative bg-gradient-to-b from-sky-500 to-blue-700">
+            <img src="logo-ojekin-warga.png" alt="Ojekin Warga 45" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('logoSvgFallback').classList.remove('hidden');" />
+            <svg id="logoSvgFallback" class="w-full h-full hidden" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="65%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
+              </defs>
+              <rect width="120" height="120" rx="22" fill="url(#skyBg)"/>
+              <!-- Monas Silhouette -->
+              <rect x="93" y="24" width="4" height="44" fill="#f8fafc"/>
+              <polygon points="90,68 100,68 97,58 93,58" fill="#e2e8f0"/>
+              <circle cx="95" cy="21" r="3" fill="#facc15"/>
+              <!-- Passenger Red Helmet -->
+              <circle cx="38" cy="44" r="10" fill="#ef4444"/>
+              <circle cx="38" cy="46" r="6" fill="#fde68a"/>
+              <rect x="30" y="54" width="16" height="18" rx="6" fill="#fb7185"/>
+              <!-- Driver Green Helmet -->
+              <circle cx="55" cy="40" r="12" fill="#16a34a"/>
+              <circle cx="55" cy="42" r="7" fill="#fde68a"/>
+              <rect x="44" y="52" width="22" height="22" rx="7" fill="#22c55e"/>
+              <!-- Red Location Pin -->
+              <path d="M84 48c-6 0-11 5-11 11 0 8 11 18 11 18s11-10 11-18c0-6-5-11-11-11z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="84" cy="59" r="4" fill="#ffffff"/>
+              <!-- Badge Ojekin Warga 45 -->
+              <rect x="8" y="72" width="72" height="26" rx="7" fill="#1e3a8a" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="44" y="83" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800" font-family="Inter,sans-serif">Ojekin</text>
+              <text x="44" y="94" text-anchor="middle" fill="#facc15" font-size="11" font-weight="800" font-family="Inter,sans-serif">Warga</text>
+              <rect x="82" y="72" width="30" height="26" rx="7" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+              <text x="97" y="90" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900" font-family="Inter,sans-serif">45</text>
+              <rect x="10" y="101" width="100" height="12" rx="6" fill="#facc15"/>
+              <text x="60" y="109.5" text-anchor="middle" fill="#0f172a" font-size="6.8" font-weight="800" font-family="Inter,sans-serif">Antar Jemput, Lebih Mudah</text>
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 class="text-base font-extrabold tracking-tight truncate">Gojek Warga</h1>
-            <p class="text-[11px] text-sky-100 truncate">Super App Warga • Rute Jalan OSRM</p>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold">Ojekin Warga 45</span>
+            <h1 class="text-base font-extrabold text-slate-900 tracking-tight truncate mt-0.5">Ojekin Warga</h1>
+            <p class="text-[11px] font-medium text-sky-700 truncate">Antar Jemput, Lebih Mudah</p>
           </div>
         </div>
         <div class="text-right shrink-0">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/30 text-[10px] font-bold">
-            <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-[10px] font-bold text-sky-900">
+            <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
             <span id="cloudText">Menghubungkan...</span>
           </div>
-          <div class="text-[10px] text-sky-100 mt-0.5">aplikasi-toko-1ff5f</div>
+          <div class="text-[10px] text-slate-400 mt-1">aplikasi-toko-1ff5f</div>
         </div>
       </div>
 
-      <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between gap-2 text-xs">
+      <div class="mt-3 pt-2.5 border-t border-sky-100 flex items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 min-w-0">
-          <span id="sessRole" class="px-2 py-0.5 rounded-lg bg-white/20 font-bold text-[10px] uppercase">TAMU</span>
-          <span id="sessName" class="font-semibold truncate">Belum masuk</span>
+          <span id="sessRole" class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-800 font-bold text-[10px] uppercase">TAMU</span>
+          <span id="sessName" class="font-semibold text-slate-700 truncate">Belum masuk</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <span id="sessSaldo" class="px-2.5 py-0.5 rounded-lg bg-emerald-400/25 border border-emerald-200/40 font-bold text-[11px] hidden">Saldo Rp0</span>
-          <button type="button" id="btnLogout" onclick="logoutTab()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold hidden">Keluar</button>
+          <span id="sessSaldo" class="px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold text-[11px] hidden">Saldo Rp0</span>
+          <button type="button" id="btnLogout" onclick="logoutTab()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold hidden">Keluar</button>
         </div>
       </div>
     </header>
@@ -225,7 +255,7 @@
         <button type="button" id="cTabOrder" onclick="setCustTab('order')" class="py-2 rounded-xl bg-amber-500 text-white">Pesan</button>
         <button type="button" id="cTabStores" onclick="setCustTab('stores')" class="py-2 rounded-xl text-slate-600">Toko (2+)</button>
         <button type="button" id="cTabOrders" onclick="setCustTab('orders')" class="py-2 rounded-xl text-slate-600">Pesanan</button>
-        <button type="button" id="cTabWallet" onclick="setCustTab('wallet')" class="py-2 rounded-xl text-slate-600">Top-Up</button>
+        <button type="button" id="cTabWallet" onclick="setCustTab('wallet')" class="py-2 rounded-xl text-slate-600">Top-Up &amp; Cair</button>
       </div>
 
       <!-- Customer Order Form -->
@@ -343,6 +373,12 @@
         <button type="button" onclick="createCustomerOrder()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 text-white text-sm font-extrabold shadow">
           Buat Pesanan Sekarang
         </button>
+
+        <!-- Call Center List in Customer Portal -->
+        <div id="custCallCenterBox" class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2 hidden">
+          <div class="text-xs font-extrabold text-indigo-950">Call Center &amp; Bantuan Admin</div>
+          <div id="custCallCenterList" class="space-y-1.5"></div>
+        </div>
       </div>
 
       <!-- Customer Multi-Store Catalog -->
@@ -365,12 +401,12 @@
         <div id="custOrdersList" class="space-y-3"></div>
       </div>
 
-      <!-- Customer Top-Up -->
+      <!-- Customer Top-Up & Pencairan Saldo -->
       <div id="cPanelWallet" class="card rounded-3xl p-4 space-y-3 hidden">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-sm font-extrabold text-slate-800">Top-Up Saldo Warga</h2>
-            <p class="text-[11px] text-slate-500">Transfer manual ke rekening/e-wallet resmi warga</p>
+            <h2 class="text-sm font-extrabold text-slate-800">Top-Up &amp; Pencairan Saldo Warga</h2>
+            <p class="text-[11px] text-slate-500">Transfer manual &amp; unggah bukti foto transfer</p>
           </div>
           <div class="text-right">
             <div class="text-[10px] text-slate-500">Saldo</div>
@@ -379,13 +415,34 @@
         </div>
         <div id="walletBankList" class="space-y-1.5"></div>
         <form onsubmit="submitTopup(event)" class="space-y-2 pt-2 border-t border-slate-100">
+          <div class="text-xs font-extrabold text-sky-900">1. Ajukan Top-Up Saldo</div>
           <input id="inTopupAmt" type="number" min="10000" step="1000" required placeholder="Nominal Top-Up (Min Rp10.000)" class="w-full rounded-xl border border-sky-200 px-3 py-2 text-xs font-bold" />
           <select id="selTopupAcc" class="w-full rounded-xl border border-sky-200 bg-white px-3 py-2 text-xs font-bold"></select>
-          <input type="file" accept="image/*" onchange="handleImgPreview(this, 'prevTopupProof')" class="w-full text-xs" />
-          <img id="prevTopupProof" alt="Bukti" class="w-full h-20 object-cover rounded-xl hidden" />
+          <div>
+            <label class="block text-[10px] font-bold text-slate-600 mb-1">Upload Bukti Foto Transfer Top-Up</label>
+            <input type="file" accept="image/*" onchange="handleImgPreview(this, 'prevTopupProof')" class="w-full text-xs" />
+            <img id="prevTopupProof" alt="Bukti" class="mt-1.5 w-full h-24 object-cover rounded-xl hidden" />
+          </div>
           <button type="submit" class="w-full py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold">Kirim Pengajuan Top-Up</button>
         </form>
-        <div id="custTopupsList" class="space-y-1.5 pt-1"></div>
+
+        <div class="pt-2 border-t border-slate-100 space-y-2">
+          <div class="text-xs font-extrabold text-slate-800">Riwayat Top-Up Saya</div>
+          <div id="custTopupsList" class="space-y-1.5"></div>
+        </div>
+
+        <form onsubmit="requestCustomerWithdraw(event)" class="pt-2 border-t border-slate-100 space-y-2">
+          <div class="text-xs font-extrabold text-amber-900">2. Tarik / Cairkan Saldo Warga ke Rekening/E-Wallet</div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="inCustWdAmt" type="number" min="10000" step="1000" required placeholder="Nominal Tarik" class="rounded-xl border border-amber-200 px-3 py-2 text-xs font-bold" />
+            <input id="inCustWdDest" type="text" required placeholder="No. Rekening / GoPay" class="rounded-xl border border-amber-200 px-3 py-2 text-xs" />
+          </div>
+          <button type="submit" class="w-full py-2 rounded-xl bg-amber-500 text-white text-xs font-extrabold">Ajukan Transfer Pencairan Saldo</button>
+        </form>
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold text-slate-700">Status Transfer dari Master Admin</div>
+          <div id="custPayoutsList" class="space-y-1.5"></div>
+        </div>
       </div>
     </section>
 
@@ -420,6 +477,12 @@
         <button type="button" onclick="requestPayout('driver')" class="w-full py-2.5 rounded-2xl bg-amber-500 text-white text-xs font-extrabold">
           Ajukan Pencairan Pendapatan Driver
         </button>
+
+        <!-- Call Center List in Driver Portal -->
+        <div id="drvCallCenterBox" class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2 hidden">
+          <div class="text-xs font-extrabold text-indigo-950">Call Center &amp; Koordinasi Admin</div>
+          <div id="drvCallCenterList" class="space-y-1.5"></div>
+        </div>
       </div>
 
       <div class="card rounded-3xl p-4 space-y-2.5">
@@ -428,7 +491,7 @@
       </div>
 
       <div class="card rounded-3xl p-4 space-y-2">
-        <h3 class="text-xs font-extrabold uppercase text-slate-600">Status Pencairan Driver</h3>
+        <h3 class="text-xs font-extrabold uppercase text-slate-600">Status Pencairan &amp; Bukti Transfer Admin</h3>
         <div id="drvPayoutsList" class="space-y-2"></div>
       </div>
     </section>
@@ -446,6 +509,11 @@
           Skema Merchant Aktif: Komisi App 10% (Bersih Toko 90%) • Ongkir OSRM Rp2.000/km
         </div>
         <div id="merchStoresList" class="space-y-3"></div>
+        <!-- Call Center List in Merchant Portal -->
+        <div id="merchCallCenterBox" class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3 space-y-2 hidden">
+          <div class="text-xs font-extrabold text-indigo-950">Call Center &amp; Koordinasi Admin</div>
+          <div id="merchCallCenterList" class="space-y-1.5"></div>
+        </div>
       </div>
 
       <form id="mPanelNew" onsubmit="createStore(event)" class="card rounded-3xl p-4 space-y-2.5 hidden">
@@ -467,7 +535,7 @@
         </div>
         <div id="merchOrdersList" class="space-y-2"></div>
         <div class="pt-2 border-t border-slate-100 space-y-1.5">
-          <div class="text-xs font-extrabold text-slate-700">Riwayat Pencairan Toko</div>
+          <div class="text-xs font-extrabold text-slate-700">Status Pencairan &amp; Bukti Transfer Admin</div>
           <div id="merchPayoutsList" class="space-y-1.5"></div>
         </div>
       </div>
@@ -475,22 +543,71 @@
 
     <!-- 6. MASTER ADMIN PORTAL -->
     <section id="vAdmin" class="space-y-3 hidden">
-      <div class="card rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px] font-extrabold">
-        <button type="button" id="aTabTopup" onclick="setAdminTab('topup')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white shrink-0">Top-Up</button>
-        <button type="button" id="aTabUsers" onclick="setAdminTab('users')" class="px-3 py-2 rounded-xl text-slate-600 shrink-0">Akun &amp; PIN</button>
-        <button type="button" id="aTabSetoran" onclick="setAdminTab('setoran')" class="px-3 py-2 rounded-xl text-slate-600 shrink-0">Setoran</button>
-        <button type="button" id="aTabBatch" onclick="setAdminTab('batch')" class="px-3 py-2 rounded-xl text-slate-600 shrink-0">Batch Solved</button>
-        <button type="button" id="aTabTarif" onclick="setAdminTab('tarif')" class="px-3 py-2 rounded-xl text-slate-600 shrink-0">Tarif</button>
-        <button type="button" id="aTabKas" onclick="setAdminTab('kas')" class="px-3 py-2 rounded-xl text-slate-600 shrink-0">Kas</button>
-        <button type="button" id="aTabOrder" onclick="setAdminTab('order')" class="px-3 py-2 rounded-xl text-slate-600 shrink-0">Order</button>
+      <!-- 4-Column, 2-Row Grid so ALL 8 Admin Tabs are visible without horizontal clipping -->
+      <div class="card rounded-2xl p-1.5 grid grid-cols-4 gap-1 text-[10.5px] font-extrabold">
+        <button type="button" id="aTabTopup" onclick="setAdminTab('topup')" class="px-1.5 py-2 rounded-xl bg-indigo-600 text-white shadow-xs text-center leading-tight">Top-Up</button>
+        <button type="button" id="aTabUsers" onclick="setAdminTab('users')" class="px-1.5 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 text-center leading-tight">Akun &amp; PIN</button>
+        <button type="button" id="aTabCallCenter" onclick="setAdminTab('callcenter')" class="px-1.5 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 text-center leading-tight">Call Center</button>
+        <button type="button" id="aTabSetoran" onclick="setAdminTab('setoran')" class="px-1.5 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 text-center leading-tight">Setoran</button>
+        <button type="button" id="aTabBatch" onclick="setAdminTab('batch')" class="px-1.5 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 text-center leading-tight">Batch Solved</button>
+        <button type="button" id="aTabTarif" onclick="setAdminTab('tarif')" class="px-1.5 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 text-center leading-tight">Tarif</button>
+        <button type="button" id="aTabKas" onclick="setAdminTab('kas')" class="px-1.5 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 text-center leading-tight">Kas</button>
+        <button type="button" id="aTabOrder" onclick="setAdminTab('order')" class="px-1.5 py-2 rounded-xl text-slate-600 hover:bg-indigo-50 text-center leading-tight">Order</button>
       </div>
 
-      <!-- Admin Top-Up -->
+      <!-- Admin Top-Up (Enhanced: Yellow Pending vs Green Approved, Receipt Verification, Search & Pagination 5..50) -->
       <div id="aPanelTopup" class="space-y-3">
-        <div class="card rounded-3xl p-4 space-y-2">
-          <h2 class="text-sm font-extrabold text-slate-800">Antrean Top-Up Warga</h2>
+        <!-- 1. Antrean Top-Up Warga (Pending = Yellow) -->
+        <div class="card rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-800">Antrean Top-Up Warga</h2>
+              <p class="text-[10px] text-slate-500">Kuning = Menunggu verifikasi • Hijau = Berhasil di-approve</p>
+            </div>
+            <select id="selTopupQueueSize" onchange="state.topupQueuePage=1; renderAdminTopups()" class="rounded-xl border border-amber-300 bg-amber-50 px-2 py-1 text-xs font-extrabold text-amber-900">
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+          <input id="inSearchTopupQueue" type="text" oninput="state.topupQueuePage=1; renderAdminTopups()" placeholder="Cari antrean (nama, nominal, metode/rekening)..." class="w-full rounded-xl border border-amber-200 bg-amber-50/40 px-3 py-2 text-xs" />
           <div id="admTopupsList" class="space-y-2"></div>
+          <div id="admTopupQueuePager" class="flex items-center justify-between text-[11px] font-bold text-slate-600 pt-1"></div>
         </div>
+
+        <!-- 2. History Top-Up Customer (Search, Pagination 5..50, Color Status, Action Menu) -->
+        <div class="card rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800">History Top-Up Customer</h3>
+              <p class="text-[10px] text-slate-500">Cek bukti transfer, approve, tolak, atau hapus riwayat</p>
+            </div>
+            <select id="selTopupHistSize" onchange="state.topupHistPage=1; renderAdminTopups()" class="rounded-xl border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-extrabold text-indigo-900">
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <input id="inSearchTopupHist" type="text" oninput="state.topupHistPage=1; renderAdminTopups()" placeholder="Cari nama, nominal, bank..." class="col-span-2 rounded-xl border border-indigo-200 px-3 py-2 text-xs" />
+            <select id="selTopupHistStatus" onchange="state.topupHistPage=1; renderAdminTopups()" class="rounded-xl border border-indigo-200 bg-white px-2 py-2 text-xs font-bold">
+              <option value="all">Semua Status</option>
+              <option value="Menunggu">Kuning (Pending)</option>
+              <option value="Disetujui">Hijau (Approved)</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+          <div id="admTopupHistoryList" class="space-y-2"></div>
+          <div id="admTopupHistPager" class="flex items-center justify-between text-[11px] font-bold text-slate-600 pt-1"></div>
+        </div>
+
+        <!-- 3. Rekening / E-Wallet Top-Up Manual -->
         <div class="card rounded-3xl p-4 space-y-2">
           <h3 class="text-xs font-extrabold text-slate-700">Rekening / E-Wallet Top-Up Manual</h3>
           <form onsubmit="saveTopupAccount(event)" class="space-y-2">
@@ -556,16 +673,67 @@
         </div>
       </div>
 
-      <!-- Admin Setoran -->
-      <div id="aPanelSetoran" class="card rounded-3xl p-4 space-y-2.5 hidden">
-        <h2 class="text-sm font-extrabold text-slate-800">Setoran &amp; Pencairan (BELUM DITRANSFER → SOLVED)</h2>
-        <div id="admSetoranList" class="space-y-2.5"></div>
+      <!-- Admin Call Center (Multi-number CRUD synced to gw_config/callcenters) -->
+      <div id="aPanelCallCenter" class="card rounded-3xl p-4 space-y-3 hidden">
+        <div>
+          <h2 class="text-sm font-extrabold text-slate-800">Kelola Nomor Call Center</h2>
+          <p class="text-[11px] text-slate-500">Tambahkan lebih dari 1 nomor admin. Otomatis tampil di portal Customer, Driver &amp; Merchant.</p>
+        </div>
+        <form onsubmit="saveCallCenter(event)" class="space-y-2">
+          <input type="hidden" id="inCcId" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="inCcLabel" type="text" required placeholder="Label (Mis: Call Center Utama)" class="rounded-xl border border-indigo-200 px-3 py-2 text-xs font-bold" />
+            <input id="inCcPhone" type="tel" required placeholder="No. HP / WA (0812...)" class="rounded-xl border border-indigo-200 px-3 py-2 text-xs font-bold" />
+          </div>
+          <div class="flex gap-2">
+            <input id="inCcNote" type="text" placeholder="Catatan / Jam Layanan (24 Jam)" class="flex-1 rounded-xl border border-indigo-200 px-3 py-2 text-xs" />
+            <select id="selCcActive" class="rounded-xl border border-indigo-200 px-2.5 py-2 text-xs font-bold">
+              <option value="true">Aktif</option>
+              <option value="false">Nonaktif</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <button type="submit" id="btnSaveCc" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Tambah Nomor Call Center</button>
+            <button type="button" id="btnCancelCc" onclick="resetCcForm()" class="px-3 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hidden">Batal</button>
+          </div>
+        </form>
+        <div id="admCallCentersList" class="space-y-2"></div>
+      </div>
+
+      <!-- Admin Setoran (Net Master Admin Breakdown + BELUM DITRANSFER -> SOLVED with Photo Documentation) -->
+      <div id="aPanelSetoran" class="space-y-3 hidden">
+        <div class="card rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-800">Pendapatan Bersih Master Admin</h2>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Potongan Otomatis</span>
+          </div>
+          <div id="admNetBreakdownSetoran" class="grid grid-cols-2 gap-2 text-xs"></div>
+        </div>
+
+        <div class="card rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-800">Daftar Transfer (Merchant, Driver, Customer)</h2>
+              <p class="text-[10px] text-slate-500">Tandai BELUM DITRANSFER → Upload bukti foto → SOLVED (sinkron otomatis)</p>
+            </div>
+            <select id="selSetoranRole" onchange="renderAll()" class="rounded-xl border border-indigo-200 bg-white px-2 py-1 text-xs font-bold">
+              <option value="all">Semua Peran</option>
+              <option value="merchant">Merchant</option>
+              <option value="driver">Driver</option>
+              <option value="customer">Customer</option>
+            </select>
+          </div>
+          <div id="admSetoranList" class="space-y-2.5"></div>
+        </div>
       </div>
 
       <!-- Admin Batch Solved -->
       <div id="aPanelBatch" class="card rounded-3xl p-4 space-y-2.5 hidden">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-slate-800">Batch Solved</h2>
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-800">Batch Solved &amp; Dokumentasi Transfer</h2>
+            <p class="text-[10px] text-slate-500">Riwayat transfer yang sudah SOLVED beserta foto bukti</p>
+          </div>
           <button type="button" onclick="exportExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">Ekspor .XLSX</button>
         </div>
         <div id="admBatchList" class="space-y-2"></div>
@@ -609,10 +777,13 @@
         </button>
       </form>
 
-      <!-- Admin Kas -->
-      <div id="aPanelKas" class="card rounded-3xl p-4 space-y-2.5 hidden">
+      <!-- Admin Kas (Detailed Net Earnings from Customer, Merchant, Driver + Payout Balances) -->
+      <div id="aPanelKas" class="card rounded-3xl p-4 space-y-3 hidden">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-slate-800">Kas &amp; Ringkasan Keuangan</h2>
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-800">Kas &amp; Pendapatan Bersih Master Admin</h2>
+            <p class="text-[10px] text-slate-500">Rincian potongan dari Customer, Merchant &amp; Driver</p>
+          </div>
           <button type="button" onclick="exportExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">Download .XLSX</button>
         </div>
         <div id="admKasGrid" class="grid grid-cols-2 gap-2 text-xs"></div>
@@ -627,6 +798,25 @@
         <div id="admOrdersList" class="space-y-2"></div>
       </div>
     </section>
+  </div>
+
+  <!-- MODAL: CEK BUKTI TOP-UP / DOKUMENTASI TRANSFER -->
+  <div id="modalProof" class="fixed inset-0 z-[80] bg-slate-950/75 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl max-w-[430px] w-full p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div>
+          <h3 id="proofTitle" class="text-sm font-extrabold text-slate-900">Verifikasi Bukti Transfer</h3>
+          <p id="proofSub" class="text-[11px] text-slate-500">Pastikan nominal &amp; rekening tujuan sesuai</p>
+        </div>
+        <button type="button" onclick="toggle('modalProof', false)" class="w-7 h-7 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
+      </div>
+      <div id="proofMeta" class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1"></div>
+      <div id="proofImgWrap" class="rounded-2xl border border-slate-200 bg-slate-100 overflow-hidden flex items-center justify-center min-h-[160px]">
+        <img id="proofImg" alt="Bukti Transfer" class="max-h-[300px] w-auto object-contain hidden" />
+        <div id="proofNoImg" class="text-xs text-slate-400 p-6 text-center">Pengguna belum mengunggah foto bukti transfer.</div>
+      </div>
+      <div id="proofActions" class="flex gap-2 pt-1"></div>
+    </div>
   </div>
 
   <!-- MODAL: EDIT / HAPUS MENU -->
@@ -720,6 +910,11 @@
     window.toggle = (id, show) => { const el = $(id); if (el) el.classList.toggle("hidden", !show); };
     const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const rp = (n) => "Rp" + Math.round(Number(n || 0) || 0).toLocaleString("id-ID");
+    const fmtDate = (iso) => {
+      if (!iso) return "-";
+      try { return new Date(iso).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
+      catch (_) { return String(iso); }
+    };
 
     let toastT = null;
     window.toast = (msg, kind = "info") => {
@@ -765,7 +960,7 @@
     let db = null;
     try {
       const app = initializeApp({
-        apiKey: "AIzaSyD-DEMO-GOJEK-WARGA-KEY",
+        apiKey: "AIzaSyD-DEMO-OJEKIN-WARGA-KEY",
         authDomain: "aplikasi-toko-1ff5f.firebaseapp.com",
         projectId: "aplikasi-toko-1ff5f",
         storageBucket: "aplikasi-toko-1ff5f.appspot.com",
@@ -781,16 +976,16 @@
       batches: "gw_batches", config: "gw_config"
     };
 
-    const TAB_KEY = "gw_sess_" + (() => {
+    const TAB_KEY = "ow_sess_" + (() => {
       try {
-        let k = sessionStorage.getItem("gw_tid");
-        if (!k) { k = "t" + Math.random().toString(36).slice(2, 8); sessionStorage.setItem("gw_tid", k); }
+        let k = sessionStorage.getItem("ow_tid");
+        if (!k) { k = "t" + Math.random().toString(36).slice(2, 8); sessionStorage.setItem("ow_tid", k); }
         return k;
       } catch (_) { return "t0"; }
     })();
 
     const MASTER_PIN_KEY = "769108";
-    const CACHE_KEY = "gw_cache_v5";
+    const CACHE_KEY = "ow_cache_v7";
 
     const state = {
       view: "home",
@@ -799,6 +994,8 @@
       userId: null,
       roleFilter: "all",
       revealedPins: new Set(),
+      topupQueuePage: 1,
+      topupHistPage: 1,
       tarif: {
         tarifDasar: 3000,
         tarifPerKm: 2000,
@@ -810,10 +1007,13 @@
       mainCfg: {
         defaultAdminPin: "882026",
         paymentAccounts: [
-          { id: "acc_1", provider: "GoPay", number: "0812-8890-1122", holder: "Bendahara Gojek Warga" },
+          { id: "acc_1", provider: "GoPay", number: "0812-8890-1122", holder: "Bendahara Ojekin Warga" },
           { id: "acc_2", provider: "BCA", number: "5240-9812-34", holder: "Paguyuban Warga" }
         ]
       },
+      callCenters: [
+        { id: "cc_1", label: "Call Center Utama", phone: "0812-8890-1122", note: "Layanan Warga 06.00 - 23.00", active: true }
+      ],
       users: [], stores: [], menus: [], orders: [], chats: [], calls: [],
       topups: [], deposits: [], batches: [],
       cart: [], pointA: null, pointB: null,
@@ -821,12 +1021,14 @@
       chatOrderId: null, chatChannel: "customer_driver",
       call: { id: null, orderId: null, channel: "customer_driver", peer: "", phone: "", status: "idle", muted: false, sec: 0, tmr: null, pc: null, stream: null, seenCands: new Set(), unsub: null }
     };
+    window.state = state;
 
     function saveCache() {
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(sanitizeForFirestore({
-          tarif: state.tarif, mainCfg: state.mainCfg, users: state.users, stores: state.stores,
-          menus: state.menus, orders: state.orders, chats: state.chats, topups: state.topups, deposits: state.deposits
+          tarif: state.tarif, mainCfg: state.mainCfg, callCenters: state.callCenters,
+          users: state.users, stores: state.stores, menus: state.menus, orders: state.orders,
+          chats: state.chats, topups: state.topups, deposits: state.deposits
         })));
       } catch (_) {}
     }
@@ -837,6 +1039,7 @@
         if (!d) return;
         if (d.tarif) state.tarif = { ...state.tarif, ...d.tarif };
         if (d.mainCfg) state.mainCfg = { ...state.mainCfg, ...d.mainCfg };
+        if (Array.isArray(d.callCenters)) state.callCenters = d.callCenters;
         ["users", "stores", "menus", "orders", "chats", "topups", "deposits"].forEach((k) => {
           if (Array.isArray(d[k])) state[k] = d[k];
         });
@@ -872,6 +1075,9 @@
 
         const mRef = doc(db, COLS.config, "main");
         if (!(await getDoc(mRef)).exists()) await setDoc(mRef, sanitizeForFirestore({ id: "main", ...state.mainCfg }), { merge: true });
+
+        const ccRef = doc(db, COLS.config, "callcenters");
+        if (!(await getDoc(ccRef)).exists()) await setDoc(ccRef, sanitizeForFirestore({ id: "callcenters", items: state.callCenters }), { merge: true });
 
         const s1 = doc(db, COLS.stores, "store_hb1");
         if (!(await getDoc(s1)).exists()) {
@@ -911,10 +1117,9 @@
       }
       seedIfEmpty();
 
-      // Real-time listener on gw_config/tarif for instant rate updates across Customer, Driver, Merchant
       onSnapshot(doc(db, COLS.config, "tarif"), (snap) => {
         setTxt("cloudText", "Cloud Online");
-        const dot = $("cloudDot"); if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-300";
+        const dot = $("cloudDot"); if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-500";
         if (snap.exists()) {
           const d = snap.data();
           state.tarif = {
@@ -941,10 +1146,21 @@
         }
       });
 
+      onSnapshot(doc(db, COLS.config, "callcenters"), (snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          if (Array.isArray(d.items)) {
+            state.callCenters = d.items;
+            saveCache();
+            renderAll();
+          }
+        }
+      });
+
       const bindCol = (col, key, cb) => {
         onSnapshot(collection(db, col), (snap) => {
           setTxt("cloudText", "Cloud Online");
-          const dot = $("cloudDot"); if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-300";
+          const dot = $("cloudDot"); if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-500";
           const arr = [];
           snap.forEach((x) => arr.push({ id: x.id, ...x.data() }));
           state[key] = arr;
@@ -1129,25 +1345,37 @@
     }
 
     // --- 4. IMAGE COMPRESSOR ---
-    window.handleImgPreview = (inp, imgId) => {
+    function compressFileToDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            const sc = Math.min(1, 520 / (im.width || 520));
+            const c = document.createElement("canvas");
+            c.width = Math.round(im.width * sc);
+            c.height = Math.round(im.height * sc);
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            resolve(c.toDataURL("image/jpeg", 0.72));
+          };
+          im.onerror = () => resolve(String(ev.target.result || ""));
+          im.src = ev.target.result;
+        };
+        r.onerror = () => resolve("");
+        r.readAsDataURL(file);
+      });
+    }
+
+    window.handleImgPreview = async (inp, imgId) => {
       const f = inp?.files?.[0];
       const img = $(imgId);
       if (!f || !img) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        const im = new Image();
-        im.onload = () => {
-          const sc = Math.min(1, 440 / (im.width || 440));
-          const c = document.createElement("canvas");
-          c.width = Math.round(im.width * sc);
-          c.height = Math.round(im.height * sc);
-          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
-          img.src = c.toDataURL("image/jpeg", 0.65);
-          img.classList.remove("hidden");
-        };
-        im.src = ev.target.result;
-      };
-      r.readAsDataURL(f);
+      const dataUrl = await compressFileToDataUrl(f);
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.classList.remove("hidden");
+      }
     };
 
     // --- 5. ADDRESS PARSER & BORDERLESS OSRM ROUTING ---
@@ -1433,7 +1661,7 @@
           })
         : [{
             storeId: grps[0]?.storeId || "",
-            storeName: grps[0]?.storeName || "Ojek & Antar Warga",
+            storeName: grps[0]?.storeName || "Ojekin Warga",
             merchantId: state.stores.find((s) => s.id === grps[0]?.storeId)?.merchantId || "",
             pickup: state.pointA.label,
             items: grps[0]?.items || [],
@@ -1468,7 +1696,10 @@
           storeId: sp.storeId, storeName: sp.storeName, merchantId: sp.merchantId,
           pickupAddress: sp.pickup, dropoffAddress: state.pointB.label,
           distanceKm: state.route.km, items: sp.items, menuSubtotal: sp.mSub,
-          ongkir: sp.ongkir, serviceFee: sp.fee, appCommission: drvComm + mchComm,
+          ongkir: sp.ongkir, serviceFee: sp.fee,
+          driverCommission: drvComm,
+          merchantCommission: mchComm,
+          appCommission: drvComm + mchComm,
           driverEarning: Math.max(2000, sp.ongkir - drvComm),
           merchantEarning: Math.max(0, sp.mSub - mchComm),
           totalAmount: sp.total, payMethod: pay, note: String($("inOrderNote")?.value || ""),
@@ -1492,7 +1723,7 @@
       toast("Pesanan dibatalkan.");
     };
 
-    // --- 7. DRIVER & MERCHANT ACTIONS ---
+    // --- 7. DRIVER, MERCHANT & CUSTOMER PAYOUT ACTIONS ---
     window.toggleDriverOnline = async () => {
       const u = me();
       if (!u || u.role !== "driver") return;
@@ -1531,10 +1762,33 @@
       const amt = Number(u.earnings || 0);
       if (amt <= 0) return toast("Pendapatan siap cair masih Rp0.", "error");
       const pid = "dep_" + Date.now();
-      await cloudSet(COLS.deposits, pid, { id: pid, userId: u.id, userName: u.name, role, amount: amt, status: "BELUM DITRANSFER", proofPhoto: "", createdAt: new Date().toISOString() });
+      await cloudSet(COLS.deposits, pid, {
+        id: pid, userId: u.id, userName: u.name, userPhone: u.phone || "", role,
+        amount: amt, destination: u.phone || "-", status: "BELUM DITRANSFER", proofPhoto: "", createdAt: new Date().toISOString()
+      });
       u.earnings = 0;
       await cloudUpdate(COLS.users, u.id, { earnings: 0 });
       toast("Pengajuan pencairan dikirim (BELUM DITRANSFER).", "success");
+    };
+
+    window.requestCustomerWithdraw = async (e) => {
+      e.preventDefault();
+      const u = me();
+      if (!u || u.role !== "customer") return;
+      const amt = Number($("inCustWdAmt")?.value || 0);
+      const dest = String($("inCustWdDest")?.value || "").trim();
+      if (amt < 10000) return toast("Minimal penarikan Rp10.000.", "error");
+      if (Number(u.balance || 0) < amt) return toast("Saldo Warga tidak mencukupi.", "error");
+      u.balance = Number(u.balance || 0) - amt;
+      await cloudUpdate(COLS.users, u.id, { balance: u.balance });
+      const pid = "dep_" + Date.now();
+      await cloudSet(COLS.deposits, pid, {
+        id: pid, userId: u.id, userName: u.name, userPhone: u.phone || "", role: "customer",
+        amount: amt, destination: dest, status: "BELUM DITRANSFER", proofPhoto: "", createdAt: new Date().toISOString()
+      });
+      $("inCustWdAmt").value = "";
+      $("inCustWdDest").value = "";
+      toast("Pengajuan transfer saldo dikirim ke Master Admin.", "success");
     };
 
     window.createStore = async (e) => {
@@ -1765,7 +2019,7 @@
       toggle("modalCall", false);
     };
 
-    // --- 9. MASTER ADMIN ACTIONS ---
+    // --- 9. MASTER ADMIN ACTIONS (TOP-UP VERIFICATION, USERS, CALL CENTER, SETORAN, TARIF) ---
     window.submitTopup = async (e) => {
       e.preventDefault();
       const u = me();
@@ -1775,24 +2029,116 @@
       const p = $("prevTopupProof");
       const tid = "top_" + Date.now();
       await cloudSet(COLS.topups, tid, {
-        id: tid, userId: u.id, userName: u.name, amount, method: $("selTopupAcc")?.value || "GoPay",
-        proofPhoto: p && !p.classList.contains("hidden") ? p.src : "", status: "Menunggu", createdAt: new Date().toISOString()
+        id: tid, userId: u.id, userName: u.name, userPhone: u.phone || "",
+        amount, method: $("selTopupAcc")?.value || "GoPay",
+        proofPhoto: p && !p.classList.contains("hidden") ? p.src : "",
+        status: "Menunggu", createdAt: new Date().toISOString()
       });
       $("inTopupAmt").value = "";
       if (p) p.classList.add("hidden");
-      toast("Pengajuan top-up terkirim.", "success");
+      toast("Pengajuan top-up terkirim (Menunggu verifikasi Admin).", "success");
+    };
+
+    window.openTopupProof = (tid) => {
+      const t = state.topups.find((x) => x.id === tid);
+      if (!t) return;
+      const usr = state.users.find((u) => u.id === t.userId);
+      const isPending = t.status === "Menunggu";
+      const isApproved = t.status === "Disetujui";
+      setTxt("proofTitle", "Cek Bukti Top-Up Customer");
+      setTxt("proofSub", "Pastikan nominal transfer & rekening tujuan sesuai");
+      const meta = $("proofMeta");
+      if (meta) {
+        meta.innerHTML = `
+          <div class="flex justify-between"><span>Customer:</span><b>${esc(t.userName)} (${esc(t.userPhone || usr?.phone || "-")})</b></div>
+          <div class="flex justify-between"><span>Nominal Top-Up:</span><b class="text-emerald-700">${rp(t.amount)}</b></div>
+          <div class="flex justify-between"><span>Tujuan Transfer:</span><b>${esc(t.method || "-")}</b></div>
+          <div class="flex justify-between"><span>Waktu Input:</span><b>${esc(fmtDate(t.createdAt))}</b></div>
+          <div class="flex justify-between items-center pt-1 border-t">
+            <span>Status Saat Ini:</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isPending ? "bg-amber-400 text-slate-950" : isApproved ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">
+              ${isPending ? "KUNING • MENUNGGU APPROVE" : isApproved ? "HIJAU • APPROVED" : "DITOLAK"}
+            </span>
+          </div>
+        `;
+      }
+      const img = $("proofImg");
+      const noImg = $("proofNoImg");
+      if (img && noImg) {
+        if (t.proofPhoto) {
+          img.src = t.proofPhoto;
+          img.classList.remove("hidden");
+          noImg.classList.add("hidden");
+        } else {
+          img.classList.add("hidden");
+          noImg.classList.remove("hidden");
+          noImg.textContent = "Customer belum mengunggah foto bukti transfer.";
+        }
+      }
+      const acts = $("proofActions");
+      if (acts) {
+        acts.innerHTML = isPending ? `
+          <button type="button" onclick="rejectTopup('${esc(t.id)}'); toggle('modalProof', false);" class="flex-1 py-2.5 rounded-xl bg-rose-100 text-rose-800 text-xs font-extrabold">Tolak</button>
+          <button type="button" onclick="approveTopup('${esc(t.id)}'); toggle('modalProof', false);" class="flex-1 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Sesuai &amp; Approve</button>
+        ` : `<button type="button" onclick="toggle('modalProof', false)" class="w-full py-2.5 rounded-xl bg-slate-800 text-white text-xs font-extrabold">Tutup</button>`;
+      }
+      toggle("modalProof", true);
+    };
+
+    window.openDepositProof = (did) => {
+      const d = state.deposits.find((x) => x.id === did);
+      if (!d) return;
+      const solved = d.status === "SOLVED";
+      setTxt("proofTitle", "Dokumentasi Bukti Transfer Admin");
+      setTxt("proofSub", `Transfer ke ${d.userName} (${String(d.role || "").toUpperCase()})`);
+      const meta = $("proofMeta");
+      if (meta) {
+        meta.innerHTML = `
+          <div class="flex justify-between"><span>Penerima:</span><b>${esc(d.userName)} (${esc(d.role)})</b></div>
+          <div class="flex justify-between"><span>Tujuan / No. HP:</span><b>${esc(d.destination || d.userPhone || "-")}</b></div>
+          <div class="flex justify-between"><span>Nominal Transfer:</span><b class="text-emerald-700">${rp(d.amount)}</b></div>
+          <div class="flex justify-between"><span>Status:</span><b class="${solved ? "text-emerald-700" : "text-amber-700"}">${solved ? "SOLVED" : "BELUM DITRANSFER"}</b></div>
+        `;
+      }
+      const img = $("proofImg");
+      const noImg = $("proofNoImg");
+      if (img && noImg) {
+        if (d.proofPhoto) {
+          img.src = d.proofPhoto;
+          img.classList.remove("hidden");
+          noImg.classList.add("hidden");
+        } else {
+          img.classList.add("hidden");
+          noImg.classList.remove("hidden");
+          noImg.textContent = "Belum ada foto bukti transfer yang dilampirkan.";
+        }
+      }
+      const acts = $("proofActions");
+      if (acts) acts.innerHTML = `<button type="button" onclick="toggle('modalProof', false)" class="w-full py-2.5 rounded-xl bg-slate-800 text-white text-xs font-extrabold">Tutup</button>`;
+      toggle("modalProof", true);
     };
 
     window.approveTopup = async (tid) => {
       const t = state.topups.find((x) => x.id === tid);
-      if (!t || t.status !== "Menunggu") return;
-      await cloudUpdate(COLS.topups, tid, { status: "Disetujui" });
+      if (!t || t.status === "Disetujui") return;
+      await cloudUpdate(COLS.topups, tid, { status: "Disetujui", approvedAt: new Date().toISOString() });
       const u = state.users.find((x) => x.id === t.userId);
-      if (u) { u.balance = Number(u.balance || 0) + Number(t.amount || 0); await cloudUpdate(COLS.users, u.id, { balance: u.balance }); }
-      toast("Top-up disetujui!", "success");
+      if (u) {
+        u.balance = Number(u.balance || 0) + Number(t.amount || 0);
+        await cloudUpdate(COLS.users, u.id, { balance: u.balance });
+      }
+      toast("Top-up berhasil di-approve (Status Hijau)!", "success");
     };
 
-    window.rejectTopup = async (tid) => { await cloudUpdate(COLS.topups, tid, { status: "Ditolak" }); toast("Top-up ditolak."); };
+    window.rejectTopup = async (tid) => {
+      await cloudUpdate(COLS.topups, tid, { status: "Ditolak" });
+      toast("Top-up ditolak.");
+    };
+
+    window.deleteTopup = async (tid) => {
+      await cloudDelete(COLS.topups, tid);
+      toast("Riwayat top-up dihapus.");
+    };
 
     window.saveTopupAccount = async (e) => {
       e.preventDefault();
@@ -1819,6 +2165,59 @@
       await cloudSet(COLS.config, "main", { defaultAdminPin: np });
       $("inMasterKey").value = ""; $("inNewAdminPin").value = "";
       toast("PIN Master Admin diperbarui!", "success");
+    };
+
+    window.saveCallCenter = async (e) => {
+      e.preventDefault();
+      const id = String($("inCcId")?.value || "").trim();
+      const label = String($("inCcLabel")?.value || "").trim();
+      const phone = String($("inCcPhone")?.value || "").trim();
+      const note = String($("inCcNote")?.value || "").trim();
+      const active = $("selCcActive")?.value !== "false";
+      if (!label || !phone) return toast("Isi label dan nomor Call Center.", "error");
+
+      const list = [...(state.callCenters || [])];
+      if (id) {
+        const idx = list.findIndex((x) => x.id === id);
+        if (idx >= 0) list[idx] = { ...list[idx], label, phone, note, active };
+      } else {
+        list.push({ id: "cc_" + Date.now(), label, phone, note, active });
+      }
+      state.callCenters = list;
+      await cloudSet(COLS.config, "callcenters", { id: "callcenters", items: list });
+      resetCcForm();
+      renderAll();
+      toast(id ? "Nomor Call Center diperbarui!" : "Nomor Call Center ditambahkan!", "success");
+    };
+
+    window.editCallCenter = (id) => {
+      const c = (state.callCenters || []).find((x) => x.id === id);
+      if (!c) return;
+      if ($("inCcId")) $("inCcId").value = c.id;
+      if ($("inCcLabel")) $("inCcLabel").value = c.label || "";
+      if ($("inCcPhone")) $("inCcPhone").value = c.phone || "";
+      if ($("inCcNote")) $("inCcNote").value = c.note || "";
+      if ($("selCcActive")) $("selCcActive").value = String(c.active !== false);
+      setTxt("btnSaveCc", "Simpan Perubahan");
+      toggle("btnCancelCc", true);
+    };
+
+    window.resetCcForm = () => {
+      if ($("inCcId")) $("inCcId").value = "";
+      if ($("inCcLabel")) $("inCcLabel").value = "";
+      if ($("inCcPhone")) $("inCcPhone").value = "";
+      if ($("inCcNote")) $("inCcNote").value = "";
+      if ($("selCcActive")) $("selCcActive").value = "true";
+      setTxt("btnSaveCc", "Tambah Nomor Call Center");
+      toggle("btnCancelCc", false);
+    };
+
+    window.delCallCenter = async (id) => {
+      const list = (state.callCenters || []).filter((x) => x.id !== id);
+      state.callCenters = list;
+      await cloudSet(COLS.config, "callcenters", { id: "callcenters", items: list });
+      renderAll();
+      toast("Nomor Call Center dihapus.");
     };
 
     window.setRoleFilter = (r) => {
@@ -1865,14 +2264,14 @@
       const inp = $("setProof_" + did);
       let proof = "";
       if (inp?.files?.[0]) {
-        proof = await new Promise((res) => {
-          const r = new FileReader();
-          r.onload = (ev) => res(ev.target.result);
-          r.readAsDataURL(inp.files[0]);
-        });
+        proof = await compressFileToDataUrl(inp.files[0]);
       }
-      await cloudUpdate(COLS.deposits, did, { status: "SOLVED", proofPhoto: proof });
-      toast("Setoran ditandai SOLVED!", "success");
+      await cloudUpdate(COLS.deposits, did, {
+        status: "SOLVED",
+        proofPhoto: proof,
+        solvedAt: new Date().toISOString()
+      });
+      toast("Status berubah SOLVED & bukti transfer tersinkron!", "success");
     };
 
     window.saveTarif = async (e) => {
@@ -1897,9 +2296,10 @@
       if (typeof XLSX === "undefined") return toast("Library XLSX belum siap.", "error");
       const wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.orders.length ? state.orders : [{ Info: "Kosong" }]), "Orders");
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.deposits.length ? state.deposits : [{ Info: "Kosong" }]), "Setoran");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.topups.length ? state.topups.map(({ proofPhoto, ...rest }) => rest) : [{ Info: "Kosong" }]), "TopUp");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.deposits.length ? state.deposits.map(({ proofPhoto, ...rest }) => rest) : [{ Info: "Kosong" }]), "Setoran");
       XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.users.length ? state.users : [{ Info: "Kosong" }]), "Users");
-      XLSX.writeFile(wb, "Gojek_Warga_Rekap.xlsx");
+      XLSX.writeFile(wb, "Ojekin_Warga_Rekap.xlsx");
       toast("File Excel diunduh.", "success");
     };
 
@@ -1924,15 +2324,218 @@
 
     window.setAdminTab = (t) => {
       const m = {
-        topup: ["aPanelTopup", "aTabTopup"], users: ["aPanelUsers", "aTabUsers"], setoran: ["aPanelSetoran", "aTabSetoran"],
-        batch: ["aPanelBatch", "aTabBatch"], tarif: ["aPanelTarif", "aTabTarif"], kas: ["aPanelKas", "aTabKas"], order: ["aPanelOrder", "aTabOrder"]
+        topup: ["aPanelTopup", "aTabTopup"], users: ["aPanelUsers", "aTabUsers"], callcenter: ["aPanelCallCenter", "aTabCallCenter"],
+        setoran: ["aPanelSetoran", "aTabSetoran"], batch: ["aPanelBatch", "aTabBatch"], tarif: ["aPanelTarif", "aTabTarif"],
+        kas: ["aPanelKas", "aTabKas"], order: ["aPanelOrder", "aTabOrder"]
       };
       Object.entries(m).forEach(([k, [p, b]]) => {
         toggle(p, k === t);
-        if ($(b)) $(b).className = "px-3 py-2 rounded-xl shrink-0 " + (k === t ? "bg-indigo-600 text-white" : "text-slate-600");
+        if ($(b)) {
+          $(b).className = "px-1.5 py-2 rounded-xl text-center leading-tight " + (k === t ? "bg-indigo-600 text-white shadow-xs" : "text-slate-600 hover:bg-indigo-50");
+        }
       });
       renderAll();
     };
+
+    function calcAdminNetRevenue() {
+      const t = state.tarif;
+      const done = state.orders.filter((o) => o.status === "Selesai");
+      let custFee = 0, merchCut = 0, drvCut = 0;
+      done.forEach((o) => {
+        const fee = Number(o.serviceFee ?? 0);
+        const mCut = o.merchantCommission != null ? Number(o.merchantCommission) : Math.round(Number(o.menuSubtotal || 0) * (t.komisiMerchantPct / 100));
+        const dCut = o.driverCommission != null ? Number(o.driverCommission) : Math.round(Number(o.ongkir || 0) * (t.komisiDriverPct / 100));
+        custFee += fee;
+        merchCut += mCut;
+        drvCut += dCut;
+      });
+      return {
+        custFee,
+        merchCut,
+        drvCut,
+        totalNet: custFee + merchCut + drvCut,
+        doneCount: done.length
+      };
+    }
+
+    function renderAdminNetCards(containerId) {
+      const box = $(containerId);
+      if (!box) return;
+      const r = calcAdminNetRevenue();
+      box.innerHTML = `
+        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-2.5">
+          <div class="text-[10px] text-slate-600">Potongan Customer</div>
+          <b class="text-sky-900 text-sm">${rp(r.custFee)}</b>
+        </div>
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-2.5">
+          <div class="text-[10px] text-slate-600">Potongan Merchant</div>
+          <b class="text-amber-900 text-sm">${rp(r.merchCut)}</b>
+        </div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-2.5">
+          <div class="text-[10px] text-slate-600">Potongan Driver</div>
+          <b class="text-emerald-900 text-sm">${rp(r.drvCut)}</b>
+        </div>
+        <div class="rounded-2xl bg-indigo-600 text-white p-2.5">
+          <div class="text-[10px] text-indigo-100">Total Bersih Admin (${r.doneCount} Order)</div>
+          <b class="text-sm">${rp(r.totalNet)}</b>
+        </div>
+      `;
+    }
+
+    window.renderAdminTopups = () => {
+      const sorted = [...state.topups].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+
+      // 1. Antrean Top-Up Warga (Pending = Yellow)
+      const qBox = $("admTopupsList");
+      const qPager = $("admTopupQueuePager");
+      if (qBox) {
+        const qSearch = String($("inSearchTopupQueue")?.value || "").trim().toLowerCase();
+        const qSize = Number($("selTopupQueueSize")?.value || 5);
+        const pendAll = sorted.filter((x) => {
+          if (x.status !== "Menunggu") return false;
+          if (!qSearch) return true;
+          return String(x.userName || "").toLowerCase().includes(qSearch) ||
+            String(x.userPhone || "").includes(qSearch) ||
+            String(x.amount || "").includes(qSearch) ||
+            String(x.method || "").toLowerCase().includes(qSearch);
+        });
+        const totalPages = Math.max(1, Math.ceil(pendAll.length / qSize));
+        if (state.topupQueuePage > totalPages) state.topupQueuePage = totalPages;
+        const start = (state.topupQueuePage - 1) * qSize;
+        const slice = pendAll.slice(start, start + qSize);
+
+        qBox.innerHTML = slice.length ? slice.map((x) => `
+          <div class="rounded-2xl border-2 border-amber-300 bg-amber-50 p-3 text-xs space-y-2">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <div class="font-extrabold text-slate-900">${esc(x.userName)} <span class="text-[10px] font-normal text-slate-600">${esc(x.userPhone || "")}</span></div>
+                <div class="text-[10px] text-slate-600">${esc(x.method || "-")} • ${esc(fmtDate(x.createdAt))}</div>
+              </div>
+              <div class="text-right">
+                <b class="text-amber-900 text-sm">${rp(x.amount)}</b>
+                <div><span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[9px] font-extrabold">BELUM APPROVE</span></div>
+              </div>
+            </div>
+            ${x.proofPhoto ? `
+              <div class="relative rounded-xl overflow-hidden border border-amber-300 bg-white">
+                <img src="${x.proofPhoto}" alt="Bukti Top-Up" class="w-full h-24 object-cover cursor-pointer" onclick="openTopupProof('${esc(x.id)}')" />
+              </div>
+            ` : `<div class="text-[10px] text-amber-800 italic">Tidak ada lampiran foto bukti.</div>`}
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+              <button type="button" onclick="openTopupProof('${esc(x.id)}')" class="py-1.5 rounded-xl bg-amber-200 hover:bg-amber-300 text-amber-950 font-extrabold text-[10px]">Cek Bukti</button>
+              <button type="button" onclick="rejectTopup('${esc(x.id)}')" class="py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-[10px]">Tolak</button>
+              <button type="button" onclick="approveTopup('${esc(x.id)}')" class="py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[10px]">Approve</button>
+            </div>
+          </div>
+        `).join("") : `<div class="text-xs text-slate-400 py-2">Tidak ada antrean top-up menunggu.</div>`;
+
+        if (qPager) {
+          qPager.innerHTML = pendAll.length ? `
+            <span>Hal ${state.topupQueuePage}/${totalPages} (${pendAll.length} antrean)</span>
+            <div class="flex gap-1">
+              <button type="button" ${state.topupQueuePage <= 1 ? "disabled" : ""} onclick="state.topupQueuePage--; renderAdminTopups()" class="px-2.5 py-1 rounded-lg bg-slate-100 disabled:opacity-40">Prev</button>
+              <button type="button" ${state.topupQueuePage >= totalPages ? "disabled" : ""} onclick="state.topupQueuePage++; renderAdminTopups()" class="px-2.5 py-1 rounded-lg bg-slate-100 disabled:opacity-40">Next</button>
+            </div>
+          ` : "";
+        }
+      }
+
+      // 2. History Top-Up Customer (Yellow = Menunggu, Green = Disetujui)
+      const hBox = $("admTopupHistoryList");
+      const hPager = $("admTopupHistPager");
+      if (hBox) {
+        const hSearch = String($("inSearchTopupHist")?.value || "").trim().toLowerCase();
+        const hStatus = $("selTopupHistStatus")?.value || "all";
+        const hSize = Number($("selTopupHistSize")?.value || 5);
+
+        const histAll = sorted.filter((x) => {
+          if (hStatus !== "all" && x.status !== hStatus) return false;
+          if (!hSearch) return true;
+          return String(x.userName || "").toLowerCase().includes(hSearch) ||
+            String(x.userPhone || "").includes(hSearch) ||
+            String(x.amount || "").includes(hSearch) ||
+            String(x.method || "").toLowerCase().includes(hSearch) ||
+            String(x.id || "").toLowerCase().includes(hSearch);
+        });
+
+        const totalPages = Math.max(1, Math.ceil(histAll.length / hSize));
+        if (state.topupHistPage > totalPages) state.topupHistPage = totalPages;
+        const start = (state.topupHistPage - 1) * hSize;
+        const slice = histAll.slice(start, start + hSize);
+
+        hBox.innerHTML = slice.length ? slice.map((x) => {
+          const isPending = x.status === "Menunggu";
+          const isApproved = x.status === "Disetujui";
+          const cardCls = isPending
+            ? "border-2 border-amber-300 bg-amber-50/90"
+            : isApproved
+            ? "border-2 border-emerald-300 bg-emerald-50/90"
+            : "border border-rose-200 bg-rose-50/60";
+          const badgeCls = isPending
+            ? "bg-amber-400 text-slate-950"
+            : isApproved
+            ? "bg-emerald-600 text-white"
+            : "bg-rose-600 text-white";
+          const badgeTxt = isPending ? "MENUNGGU (KUNING)" : isApproved ? "APPROVED (HIJAU)" : "DITOLAK";
+
+          return `
+            <div class="rounded-2xl ${cardCls} p-2.5 text-xs space-y-1.5">
+              <div class="flex justify-between items-start gap-2">
+                <div class="min-w-0">
+                  <div class="font-extrabold text-slate-900 truncate">${esc(x.userName)}</div>
+                  <div class="text-[10px] text-slate-600 truncate">${esc(x.method || "-")} • ${esc(fmtDate(x.createdAt))}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="font-extrabold ${isApproved ? "text-emerald-800" : isPending ? "text-amber-900" : "text-rose-800"}">${rp(x.amount)}</div>
+                  <span class="inline-block px-2 py-0.5 rounded-full text-[9px] font-extrabold ${badgeCls}">${badgeTxt}</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1 pt-1 border-t border-black/5">
+                <button type="button" onclick="openTopupProof('${esc(x.id)}')" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-800 text-[10px] font-extrabold">Cek Bukti</button>
+                ${isPending ? `
+                  <button type="button" onclick="approveTopup('${esc(x.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold">Approve</button>
+                  <button type="button" onclick="rejectTopup('${esc(x.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-[10px] font-extrabold">Tolak</button>
+                ` : ""}
+                <button type="button" onclick="deleteTopup('${esc(x.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-[10px] font-extrabold ml-auto">Hapus</button>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="text-xs text-slate-400 py-2">Belum ada riwayat top-up sesuai filter.</div>`;
+
+        if (hPager) {
+          hPager.innerHTML = histAll.length ? `
+            <span>Hal ${state.topupHistPage}/${totalPages} (${histAll.length} data)</span>
+            <div class="flex gap-1">
+              <button type="button" ${state.topupHistPage <= 1 ? "disabled" : ""} onclick="state.topupHistPage--; renderAdminTopups()" class="px-2.5 py-1 rounded-lg bg-slate-100 disabled:opacity-40">Prev</button>
+              <button type="button" ${state.topupHistPage >= totalPages ? "disabled" : ""} onclick="state.topupHistPage++; renderAdminTopups()" class="px-2.5 py-1 rounded-lg bg-slate-100 disabled:opacity-40">Next</button>
+            </div>
+          ` : "";
+        }
+      }
+    };
+
+    function renderCallCenterCards(boxId, listId) {
+      const box = $(boxId), list = $(listId);
+      if (!box || !list) return;
+      const activeCcs = (state.callCenters || []).filter((c) => c.active !== false);
+      toggle(boxId, activeCcs.length > 0);
+      list.innerHTML = activeCcs.map((c) => {
+        const cleanTel = String(c.phone || "").replace(/[^\d+]/g, "");
+        const waNum = cleanTel.startsWith("0") ? "62" + cleanTel.slice(1) : cleanTel.replace(/^\+/, "");
+        return `
+          <div class="rounded-xl bg-white border border-indigo-100 p-2 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-extrabold text-slate-800 truncate">${esc(c.label)}</div>
+              <div class="text-[10px] text-slate-500 truncate">${esc(c.phone)}${c.note ? " • " + esc(c.note) : ""}</div>
+            </div>
+            <div class="flex gap-1 shrink-0">
+              <a href="tel:${esc(cleanTel)}" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-[10px] font-extrabold">Telepon</a>
+              <a href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold">WA</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     window.renderAdminUsers = () => {
       const box = $("admUsersList");
@@ -1957,20 +2560,34 @@
     };
 
     function renderSetoranHtml(arr, isAdmin) {
-      if (!arr.length) return `<div class="text-[11px] text-slate-400">Belum ada data pencairan.</div>`;
-      return arr.map((d) => {
+      if (!arr.length) return `<div class="text-[11px] text-slate-400">Belum ada data pencairan / transfer.</div>`;
+      const sorted = [...arr].sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+      return sorted.map((d) => {
         const solved = d.status === "SOLVED";
         return `
-          <div class="rounded-xl border ${solved ? "border-emerald-200 bg-emerald-50/50" : "border-amber-200 bg-amber-50/50"} p-2.5 text-xs space-y-1.5">
-            <div class="flex justify-between items-center">
-              <div><b>${esc(d.userName)}</b> (${esc(d.role)}) • <b>${rp(d.amount)}</b></div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${solved ? "bg-emerald-600 text-white" : "bg-amber-500 text-white"}">${solved ? "SOLVED" : "BELUM DITRANSFER"}</span>
+          <div class="rounded-2xl border-2 ${solved ? "border-emerald-300 bg-emerald-50/70" : "border-amber-300 bg-amber-50/70"} p-2.5 text-xs space-y-1.5">
+            <div class="flex justify-between items-start gap-2">
+              <div>
+                <div><b>${esc(d.userName)}</b> <span class="px-1.5 py-0.5 rounded bg-white border text-[9px] font-extrabold uppercase">${esc(d.role)}</span></div>
+                <div class="text-[10px] text-slate-600">Tujuan: ${esc(d.destination || d.userPhone || "-")} • <b>${rp(d.amount)}</b></div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${solved ? "bg-emerald-600 text-white" : "bg-amber-500 text-white"}">
+                ${solved ? "SOLVED" : "BELUM DITRANSFER"}
+              </span>
             </div>
-            ${d.proofPhoto ? `<img src="${d.proofPhoto}" alt="Bukti" class="w-full h-20 object-cover rounded-lg" />` : ""}
+            ${d.proofPhoto ? `
+              <div class="space-y-1">
+                <img src="${d.proofPhoto}" alt="Bukti Transfer" class="w-full h-24 object-cover rounded-xl border border-emerald-300 cursor-pointer" onclick="openDepositProof('${esc(d.id)}')" />
+                <button type="button" onclick="openDepositProof('${esc(d.id)}')" class="text-[10px] font-extrabold text-emerald-800 underline">Lihat Foto Bukti Transfer</button>
+              </div>
+            ` : ""}
             ${isAdmin && !solved ? `
-              <div class="flex gap-1.5">
-                <input id="setProof_${esc(d.id)}" type="file" accept="image/*" class="text-[10px] flex-1 min-w-0" />
-                <button type="button" onclick="solveSetoran('${esc(d.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold shrink-0">Tandai SOLVED</button>
+              <div class="space-y-1.5 pt-1 border-t border-amber-200">
+                <label class="block text-[10px] font-bold text-slate-700">Upload Foto Bukti Transfer Admin:</label>
+                <div class="flex gap-1.5 items-center">
+                  <input id="setProof_${esc(d.id)}" type="file" accept="image/*" class="text-[10px] flex-1 min-w-0" />
+                  <button type="button" onclick="solveSetoran('${esc(d.id)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold shrink-0">Transfer &amp; SOLVED</button>
+                </div>
               </div>
             ` : ""}
           </div>
@@ -1986,6 +2603,7 @@
       const t = state.tarif;
 
       if (u?.role === "customer") {
+        renderCallCenterCards("custCallCenterBox", "custCallCenterList");
         const cat = $("custStoresList");
         if (cat) {
           cat.innerHTML = state.stores.map((s) => {
@@ -2046,10 +2664,24 @@
         const accs = state.mainCfg.paymentAccounts || [];
         if ($("walletBankList")) $("walletBankList").innerHTML = accs.map((a) => `<div class="rounded-xl bg-sky-50 border border-sky-200 p-2 text-xs"><b>${esc(a.provider)}</b> • ${esc(a.number)} (${esc(a.holder)})</div>`).join("");
         if ($("selTopupAcc")) $("selTopupAcc").innerHTML = accs.map((a) => `<option value="${esc(a.provider + " " + a.number)}">${esc(a.provider)} - ${esc(a.number)}</option>`).join("");
-        if ($("custTopupsList")) $("custTopupsList").innerHTML = state.topups.filter((x) => x.userId === u.id).map((x) => `<div class="rounded-xl bg-slate-50 p-2 flex justify-between text-xs"><b>${rp(x.amount)}</b><span>${esc(x.status)}</span></div>`).join("");
+        if ($("custTopupsList")) {
+          const myTop = state.topups.filter((x) => x.userId === u.id);
+          $("custTopupsList").innerHTML = myTop.length ? myTop.map((x) => {
+            const ok = x.status === "Disetujui";
+            const pend = x.status === "Menunggu";
+            return `
+              <div class="rounded-xl border ${ok ? "border-emerald-300 bg-emerald-50" : pend ? "border-amber-300 bg-amber-50" : "border-rose-200 bg-rose-50"} p-2 flex justify-between items-center text-xs">
+                <div><b>${rp(x.amount)}</b><div class="text-[10px] text-slate-500">${esc(x.method || "-")}</div></div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${ok ? "bg-emerald-600 text-white" : pend ? "bg-amber-400 text-slate-950" : "bg-rose-600 text-white"}">${esc(x.status)}</span>
+              </div>
+            `;
+          }).join("") : `<div class="text-[11px] text-slate-400">Belum ada riwayat top-up.</div>`;
+        }
+        if ($("custPayoutsList")) $("custPayoutsList").innerHTML = renderSetoranHtml(state.deposits.filter((d) => d.userId === u.id), false);
       }
 
       if (u?.role === "driver") {
+        renderCallCenterCards("drvCallCenterBox", "drvCallCenterList");
         const isOn = u.isOnline !== false;
         const btn = $("btnDrvOnline");
         if (btn) {
@@ -2092,6 +2724,7 @@
       }
 
       if (u?.role === "merchant") {
+        renderCallCenterCards("merchCallCenterBox", "merchCallCenterList");
         setTxt("merchTariffBanner", `Skema Merchant Aktif: Komisi App ${t.komisiMerchantPct}% (Bersih Toko ${100 - t.komisiMerchantPct}%) • Ongkir OSRM ${rp(t.tarifPerKm)}/km`);
         setTxt("merchEarnText", rp(u.earnings));
         const mySt = state.stores.filter((s) => s.merchantId === u.id);
@@ -2137,19 +2770,7 @@
       }
 
       if (u?.role === "admin") {
-        if ($("admTopupsList")) {
-          const pend = state.topups.filter((x) => x.status === "Menunggu");
-          $("admTopupsList").innerHTML = pend.length ? pend.map((x) => `
-            <div class="rounded-xl border border-indigo-100 p-2.5 text-xs space-y-1.5">
-              <div class="flex justify-between"><b>${esc(x.userName)}</b><b class="text-emerald-700">${rp(x.amount)}</b></div>
-              ${x.proofPhoto ? `<img src="${x.proofPhoto}" class="w-full h-20 object-cover rounded-lg" />` : ""}
-              <div class="flex gap-2">
-                <button type="button" onclick="rejectTopup('${esc(x.id)}')" class="flex-1 py-1 rounded-lg bg-rose-50 text-rose-700 font-extrabold">Tolak</button>
-                <button type="button" onclick="approveTopup('${esc(x.id)}')" class="flex-1 py-1 rounded-lg bg-emerald-600 text-white font-extrabold">Setujui</button>
-              </div>
-            </div>
-          `).join("") : `<div class="text-xs text-slate-400">Tidak ada antrean top-up.</div>`;
-        }
+        renderAdminTopups();
         if ($("admAccountsList")) {
           $("admAccountsList").innerHTML = (state.mainCfg.paymentAccounts || []).map((a) => `
             <div class="rounded-xl bg-slate-50 px-3 py-2 flex justify-between items-center text-xs">
@@ -2159,7 +2780,28 @@
           `).join("");
         }
         renderAdminUsers();
-        if ($("admSetoranList")) $("admSetoranList").innerHTML = renderSetoranHtml(state.deposits, true);
+
+        if ($("admCallCentersList")) {
+          const ccs = state.callCenters || [];
+          $("admCallCentersList").innerHTML = ccs.length ? ccs.map((c) => `
+            <div class="rounded-2xl border border-indigo-100 bg-white p-2.5 text-xs flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-slate-800">${esc(c.label)} <span class="px-2 py-0.5 rounded-full text-[9px] ${c.active !== false ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">${c.active !== false ? "Aktif" : "Nonaktif"}</span></div>
+                <div class="text-[11px] font-bold text-indigo-700">${esc(c.phone)}</div>
+                ${c.note ? `<div class="text-[10px] text-slate-500">${esc(c.note)}</div>` : ""}
+              </div>
+              <div class="flex gap-1 shrink-0">
+                <button type="button" onclick="editCallCenter('${esc(c.id)}')" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-[10px] font-extrabold">Edit</button>
+                <button type="button" onclick="delCallCenter('${esc(c.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-[10px] font-extrabold">Hapus</button>
+              </div>
+            </div>
+          `).join("") : `<div class="text-xs text-slate-400">Belum ada nomor Call Center.</div>`;
+        }
+
+        renderAdminNetCards("admNetBreakdownSetoran");
+        const roleFilterSetoran = $("selSetoranRole")?.value || "all";
+        const filteredDeps = state.deposits.filter((d) => roleFilterSetoran === "all" || d.role === roleFilterSetoran);
+        if ($("admSetoranList")) $("admSetoranList").innerHTML = renderSetoranHtml(filteredDeps, true);
         if ($("admBatchList")) $("admBatchList").innerHTML = renderSetoranHtml(state.deposits.filter((d) => d.status === "SOLVED"), false);
 
         if ($("inTarifDasar") && document.activeElement !== $("inTarifDasar")) $("inTarifDasar").value = t.tarifDasar;
@@ -2170,16 +2812,21 @@
         if ($("inKomisiMerchant") && document.activeElement !== $("inKomisiMerchant")) $("inKomisiMerchant").value = t.komisiMerchantPct;
 
         if ($("admKasGrid")) {
-          const done = state.orders.filter((o) => o.status === "Selesai");
-          const rev = done.reduce((s, o) => s + Number(o.appCommission || 0) + Number(o.serviceFee || 0), 0);
+          const rev = calcAdminNetRevenue();
           const sal = state.users.reduce((s, x) => s + Number(x.balance || 0), 0);
           const unp = state.deposits.filter((d) => d.status !== "SOLVED").reduce((s, d) => s + Number(d.amount || 0), 0);
           const slv = state.deposits.filter((d) => d.status === "SOLVED").reduce((s, d) => s + Number(d.amount || 0), 0);
           $("admKasGrid").innerHTML = `
-            <div class="rounded-2xl bg-emerald-50 p-3"><div class="text-[10px] text-slate-500">Kas Komisi App</div><b class="text-emerald-800">${rp(rev)}</b></div>
-            <div class="rounded-2xl bg-sky-50 p-3"><div class="text-[10px] text-slate-500">Saldo Warga</div><b class="text-sky-900">${rp(sal)}</b></div>
-            <div class="rounded-2xl bg-amber-50 p-3"><div class="text-[10px] text-slate-500">Belum Ditransfer</div><b class="text-amber-800">${rp(unp)}</b></div>
-            <div class="rounded-2xl bg-indigo-50 p-3"><div class="text-[10px] text-slate-500">Total SOLVED</div><b class="text-indigo-900">${rp(slv)}</b></div>
+            <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3"><div class="text-[10px] text-slate-600">Potongan Customer</div><b class="text-sky-900">${rp(rev.custFee)}</b></div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3"><div class="text-[10px] text-slate-600">Potongan Merchant</div><b class="text-amber-900">${rp(rev.merchCut)}</b></div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3"><div class="text-[10px] text-slate-600">Potongan Driver</div><b class="text-emerald-900">${rp(rev.drvCut)}</b></div>
+            <div class="rounded-2xl bg-indigo-600 text-white p-3"><div class="text-[10px] text-indigo-100">Total Bersih Admin</div><b>${rp(rev.totalNet)}</b></div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3"><div class="text-[10px] text-slate-500">Total Saldo Warga</div><b class="text-slate-900">${rp(sal)}</b></div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-200 p-3"><div class="text-[10px] text-rose-700">Belum Ditransfer</div><b class="text-rose-900">${rp(unp)}</b></div>
+            <div class="col-span-2 rounded-2xl bg-emerald-50 border border-emerald-300 p-3 flex justify-between items-center">
+              <span class="text-[11px] font-bold text-emerald-900">Total Transfer SOLVED (Merchant/Driver/Customer)</span>
+              <b class="text-emerald-800 text-sm">${rp(slv)}</b>
+            </div>
           `;
         }
         if ($("admOrdersList")) {
