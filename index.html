@@ -31,7 +31,7 @@
 <body class="pb-14">
   <div id="appShell" class="max-w-[480px] mx-auto px-3 pt-3 space-y-3">
 
-    <!-- TOP HEADER CARD: OJEKIN WARGA 45 -->
+    <!-- 1. TOP HEADER CARD: OJEKIN WARGA 45 -->
     <header class="card rounded-3xl p-3 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -125,7 +125,7 @@
     <!-- TOAST MESSAGE BOX -->
     <div id="toastBox" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[110] max-w-[440px] w-[92%] px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-bold shadow-2xl border border-slate-700 text-center"></div>
 
-    <!-- 1. BERANDA (CLEAN ROLE SELECTOR ONLY) -->
+    <!-- 2. BERANDA (CLEAN ROLE SELECTOR ONLY) -->
     <section id="vHome" class="space-y-3">
       <div class="card rounded-3xl p-4 space-y-3">
         <div>
@@ -179,7 +179,7 @@
       </div>
     </section>
 
-    <!-- 2. AUTH & REGISTER -->
+    <!-- AUTH & REGISTER -->
     <section id="vAuth" class="space-y-3 hidden">
       <form id="formLogin" onsubmit="submitLogin(event)" class="card rounded-3xl p-4 space-y-3">
         <div class="flex items-center justify-between">
@@ -197,7 +197,7 @@
           <label class="block text-xs font-bold text-slate-700 mb-1">PIN Akses (6 Digit)</label>
           <input id="inLoginPin" type="password" inputmode="numeric" maxlength="6" required placeholder="••••••" class="w-full rounded-xl border border-sky-200 px-3 py-2.5 text-sm font-extrabold tracking-widest" />
         </div>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow">Masuk Sekarang</button>
+        <button type="submit" id="btnSubmitLogin" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow">Masuk Sekarang</button>
       </form>
 
       <form id="formRegister" onsubmit="submitRegister(event)" class="card rounded-3xl p-4 space-y-3 hidden">
@@ -261,7 +261,6 @@
 
     <!-- 3. CUSTOMER PORTAL -->
     <section id="vCustomer" class="space-y-3 hidden">
-      <!-- CUSTOMER NAVIGATION TABS: PESAN OJEK & ANTAR, KATALOG MERCHANT (TAB), DAFTAR PESANAN SAYA -->
       <div class="card rounded-2xl p-1.5 grid grid-cols-3 gap-1 text-[10.5px] font-extrabold">
         <button type="button" id="cTabOrder" onclick="setCustTab('order')" class="py-2 px-1.5 rounded-xl bg-sky-600 text-white text-center leading-tight">
           Pesan Ojek &amp; Antar
@@ -276,7 +275,7 @@
         </button>
       </div>
 
-      <!-- QUICK POPUP LAUNCHER FOR ACTIVE DRIVER MOVEMENT (ONLY SHOWN WHEN ACTIVE DRIVER ORDERS EXIST) -->
+      <!-- REOPEN LAUNCHER FOR ACTIVE DRIVER MOVEMENT POPUP (HIDDEN AUTOMATICALLY WHEN NO ACTIVE DRIVER ORDER EXISTS) -->
       <div id="custActiveDriverLauncher" class="hidden rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-3 shadow-md flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-100">Pantauan Pergerakan Driver Aktif</div>
@@ -320,7 +319,6 @@
           </form>
         </div>
 
-        <!-- FORM PESAN OJEK & ANTAR WARGA -->
         <form id="formCustomerOrder" onsubmit="submitCustomerOrder(event)" class="card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -430,7 +428,7 @@
         </form>
       </div>
 
-      <!-- TAB 2: KATALOG MERCHANT (REGULAR TAB WITH COMPACT SEMUA TOKO & QUICK MENU BROWSER) -->
+      <!-- TAB 2: KATALOG MERCHANT -->
       <div id="cPanelCatalog" class="space-y-3 hidden">
         <div class="card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -454,10 +452,8 @@
             </div>
           </div>
 
-          <!-- Selected Merchant Spotlight Card (Store Photo + Name + Full Address) -->
           <div id="selectedMerchantSpotlight" class="hidden rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-amber-50 via-white to-sky-50 p-3 space-y-2.5 shadow-sm"></div>
 
-          <!-- Compact Semua Toko Strip with Short 1-Line Area & Optional Detail Alamat Toggle -->
           <div class="space-y-1.5">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-extrabold text-amber-950">Semua Toko (Ringkas)</span>
@@ -468,7 +464,6 @@
           </div>
         </div>
 
-        <!-- Menu Cards List -->
         <div class="card rounded-3xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-extrabold text-slate-900">Daftar Menu Tersedia</h3>
@@ -478,7 +473,6 @@
           <div id="custCatalogMenuPager" class="flex items-center justify-between text-[11px] font-bold text-slate-600 pt-1"></div>
         </div>
 
-        <!-- Cart Bar inside Catalog Tab -->
         <div id="catalogBottomCartBar" class="hidden card rounded-3xl p-3.5 bg-amber-50 border-2 border-amber-400 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div>
@@ -490,7 +484,7 @@
         </div>
       </div>
 
-      <!-- TAB 3: DAFTAR PESANAN SAYA (DEDICATED CLEAN TAB) -->
+      <!-- TAB 3: DAFTAR PESANAN SAYA -->
       <div id="cPanelMyOrders" class="space-y-3 hidden">
         <div class="card rounded-3xl p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -740,6 +734,10 @@
               <option value="5">5 / hal</option><option value="10">10 / hal</option><option value="15">15 / hal</option><option value="20">20 / hal</option><option value="25">25 / hal</option><option value="50">50 / hal</option>
             </select>
           </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="inTopupDate" type="date" onchange="state.topupPage=1; renderAdminTopups()" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold" />
+            <input id="inTopupMonth" type="month" onchange="state.topupPage=1; renderAdminTopups()" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold" />
+          </div>
           <div class="flex gap-1.5 text-[10.5px] font-extrabold">
             <button type="button" onclick="state.topupFilter='ALL'; state.topupPage=1; renderAdminTopups()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Semua</button>
             <button type="button" onclick="state.topupFilter='PENDING'; state.topupPage=1; renderAdminTopups()" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900">Belum Approve</button>
@@ -765,7 +763,7 @@
 
         <div class="card rounded-3xl p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-extrabold text-slate-900">Manajemen Akun Pengguna</h2>
+            <h2 class="text-sm font-extrabold text-slate-900">Manajemen Akun &amp; Sesi Aktif</h2>
             <button type="button" onclick="state.allPinsVisible=!state.allPinsVisible; renderAdminUsers()" class="px-2.5 py-1 rounded-xl bg-indigo-100 text-indigo-900 text-[10px] font-extrabold">Lihat / Sembunyikan PIN</button>
           </div>
           <div class="grid grid-cols-4 gap-1 text-[10.5px] font-extrabold">
@@ -791,19 +789,23 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 3: CALL CENTER -->
+      <!-- ADMIN TAB 3: CALL CENTER (ADD, EDIT & DELETE INCLUDING PRIMARY NUMBER) -->
       <div id="aPanelCallCenter" class="card rounded-3xl p-4 space-y-3 hidden">
         <div>
           <h2 class="text-sm font-extrabold text-slate-900">Kelola Nomor Call Center (Multi-Nomor)</h2>
-          <p class="text-[11px] text-slate-500">Nomor yang dibuat otomatis muncul di portal Driver, Merchant &amp; Customer</p>
+          <p class="text-[11px] text-slate-500">Tambah, edit, atau hapus nomor Call Center (termasuk nomor utama) secara aman</p>
         </div>
-        <form onsubmit="addCallCenter(event)" class="space-y-2 rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3">
+        <form onsubmit="saveCallCenter(event)" class="space-y-2 rounded-2xl bg-indigo-50/70 border border-indigo-200 p-3">
+          <input type="hidden" id="edCcId" />
           <div class="grid grid-cols-2 gap-2">
             <input id="inCcLabel" type="text" required placeholder="Label (Admin Pusat)" class="rounded-xl border border-indigo-200 bg-white px-3 py-2 text-xs font-bold" />
             <input id="inCcPhone" type="tel" required placeholder="No. HP / WA (08xxx)" class="rounded-xl border border-indigo-200 bg-white px-3 py-2 text-xs font-bold" />
           </div>
           <input id="inCcNote" type="text" placeholder="Keterangan / Jam Layanan" class="w-full rounded-xl border border-indigo-200 bg-white px-3 py-2 text-xs" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">+ Tambah Nomor Call Center</button>
+          <div class="flex gap-2">
+            <button type="button" id="btnCancelCcEdit" onclick="resetCallCenterForm()" class="hidden px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-extrabold">Batal</button>
+            <button type="submit" id="btnSaveCc" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">+ Tambah Nomor Call Center</button>
+          </div>
         </form>
         <div id="adminCallCentersList" class="space-y-2"></div>
       </div>
@@ -821,6 +823,10 @@
             <select id="selSetoranPageSize" onchange="state.setoranPage=1; renderAdminSetoran()" class="rounded-xl border border-indigo-200 bg-white px-2 py-2 text-xs font-bold">
               <option value="5">5 / hal</option><option value="1">1 / hal</option><option value="10">10 / hal</option><option value="15">15 / hal</option><option value="20">20 / hal</option><option value="25">25 / hal</option><option value="50">50 / hal</option><option value="100">100 / hal</option>
             </select>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="inSetoranDate" type="date" onchange="state.setoranPage=1; renderAdminSetoran()" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold" />
+            <input id="inSetoranMonth" type="month" onchange="state.setoranPage=1; renderAdminSetoran()" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold" />
           </div>
           <div class="flex flex-wrap gap-1 text-[10px] font-extrabold">
             <button type="button" onclick="state.setoranRoleFilter='ALL'; state.setoranPage=1; renderAdminSetoran()" class="px-2 py-1 rounded-lg bg-slate-100">Semua</button>
@@ -844,6 +850,10 @@
           <select id="selBatchPageSize" onchange="state.batchPage=1; renderAdminBatch()" class="rounded-xl border border-indigo-200 bg-white px-2 py-2 text-xs font-bold">
             <option value="5">5 / hal</option><option value="1">1 / hal</option><option value="10">10 / hal</option><option value="15">15 / hal</option><option value="20">20 / hal</option><option value="25">25 / hal</option><option value="50">50 / hal</option><option value="100">100 / hal</option>
           </select>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <input id="inBatchDate" type="date" onchange="state.batchPage=1; renderAdminBatch()" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold" />
+          <input id="inBatchMonth" type="month" onchange="state.batchPage=1; renderAdminBatch()" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold" />
         </div>
         <div id="adminBatchList" class="space-y-2.5"></div>
         <div id="adminBatchPager" class="flex items-center justify-between text-[11px] font-bold text-slate-600 pt-1"></div>
@@ -901,11 +911,15 @@
             <option value="ALL">Semua Status</option>
             <option value="Menunggu">Menunggu</option>
             <option value="Diterima">Diterima</option>
-            <option value="Menuju Lokasi">Menuju Lokasi</option>
-            <option value="Diantar">Diantar</option>
+            <option value="Menuju">Menuju</option>
+            <option value="Sampai">Sampai</option>
             <option value="Selesai">Selesai</option>
             <option value="Dibatalkan">Dibatalkan</option>
           </select>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <input id="inAdminOrderDate" type="date" onchange="state.adminOrderPage=1; renderAdminOrders()" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold" />
+          <input id="inAdminOrderMonth" type="month" onchange="state.adminOrderPage=1; renderAdminOrders()" class="rounded-xl border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-bold" />
         </div>
         <div id="adminOrdersList" class="space-y-2.5"></div>
         <div id="adminOrdersPager" class="flex items-center justify-between text-[11px] font-bold text-slate-600 pt-1"></div>
@@ -914,19 +928,19 @@
 
   </div>
 
-  <!-- MODAL: CUSTOMER POPUP PANTAUAN PERGERAKAN DRIVER AKTIF (AUTO-CLOSES ON SELESAI) -->
-  <div id="modalCustDriverTracker" onclick="if(event.target===this) closeCustomerDriverPopup()" class="fixed inset-0 z-[70] bg-slate-950/65 flex items-center justify-center p-3.5 hidden">
+  <!-- MODAL: CUSTOMER POPUP PANTAUAN PERGERAKAN DRIVER AKTIF (AUTO-CLOSES & HIDES WHEN SELESAI) -->
+  <div id="modalCustDriverTracker" onclick="if(event.target===this) closeCustomerDriverPopup(true)" class="fixed inset-0 z-[70] bg-slate-950/65 flex items-center justify-center p-3.5 hidden">
     <div class="bg-white rounded-3xl max-w-[440px] w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-emerald-200">
       <div class="p-3.5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white flex items-center justify-between gap-2">
         <div class="min-w-0">
           <div id="custDriverPopupBadge" class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-100">Pantauan Pergerakan Driver Aktif</div>
           <h3 id="custDriverPopupTitle" class="text-xs font-extrabold truncate">Status Perjalanan Driver</h3>
         </div>
-        <button type="button" onclick="closeCustomerDriverPopup()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 font-extrabold text-sm flex items-center justify-center shrink-0">✕</button>
+        <button type="button" onclick="closeCustomerDriverPopup(true)" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 font-extrabold text-sm flex items-center justify-center shrink-0">✕</button>
       </div>
       <div id="custDriverPopupBody" class="p-3.5 space-y-3 overflow-y-auto flex-1 bg-slate-50/70"></div>
       <div class="p-3 bg-white border-t border-slate-200 flex justify-end">
-        <button type="button" onclick="closeCustomerDriverPopup()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Tutup Popup</button>
+        <button type="button" onclick="closeCustomerDriverPopup(true)" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Tutup Popup</button>
       </div>
     </div>
   </div>
@@ -1056,13 +1070,13 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Global safety guards against unhandled errors or promise rejections
+    // Global error resilience
     window.onerror = (msg, src, line) => {
-      try { console.warn("Guard:", msg, src, line); } catch (_) {}
+      try { console.warn("Global Error Guard:", msg, src, line); } catch (_) {}
       return true;
     };
     window.onunhandledrejection = (ev) => {
-      try { console.warn("Promise Guard:", ev?.reason); } catch (_) {}
+      try { console.warn("Unhandled Promise Guard:", ev?.reason); } catch (_) {}
     };
 
     const app = initializeApp({
@@ -1075,6 +1089,7 @@
 
     const COLS = {
       users: "gw_users",
+      sessions: "gw_sessions",
       orders: "gw_orders",
       stores: "gw_stores",
       menus: "gw_menus",
@@ -1085,6 +1100,7 @@
       config: "gw_config"
     };
     const MASTER_AUTH_PIN = "769108";
+    const SESSION_STALE_MS = 2 * 60 * 1000; // 2 minutes heartbeat timeout for crashed/closed tabs
     const TAB_KEY = "ow_tab_" + (() => {
       try {
         const existing = sessionStorage.getItem("ow_tid");
@@ -1101,7 +1117,10 @@
       view: "home",
       authRole: "customer",
       userId: (() => { try { return sessionStorage.getItem(TAB_KEY) || ""; } catch (_) { return ""; } })(),
+      sessionToken: (() => { try { return sessionStorage.getItem(TAB_KEY + "_tok") || ""; } catch (_) { return ""; } })(),
+      loginBusy: false,
       users: [],
+      sessions: [],
       orders: [],
       stores: [],
       menus: [],
@@ -1126,6 +1145,7 @@
       spotlightDismissed: false,
       custDriverPopupOpen: false,
       custDriverPopupDismissedIds: new Set(),
+      lastActiveDriverOrderSignature: "",
       activeDriverGuideOrderId: "",
       activeChatOrderId: "",
       activeChatChannel: "cust_driver",
@@ -1170,7 +1190,7 @@
     window.toggle = toggle;
     window.state = state;
 
-    // Date / Month / Year WIB formatter & filter helper
+    // Date / Month / Year WIB helpers
     function formatWibDateTime(isoOrDate) {
       try {
         const dt = isoOrDate ? new Date(isoOrDate) : new Date();
@@ -1215,7 +1235,7 @@
       return true;
     }
 
-    // Strict status check for completed or cancelled orders (case-insensitive, trimmed)
+    // Strict order terminal status helper (SELESAI / selesai / BATAL / dibatalkan)
     function normalizeStatus(st) {
       return String(st || "").trim().toLowerCase();
     }
@@ -1281,6 +1301,131 @@
         return null;
       }
     };
+
+    // Single-Active-Session Helpers (Customer, Driver, Merchant)
+    function isSessionAlive(sessObj, userObj) {
+      try {
+        if (!sessObj || !sessObj.token) return false;
+        if (userObj && userObj.activeSessionId && userObj.activeSessionId !== sessObj.token) return false;
+        const ts = new Date(sessObj.lastSeenAt || sessObj.loginAt || 0).getTime();
+        if (!Number.isFinite(ts) || ts <= 0) return false;
+        return (Date.now() - ts) <= SESSION_STALE_MS;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function getActiveSessionForUser(userId) {
+      try {
+        if (!userId) return null;
+        const u = state.users.find((x) => x.id === userId) || null;
+        const sess = state.sessions.find((s) => s.id === userId) || null;
+        if (isSessionAlive(sess, u)) return sess;
+        if (u && u.activeSessionId && u.activeSessionAt) {
+          const ts = new Date(u.activeSessionAt).getTime();
+          if (Number.isFinite(ts) && (Date.now() - ts) <= SESSION_STALE_MS) {
+            return { id: u.id, token: u.activeSessionId, role: u.role, loginAt: u.activeSessionAt, lastSeenAt: u.activeSessionAt };
+          }
+        }
+        return null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function acquireSingleSessionLock(userObj, role) {
+      const token = "ses_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const nowIso = new Date().toISOString();
+      await runTransaction(db, async (tx) => {
+        const uRef = doc(db, COLS.users, userObj.id);
+        const sRef = doc(db, COLS.sessions, userObj.id);
+        const [uSnap, sSnap] = await Promise.all([tx.get(uRef), tx.get(sRef)]);
+        const uData = uSnap.exists() ? (uSnap.data() || {}) : userObj;
+        const sData = sSnap.exists() ? (sSnap.data() || {}) : null;
+
+        const existingToken = sData?.token || uData.activeSessionId || "";
+        const lastTs = new Date(sData?.lastSeenAt || uData.activeSessionAt || 0).getTime();
+        const isAlive = Boolean(existingToken) && Number.isFinite(lastTs) && (Date.now() - lastTs) <= SESSION_STALE_MS;
+
+        if (isAlive && existingToken !== state.sessionToken) {
+          const err = new Error("ALREADY_LOGGED_IN");
+          err.sessionInfo = sData || { loginAt: uData.activeSessionAt };
+          throw err;
+        }
+
+        tx.set(sRef, sanitizeForFirestore({
+          id: userObj.id,
+          userId: userObj.id,
+          userName: uData.name || userObj.name || "",
+          phone: uData.phone || userObj.phone || "",
+          role: uData.role || role,
+          token,
+          loginAt: existingToken === state.sessionToken && sData?.loginAt ? sData.loginAt : nowIso,
+          lastSeenAt: nowIso
+        }), { merge: true });
+
+        tx.update(uRef, sanitizeForFirestore({
+          activeSessionId: token,
+          activeSessionAt: nowIso
+        }));
+      });
+      return token;
+    }
+
+    async function releaseSessionLock(userId, expectedToken = "") {
+      try {
+        if (!userId || userId === "master_admin") return;
+        await runTransaction(db, async (tx) => {
+          const uRef = doc(db, COLS.users, userId);
+          const sRef = doc(db, COLS.sessions, userId);
+          const [uSnap, sSnap] = await Promise.all([tx.get(uRef), tx.get(sRef)]);
+          const uData = uSnap.exists() ? (uSnap.data() || {}) : {};
+          const sData = sSnap.exists() ? (sSnap.data() || {}) : {};
+          const currentTok = sData.token || uData.activeSessionId || "";
+          if (expectedToken && currentTok && currentTok !== expectedToken) return;
+          if (sSnap.exists()) tx.delete(sRef);
+          if (uSnap.exists()) {
+            tx.update(uRef, { activeSessionId: "", activeSessionAt: "" });
+          }
+        });
+      } catch (err) {
+        console.warn("releaseSessionLock:", err);
+      }
+    }
+
+    window.adminReleaseUserSession = async (uid) => {
+      try {
+        if (!uid) return;
+        await releaseSessionLock(uid, "");
+        state.sessions = state.sessions.filter((s) => s.id !== uid);
+        renderAdminUsers();
+        toast("Sesi login pengguna dilepas. PIN kini bisa dipakai masuk kembali.");
+      } catch (_) {}
+    };
+
+    let heartbeatInt = null;
+    function startSessionHeartbeat() {
+      try {
+        clearInterval(heartbeatInt);
+        heartbeatInt = setInterval(async () => {
+          try {
+            const u = me();
+            if (!u || u.role === "admin" || !state.sessionToken) return;
+            const nowIso = new Date().toISOString();
+            await cloudSet(COLS.sessions, u.id, {
+              id: u.id,
+              userId: u.id,
+              userName: u.name,
+              phone: u.phone,
+              role: u.role,
+              token: state.sessionToken,
+              lastSeenAt: nowIso
+            });
+            await cloudUpdate(COLS.users, u.id, { activeSessionAt: nowIso });
+          } catch (_) {}
+        }, 30000);
+      } catch (_) {}
+    }
 
     window.handleImgPreview = (input, imgId) => {
       try {
@@ -1389,7 +1534,6 @@
       try {
         const u = me();
         if (!u) return stopAlarmSound();
-        // If an active alarm is tied to an order that is now SELESAI or BATAL, clear it immediately
         if (state.alarmCtxTarget?.orderId) {
           const linkedOrd = state.orders.find((o) => o.id === state.alarmCtxTarget.orderId);
           if (!linkedOrd || isOrderFinishedOrCancelled(linkedOrd.status)) {
@@ -1412,9 +1556,9 @@
       } catch (_) {}
     }
 
-    // Navigation & Auth
+    // Navigation & Auth (with Anti Double-Login Enforcement)
     window.goHome = () => {
-      closeCustomerDriverPopup(true);
+      forceHideCustomerDriverPopup(true);
       closeDriverGuideModal();
       state.view = "home";
       renderAll();
@@ -1433,7 +1577,7 @@
           merchant: "Masuk Portal Merchant",
           admin: "Masuk Master Admin"
         }[role] || "Masuk Portal");
-        setTxt("authSub", role === "admin" ? "Masukkan PIN 6 Digit Master Admin" : "Masukkan Nomor HP terdaftar & PIN 6 Digit");
+        setTxt("authSub", role === "admin" ? "Masukkan PIN 6 Digit Master Admin" : "Masukkan Nomor HP terdaftar & PIN 6 Digit (1 sesi aktif per akun/PIN)");
         if ($("inLoginPhone")) $("inLoginPhone").value = "";
         if ($("inLoginPin")) $("inLoginPin").value = "";
         renderAll();
@@ -1449,14 +1593,19 @@
       } catch (_) {}
     };
 
-    window.submitLogin = (e) => {
+    window.submitLogin = async (e) => {
       e.preventDefault();
+      if (state.loginBusy) return;
       try {
         const pin = String($("inLoginPin")?.value || "").trim();
         if (state.authRole === "admin") {
           if (pin === String(state.adminPin || "882026")) {
             state.userId = "master_admin";
-            try { sessionStorage.setItem(TAB_KEY, state.userId); } catch (_) {}
+            state.sessionToken = "";
+            try {
+              sessionStorage.setItem(TAB_KEY, state.userId);
+              sessionStorage.removeItem(TAB_KEY + "_tok");
+            } catch (_) {}
             state.view = "admin";
             toast("Selamat datang, Master Admin!");
             renderAll();
@@ -1465,15 +1614,49 @@
           }
           return;
         }
+
         const phone = String($("inLoginPhone")?.value || "").replace(/\D/g, "");
-        const found = state.users.find((u) => u.role === state.authRole && String(u.phone || "").replace(/\D/g, "") === phone && String(u.pin) === pin);
+        const found = state.users.find(
+          (u) =>
+            u.role === state.authRole &&
+            String(u.phone || "").replace(/\D/g, "") === phone &&
+            String(u.pin) === pin
+        );
         if (!found) return toast("Nomor HP atau PIN tidak sesuai.");
-        state.userId = found.id;
-        try { sessionStorage.setItem(TAB_KEY, found.id); } catch (_) {}
-        state.view = found.role;
-        toast(`Halo, ${found.name}!`);
-        renderAll();
+
+        const activeSes = getActiveSessionForUser(found.id);
+        if (activeSes && activeSes.token !== state.sessionToken) {
+          return toast(`PIN / Akun ini sedang login aktif di perangkat/tab lain (sejak ${formatWibDateTime(activeSes.loginAt)}). Silakan Keluar dahulu.`);
+        }
+
+        state.loginBusy = true;
+        setTxt("btnSubmitLogin", "Memeriksa Sesi...");
+        try {
+          const newToken = await acquireSingleSessionLock(found, state.authRole);
+          state.userId = found.id;
+          state.sessionToken = newToken;
+          try {
+            sessionStorage.setItem(TAB_KEY, found.id);
+            sessionStorage.setItem(TAB_KEY + "_tok", newToken);
+          } catch (_) {}
+          state.view = found.role;
+          startSessionHeartbeat();
+          toast(`Halo, ${found.name}! Sesi aktif dikunci.`);
+          renderAll();
+        } catch (err) {
+          if (err?.message === "ALREADY_LOGGED_IN") {
+            const since = err?.sessionInfo?.loginAt ? ` (${formatWibDateTime(err.sessionInfo.loginAt)})` : "";
+            toast(`PIN / Akun ini sudah dipakai login di tempat lain${since}. Tunggu logout dahulu!`);
+          } else {
+            toast("Gagal mengunci sesi login. Coba lagi.");
+          }
+        } finally {
+          state.loginBusy = false;
+          setTxt("btnSubmitLogin", "Masuk Sekarang");
+        }
       } catch (_) {
+        state.loginBusy = false;
+        setTxt("btnSubmitLogin", "Masuk Sekarang");
         toast("Terjadi kendala saat masuk.");
       }
     };
@@ -1491,10 +1674,12 @@
           return toast("Nomor HP sudah terdaftar pada peran ini.");
         }
         const uid = "usr_" + Date.now();
+        const token = "ses_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+        const nowIso = new Date().toISOString();
         const vEl = $("inRegVehicle");
         const fEl = $("prevRegFace");
         const mEl = $("prevRegMotor");
-        await cloudSet(COLS.users, uid, {
+        const userPayload = {
           id: uid,
           role,
           name,
@@ -1503,15 +1688,33 @@
           balance: 0,
           earnings: 0,
           isOnline: false,
+          activeSessionId: token,
+          activeSessionAt: nowIso,
           vehicle: role === "driver" ? String(vEl?.value || "").trim() : "",
           plate: role === "driver" ? String($("inRegPlate")?.value || "").trim().toUpperCase() : "",
           facePhoto: role === "driver" && fEl && !fEl.classList.contains("hidden") ? fEl.src : "",
           motorPhoto: role === "driver" && mEl && !mEl.classList.contains("hidden") ? mEl.src : "",
-          createdAt: new Date().toISOString()
+          createdAt: nowIso
+        };
+        await cloudSet(COLS.users, uid, userPayload);
+        await cloudSet(COLS.sessions, uid, {
+          id: uid,
+          userId: uid,
+          userName: name,
+          phone,
+          role,
+          token,
+          loginAt: nowIso,
+          lastSeenAt: nowIso
         });
         state.userId = uid;
-        try { sessionStorage.setItem(TAB_KEY, uid); } catch (_) {}
+        state.sessionToken = token;
+        try {
+          sessionStorage.setItem(TAB_KEY, uid);
+          sessionStorage.setItem(TAB_KEY + "_tok", token);
+        } catch (_) {}
         state.view = role;
+        startSessionHeartbeat();
         toast("Pendaftaran berhasil!");
         renderAll();
       } catch (_) {
@@ -1519,15 +1722,28 @@
       }
     };
 
-    window.logoutTab = () => {
+    window.logoutTab = async () => {
       try {
-        closeCustomerDriverPopup(true);
+        const uid = state.userId;
+        const tok = state.sessionToken;
+        forceHideCustomerDriverPopup(true);
         closeDriverGuideModal();
+        clearInterval(heartbeatInt);
         state.userId = "";
-        try { sessionStorage.removeItem(TAB_KEY); } catch (_) {}
+        state.sessionToken = "";
+        try {
+          sessionStorage.removeItem(TAB_KEY);
+          sessionStorage.removeItem(TAB_KEY + "_tok");
+        } catch (_) {}
         stopAlarmSound();
+        if (uid && uid !== "master_admin") {
+          await releaseSessionLock(uid, tok);
+        }
         goHome();
-      } catch (_) {}
+        toast("Anda telah Keluar. PIN kini tersedia untuk dipakai kembali.");
+      } catch (_) {
+        goHome();
+      }
     };
 
     // Customer Tabs
@@ -1563,24 +1779,39 @@
       });
     }
 
-    window.closeCustomerDriverPopup = (markDismissedForCurrent = true) => {
+    function forceHideCustomerDriverPopup(markCurrentAsDismissed = false) {
       try {
         const u = me();
-        if (markDismissedForCurrent && u?.role === "customer") {
+        if (markCurrentAsDismissed && u?.role === "customer") {
           getCustomerActiveDriverOrders(u.id).forEach((o) => state.custDriverPopupDismissedIds.add(o.id));
         }
         state.custDriverPopupOpen = false;
-        toggle("modalCustDriverTracker", false);
-        if ($("custDriverPopupBody")) $("custDriverPopupBody").innerHTML = "";
+        const modal = $("modalCustDriverTracker");
+        const body = $("custDriverPopupBody");
+        if (modal) modal.classList.add("hidden");
+        if (body) body.innerHTML = "";
       } catch (_) {}
+    }
+
+    window.closeCustomerDriverPopup = (markCurrentAsDismissed = true) => {
+      forceHideCustomerDriverPopup(markCurrentAsDismissed);
+      renderCustomerDriverPopup();
     };
 
     window.openCustomerDriverPopup = (forceOpen = true) => {
       try {
         const u = me();
-        if (!u || u.role !== "customer") return closeCustomerDriverPopup(false);
+        if (!u || u.role !== "customer") {
+          forceHideCustomerDriverPopup(false);
+          return;
+        }
         const activeList = getCustomerActiveDriverOrders(u.id);
-        if (!activeList.length) return closeCustomerDriverPopup(false);
+        if (!activeList.length) {
+          forceHideCustomerDriverPopup(false);
+          const launcher = $("custActiveDriverLauncher");
+          if (launcher) launcher.classList.add("hidden");
+          return;
+        }
         if (forceOpen) {
           activeList.forEach((o) => state.custDriverPopupDismissedIds.delete(o.id));
         }
@@ -1632,59 +1863,67 @@
         const body = $("custDriverPopupBody");
 
         if (!u || u.role !== "customer" || state.view !== "customer") {
-          state.custDriverPopupOpen = false;
-          if (modal) modal.classList.add("hidden");
-          if (body) body.innerHTML = "";
+          state.lastActiveDriverOrderSignature = "";
           if (launcher) launcher.classList.add("hidden");
+          forceHideCustomerDriverPopup(false);
           return;
         }
 
         const activeList = getCustomerActiveDriverOrders(u.id);
-        // Clean up dismissed IDs for orders that finished or no longer exist
-        const activeIds = new Set(activeList.map((o) => o.id));
-        [...state.custDriverPopupDismissedIds].forEach((id) => {
-          if (!activeIds.has(id)) state.custDriverPopupDismissedIds.delete(id);
-        });
+        const signature = activeList
+          .map((o) => `${o.id}:${normalizeStatus(o.status)}:${o.driverId || ""}`)
+          .sort()
+          .join("|");
 
-        // Stop any alarm banner tied to finished orders
-        if (state.alarmCtxTarget?.orderId && !activeIds.has(state.alarmCtxTarget.orderId)) {
-          stopAlarmSound();
+        if (signature !== state.lastActiveDriverOrderSignature) {
+          state.lastActiveDriverOrderSignature = signature;
+          state.custDriverPopupDismissedIds.clear();
+          if (activeList.length > 0) {
+            state.custDriverPopupOpen = true;
+          }
+        }
+
+        if (state.alarmCtxTarget?.orderId) {
+          const activeIds = new Set(activeList.map((o) => o.id));
+          if (!activeIds.has(state.alarmCtxTarget.orderId)) stopAlarmSound();
         }
 
         if (!activeList.length) {
-          state.custDriverPopupOpen = false;
-          if (modal) modal.classList.add("hidden");
-          if (body) body.innerHTML = "";
-          if (launcher) launcher.classList.add("hidden");
+          if (launcher) {
+            launcher.classList.add("hidden");
+            setTxt("custActiveDriverLauncherText", "");
+          }
+          forceHideCustomerDriverPopup(false);
           return;
         }
 
-        if (launcher) {
-          launcher.classList.remove("hidden");
-          const first = activeList[0];
-          const stInfo = getDriverStageInfo(first.status);
-          setTxt(
-            "custActiveDriverLauncherText",
-            `${activeList.length > 1 ? `(${activeList.length} Order) ` : ""}${first.driverName || "Driver"} • ${stInfo.label}`
-          );
-        }
-
+        const first = activeList[0];
+        const stInfo = getDriverStageInfo(first.status);
         const unDismissed = activeList.filter((o) => !state.custDriverPopupDismissedIds.has(o.id));
-        if (!state.custDriverPopupOpen && unDismissed.length > 0) {
-          state.custDriverPopupOpen = true;
+
+        if (launcher) {
+          if (!state.custDriverPopupOpen && unDismissed.length > 0) {
+            launcher.classList.remove("hidden");
+            setTxt(
+              "custActiveDriverLauncherText",
+              `${activeList.length > 1 ? `(${activeList.length} Order) ` : ""}${first.driverName || "Driver"} • ${stInfo.label}`
+            );
+          } else {
+            launcher.classList.add("hidden");
+          }
         }
 
-        if (!state.custDriverPopupOpen) {
+        if (!state.custDriverPopupOpen || !unDismissed.length) {
           if (modal) modal.classList.add("hidden");
           return;
         }
 
         setTxt("custDriverPopupBadge", `Pantauan Pergerakan Driver Aktif (${activeList.length} Order)`);
-        setTxt("custDriverPopupTitle", `${activeList[0].driverName || "Driver"} • ${getDriverStageInfo(activeList[0].status).label}`);
+        setTxt("custDriverPopupTitle", `${first.driverName || "Driver"} • ${stInfo.label}`);
 
         if (body) {
           body.innerHTML = activeList.map((o) => {
-            const stInfo = getDriverStageInfo(o.status);
+            const info = getDriverStageInfo(o.status);
             const drvObj = state.users.find((x) => x.id === o.driverId);
             const vehText = [o.driverPlate || drvObj?.plate || "", drvObj?.vehicle || ""].filter(Boolean).join(" • ") || "Motor Warga";
             return `
@@ -1698,16 +1937,16 @@
                       <div class="text-[10px] text-slate-500 truncate">Order ${esc(o.id)} • ${Number(o.km || 0).toFixed(2)} km</div>
                     </div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-full text-[9.5px] font-extrabold shrink-0 ${stInfo.badgeClass}">${esc(o.status || "Aktif")}</span>
+                  <span class="px-2.5 py-1 rounded-full text-[9.5px] font-extrabold shrink-0 ${info.badgeClass}">${esc(o.status || "Aktif")}</span>
                 </div>
 
                 <div class="space-y-1">
                   <div class="flex items-center justify-between text-[10.5px] font-extrabold text-slate-800">
-                    <span>Tahap ${stInfo.stepNum}/3: ${esc(stInfo.label)}</span>
-                    <span class="text-emerald-700">${stInfo.pct}%</span>
+                    <span>Tahap ${info.stepNum}/3: ${esc(info.label)}</span>
+                    <span class="text-emerald-700">${info.pct}%</span>
                   </div>
                   <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-                    <div class="h-full bg-emerald-600 transition-all duration-300" style="width:${stInfo.pct}%"></div>
+                    <div class="h-full bg-emerald-600 transition-all duration-300" style="width:${info.pct}%"></div>
                   </div>
                 </div>
 
@@ -2051,6 +2290,7 @@
       } catch (_) {}
     }
 
+    // Catalog & Store Helpers
     function getShortStoreArea(st) {
       try {
         const p = parseIndonesianAddress(st?.address || "");
@@ -2193,7 +2433,6 @@
       } catch (_) {}
     }
 
-    // Catalog & Multi-Store Order Splitting
     window.updateCartQty = (mid, delta) => {
       try {
         if (!mid) return;
@@ -3267,6 +3506,8 @@
           $("adminTopupAccList").innerHTML = state.topupAccounts.map((a) => `<div class="rounded-xl bg-indigo-50/70 border border-indigo-200 px-3 py-2 flex justify-between text-xs"><div><b>${esc(a.provider)}</b> • ${esc(a.number)} (${esc(a.holder)})</div><button type="button" onclick="deleteTopupAccount('${esc(a.id)}')" class="text-rose-600 font-extrabold text-[10.5px]">Hapus</button></div>`).join("");
         }
         const q = String($("inSearchTopup")?.value || "").trim().toLowerCase();
+        const dateFilter = String($("inTopupDate")?.value || "").trim();
+        const monthFilter = String($("inTopupMonth")?.value || "").trim();
         const pageSize = Number($("selTopupPageSize")?.value || 5);
         const list = state.topups
           .slice()
@@ -3274,6 +3515,7 @@
           .filter((t) => {
             if (state.topupFilter === "PENDING" && t.status !== "Menunggu Verifikasi") return false;
             if (state.topupFilter === "APPROVED" && t.status !== "Approved") return false;
+            if (!matchesDateMonthFilter(t.createdAt, dateFilter, monthFilter)) return false;
             return !q || [t.id, t.userName, t.userPhone, t.method, String(t.amount)].some((v) => String(v || "").toLowerCase().includes(q));
           });
         setTxt("adminTopupBadge", `${state.topups.filter((t) => t.status === "Menunggu Verifikasi").length} Menunggu`);
@@ -3349,123 +3591,235 @@
         const slice = filtered.slice((state.userPage - 1) * pageSize, state.userPage * pageSize);
         if ($("adminUsersList")) {
           $("adminUsersList").innerHTML = slice.map((u) => {
-            const pinShown = state.allPinsVisible || state.revealedPins.has(u.id);
-            const photoShown = state.revealedPhotos.has(u.id);
-            const isDrv = u.role === "driver";
-            return `<div class="rounded-2xl border border-indigo-100 bg-slate-50/70 p-3 space-y-2 text-xs">
-              <div><div class="flex items-center gap-1.5 flex-wrap"><span class="font-extrabold">${esc(u.name)}</span><span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-indigo-100 text-indigo-800">${esc(u.role)}</span>${isDrv ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${u.isOnline ? "bg-emerald-600 text-white" : "bg-slate-300 text-slate-700"}">${u.isOnline ? "DRIVER ON" : "DRIVER OFF"}</span>` : ""}</div>
-              <div class="text-[11px] text-slate-600">${esc(u.phone)} ${isDrv && (u.plate || u.vehicle) ? `• ${esc(u.vehicle || "")} ${u.plate ? `<b>${esc(u.plate)}</b>` : ""}` : ""}</div>
-              <div class="text-[11px] font-bold">PIN: <span class="font-mono text-indigo-900">${pinShown ? esc(u.pin) : "••••••"}</span> • Saldo: ${rp(u.balance || 0)}</div></div>
-              <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="state.revealedPins.has('${esc(u.id)}')?state.revealedPins.delete('${esc(u.id)}'):state.revealedPins.add('${esc(u.id)}'); renderAdminUsers()" class="px-2.5 py-1 rounded-xl bg-white border border-indigo-200 text-indigo-900 text-[10px] font-extrabold">${pinShown ? "Sembunyikan PIN" : "Lihat PIN"}</button>
-                ${isDrv ? `<button type="button" onclick="state.revealedPhotos.has('${esc(u.id)}')?state.revealedPhotos.delete('${esc(u.id)}'):state.revealedPhotos.add('${esc(u.id)}'); renderAdminUsers()" class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">${photoShown ? "Sembunyikan Foto" : "Lihat Foto"}</button>` : ""}
-                <button type="button" onclick="cloudUpdate('${COLS.users}','${esc(u.id)}',{pin:String(Math.floor(100000+Math.random()*900000))}); state.revealedPins.add('${esc(u.id)}'); toast('PIN direset!');" class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 text-[10px] font-extrabold">Reset PIN</button>
-                <button type="button" onclick="cloudDelete('${COLS.users}','${esc(u.id)}'); toast('Akun dihapus.');" class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-700 text-[10px] font-extrabold">Hapus</button>
+            const pinShow = state.allPinsVisible || state.revealedPins.has(u.id);
+            const activeSes = getActiveSessionForUser(u.id);
+            return `<div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 space-y-2 text-xs">
+              <div class="flex justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-extrabold text-slate-900">${esc(u.name)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold bg-indigo-100 text-indigo-900 uppercase">${esc(u.role)}</span>
+                    ${u.role === "driver" ? `<span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${u.isOnline ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700"}">${u.isOnline ? "DRIVER ON" : "DRIVER OFF"}</span>` : ""}
+                    <span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${activeSes ? "bg-amber-400 text-slate-950" : "bg-slate-100 text-slate-500"}">${activeSes ? "SESI AKTIF" : "TIDAK LOGIN"}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">${esc(u.phone)}${u.plate ? ` • Plat: <b>${esc(u.plate)}</b>` : ""}</div>
+                  ${activeSes ? `<div class="text-[10px] font-bold text-amber-900 mt-0.5">Login sejak ${esc(formatWibDateTime(activeSes.loginAt))} (PIN terkunci hingga Keluar)</div>` : ""}
+                </div>
+                <div class="text-right"><div class="font-extrabold text-sky-900">${rp(u.balance || 0)}</div><div class="text-[10px] text-emerald-700 font-bold">Earn: ${rp(u.earnings || 0)}</div></div>
               </div>
-              ${isDrv && photoShown ? `<div class="grid grid-cols-2 gap-2 pt-1 border-t"><div><div class="text-[9.5px] font-bold text-slate-500">Foto Wajah</div>${u.facePhoto ? `<img src="${u.facePhoto}" class="w-full h-24 object-cover rounded-xl" />` : `<div class="h-20 rounded-xl bg-slate-200 flex items-center justify-center text-[10px]">Kosong</div>`}</div><div><div class="text-[9.5px] font-bold text-slate-500">Foto Motor</div>${u.motorPhoto ? `<img src="${u.motorPhoto}" class="w-full h-24 object-cover rounded-xl" />` : `<div class="h-20 rounded-xl bg-slate-200 flex items-center justify-center text-[10px]">Kosong</div>`}</div></div>` : ""}
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-200/80">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10.5px] font-bold text-slate-600">PIN:</span>
+                  <span class="font-mono font-extrabold text-slate-900">${pinShow ? esc(u.pin) : "••••••"}</span>
+                  <button type="button" onclick="if(state.revealedPins.has('${esc(u.id)}'))state.revealedPins.delete('${esc(u.id)}');else state.revealedPins.add('${esc(u.id)}');renderAdminUsers()" class="px-2 py-0.5 rounded bg-white border text-[10px] font-bold">${pinShow ? "Sembunyikan" : "Lihat PIN"}</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${activeSes ? `<button type="button" onclick="adminReleaseUserSession('${esc(u.id)}')" class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 text-[10px] font-extrabold">Lepas Sesi</button>` : ""}
+                  ${u.role === "driver" && (u.facePhoto || u.motorPhoto) ? `<button type="button" onclick="if(state.revealedPhotos.has('${esc(u.id)}'))state.revealedPhotos.delete('${esc(u.id)}');else state.revealedPhotos.add('${esc(u.id)}');renderAdminUsers()" class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">${state.revealedPhotos.has(u.id) ? "Tutup Foto" : "Lihat Foto"}</button>` : ""}
+                </div>
+              </div>
+              ${u.role === "driver" && state.revealedPhotos.has(u.id) ? `<div class="grid grid-cols-2 gap-2 pt-1">${u.facePhoto ? `<div><div class="text-[9.5px] font-bold text-slate-500">Wajah Driver</div><img src="${u.facePhoto}" class="w-full h-24 object-cover rounded-xl border" /></div>` : ""}${u.motorPhoto ? `<div><div class="text-[9.5px] font-bold text-slate-500">Motor &amp; Plat</div><img src="${u.motorPhoto}" class="w-full h-24 object-cover rounded-xl border" /></div>` : ""}</div>` : ""}
             </div>`;
-          }).join("") || `<div class="text-xs text-slate-400 text-center py-4">Kosong.</div>`;
+          }).join("") || `<div class="text-xs text-slate-400 text-center py-4">Tidak ada akun.</div>`;
         }
         if ($("adminUsersPager")) $("adminUsersPager").innerHTML = `<span>Hal ${state.userPage}/${totalPages}</span><div class="flex gap-1"><button type="button" ${state.userPage <= 1 ? "disabled" : ""} onclick="state.userPage--; renderAdminUsers()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Prev</button><button type="button" ${state.userPage >= totalPages ? "disabled" : ""} onclick="state.userPage++; renderAdminUsers()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Next</button></div>`;
       } catch (_) {}
     };
 
-    window.addCallCenter = async (e) => {
-      e.preventDefault();
+    // Call Center CRUD (Add, Edit, Delete including primary number safely)
+    window.resetCallCenterForm = () => {
       try {
-        const next = [...state.callCenters, {
-          id: "cc_" + Date.now(),
-          label: String($("inCcLabel")?.value || "").trim(),
-          phone: String($("inCcPhone")?.value || "").trim(),
-          note: String($("inCcNote")?.value || "").trim(),
-          active: true
-        }];
-        await cloudSet(COLS.config, "callcenters", { items: next });
+        if ($("edCcId")) $("edCcId").value = "";
         if ($("inCcLabel")) $("inCcLabel").value = "";
         if ($("inCcPhone")) $("inCcPhone").value = "";
         if ($("inCcNote")) $("inCcNote").value = "";
-        toast("Call Center ditambahkan.");
+        setTxt("btnSaveCc", "+ Tambah Nomor Call Center");
+        toggle("btnCancelCcEdit", false);
       } catch (_) {}
     };
 
-    function renderCallCenterWidgets() {
+    window.editCallCenter = (id) => {
       try {
+        const c = state.callCenters.find((x) => String(x.id) === String(id));
+        if (!c) return;
+        if ($("edCcId")) $("edCcId").value = c.id;
+        if ($("inCcLabel")) $("inCcLabel").value = c.label || "";
+        if ($("inCcPhone")) $("inCcPhone").value = c.phone || "";
+        if ($("inCcNote")) $("inCcNote").value = c.note || "";
+        setTxt("btnSaveCc", "Simpan Perubahan Call Center");
+        toggle("btnCancelCcEdit", true);
+        $("inCcLabel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } catch (_) {}
+    };
+
+    window.saveCallCenter = async (e) => {
+      e.preventDefault();
+      try {
+        const edId = String($("edCcId")?.value || "").trim();
+        const label = String($("inCcLabel")?.value || "").trim();
+        const phone = String($("inCcPhone")?.value || "").trim();
+        const note = String($("inCcNote")?.value || "").trim();
+        if (!label || !phone) return toast("Label dan Nomor Call Center wajib diisi.");
+        const next = edId
+          ? state.callCenters.map((c) => (String(c.id) === edId ? { ...c, label, phone, note, active: c.active !== false } : c))
+          : [...state.callCenters, { id: "cc_" + Date.now(), label, phone, note, active: true }];
+        state.callCenters = next;
+        await cloudSet(COLS.config, "call_centers", { items: next });
+        resetCallCenterForm();
+        renderCallCenterViews();
+        toast(edId ? "Call Center diperbarui!" : "Call Center ditambahkan!");
+      } catch (_) {
+        toast("Gagal menyimpan Call Center.");
+      }
+    };
+
+    window.deleteCallCenter = async (id) => {
+      try {
+        const targetId = String(id || "");
+        if (!targetId) return;
+        const next = state.callCenters.filter((c) => String(c.id) !== targetId);
+        state.callCenters = next;
+        if (String($("edCcId")?.value || "") === targetId) resetCallCenterForm();
+        await cloudSet(COLS.config, "call_centers", { items: next });
+        renderCallCenterViews();
+        toast("Nomor Call Center dihapus.");
+      } catch (err) {
+        console.warn("deleteCallCenter:", err);
+        toast("Gagal menghapus nomor Call Center.");
+      }
+    };
+
+    function renderCallCenterViews() {
+      try {
+        const list = Array.isArray(state.callCenters) ? state.callCenters.filter((c) => c && c.active !== false) : [];
         if ($("adminCallCentersList")) {
-          $("adminCallCentersList").innerHTML = state.callCenters.map((c) => `<div class="rounded-2xl border border-indigo-200 bg-white p-2.5 flex justify-between items-center text-xs"><div><b>${esc(c.label)}</b> (${esc(c.phone)})<div class="text-[10px] text-slate-500">${esc(c.note || "-")}</div></div><button type="button" onclick="cloudSet('${COLS.config}','callcenters',{items:state.callCenters.filter(x=>x.id!=='${esc(c.id)}')})" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-[10px] font-extrabold">Hapus</button></div>`).join("");
+          $("adminCallCentersList").innerHTML = list.length
+            ? list.map((c, idx) => `<div class="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-3 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-extrabold text-slate-900 truncate">${esc(c.label)} ${idx === 0 ? `<span class="px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-800 text-[9px] font-extrabold">UTAMA</span>` : ""}</div><div class="text-[11px] font-bold text-indigo-700">${esc(c.phone)}</div>${c.note ? `<div class="text-[10px] text-slate-500 truncate">${esc(c.note)}</div>` : ""}</div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="editCallCenter('${esc(c.id)}')" class="px-2.5 py-1 rounded-xl bg-white border border-indigo-200 text-indigo-900 text-[10px] font-extrabold">Edit</button><button type="button" onclick="deleteCallCenter('${esc(c.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-600 text-white text-[10px] font-extrabold">Hapus</button></div></div>`).join("")
+            : `<div class="text-xs text-slate-400 text-center py-4">Belum ada nomor Call Center aktif. Tambahkan nomor baru di atas.</div>`;
         }
-        const act = state.callCenters.filter((c) => c.active !== false);
-        const html = act.map((c) => {
-          const cl = String(c.phone || "").replace(/\D/g, "");
-          const wa = cl.startsWith("0") ? "62" + cl.slice(1) : cl;
-          return `<div class="rounded-xl bg-white border border-indigo-200 p-2 flex justify-between items-center text-xs"><div><b>${esc(c.label)}</b><div class="text-[10px] text-slate-500">${esc(c.phone)}</div></div><div class="flex gap-1"><a href="tel:${cl}" class="px-2 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-extrabold">Tel</a><a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold">WA</a></div></div>`;
+        const cards = list.map((c) => {
+          const digits = String(c.phone || "").replace(/\D/g, "");
+          const waDigits = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
+          return `<div class="rounded-2xl border border-indigo-200 bg-white p-2.5 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-extrabold text-slate-900 truncate">${esc(c.label)}</div><div class="text-[11px] font-bold text-indigo-700">${esc(c.phone)}</div></div><div class="flex gap-1 shrink-0"><a href="tel:${esc(digits)}" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold">Call</a><a href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noopener" class="px-2.5 py-1.5 rounded-xl bg-sky-600 text-white text-[10px] font-extrabold">WA</a></div></div>`;
         }).join("");
-        [["custCallCenterBox", "custCallCenterList"], ["drvCallCenterBox", "drvCallCenterList"], ["merchCallCenterBox", "merchCallCenterList"]].forEach(([b, l]) => {
-          toggle(b, act.length > 0);
-          if ($(l)) $(l).innerHTML = html;
+        [["custCallCenterBox", "custCallCenterList"], ["drvCallCenterBox", "drvCallCenterList"], ["merchCallCenterBox", "merchCallCenterList"]].forEach(([bx, ls]) => {
+          toggle(bx, list.length > 0);
+          if ($(ls)) $(ls).innerHTML = cards;
         });
       } catch (_) {}
     }
 
-    window.markDepositSolved = async (did) => {
+    // Transfer Proof Viewer & Setoran / Batch / Kas / Order
+    window.viewTransferProof = (encodedDid) => {
       try {
-        const p = $("prevDepProof_" + did);
-        const proof = p && !p.classList.contains("hidden") ? p.src : "";
-        if (!proof) return toast("Upload foto bukti transfer terlebih dahulu.");
-        await cloudUpdate(COLS.deposits, did, { status: "SOLVED", transferProof: proof, solvedAt: new Date().toISOString() });
-        toast("Status transfer diubah ke SOLVED!");
-      } catch (_) {}
-    };
-
-    window.viewProofSimple = (title, encSrc) => {
-      try {
-        const src = decodeURIComponent(String(encSrc || ""));
-        setTxt("proofModalTitle", title || "Pratinjau Dokumen");
-        if ($("proofModalMeta")) $("proofModalMeta").textContent = "Pratinjau gambar terverifikasi Ojekin Warga";
-        const img = $("proofModalImg");
-        const noImg = $("proofModalNoImg");
-        if (img && noImg) {
-          if (src.length > 10) {
-            img.src = src;
-            img.classList.remove("hidden");
-            noImg.classList.add("hidden");
+        const did = decodeURIComponent(String(encodedDid || ""));
+        const d = state.deposits.find((x) => String(x.id) === did);
+        if (!d) return toast("Data pencairan tidak ditemukan.");
+        setTxt("proofModalTitle", `Bukti Transfer ${d.id || ""}`);
+        if ($("proofModalMeta")) {
+          $("proofModalMeta").innerHTML = `<b>${esc(d.userName || "-")}</b> (${esc(String(d.role || "").toUpperCase())}) • Nominal: <b>${rp(d.amount || 0)}</b> • Status: <b>${esc(d.status || "-")}</b> • ${esc(formatWibDateTime(d.createdAt))}`;
+        }
+        const rawProof = d.transferProof || d.proof || d.proofImage || d.bukti || "";
+        const imgEl = $("proofModalImg");
+        const noImgEl = $("proofModalNoImg");
+        if (imgEl && noImgEl) {
+          if (rawProof && typeof rawProof === "string" && rawProof.trim().length > 10) {
+            imgEl.src = rawProof;
+            imgEl.classList.remove("hidden");
+            noImgEl.classList.add("hidden");
           } else {
-            img.classList.add("hidden");
-            noImg.classList.remove("hidden");
+            imgEl.src = "";
+            imgEl.classList.add("hidden");
+            noImgEl.classList.remove("hidden");
           }
         }
-        if ($("proofModalActions")) $("proofModalActions").innerHTML = `<button type="button" onclick="toggle('modalProof',false)" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Tutup</button>`;
+        if ($("proofModalActions")) {
+          $("proofModalActions").innerHTML = `<button type="button" onclick="toggle('modalProof', false)" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Tutup</button>`;
+        }
+        toggle("modalProof", true);
+      } catch (err) {
+        console.warn("viewTransferProof:", err);
+        toast("Gagal membuka bukti transfer.");
+      }
+    };
+
+    window.viewProofSimple = (title, imgUrl) => {
+      try {
+        setTxt("proofModalTitle", title || "Pratinjau Gambar");
+        if ($("proofModalMeta")) $("proofModalMeta").innerHTML = "";
+        const imgEl = $("proofModalImg");
+        const noImgEl = $("proofModalNoImg");
+        if (imgEl && noImgEl) {
+          if (imgUrl && String(imgUrl).trim().length > 10) {
+            imgEl.src = imgUrl;
+            imgEl.classList.remove("hidden");
+            noImgEl.classList.add("hidden");
+          } else {
+            imgEl.src = "";
+            imgEl.classList.add("hidden");
+            noImgEl.classList.remove("hidden");
+          }
+        }
+        if ($("proofModalActions")) {
+          $("proofModalActions").innerHTML = `<button type="button" onclick="toggle('modalProof', false)" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Tutup</button>`;
+        }
         toggle("modalProof", true);
       } catch (_) {}
     };
 
+    window.markDepositSolved = async (did) => {
+      try {
+        const imgEl = $("prevDepProof_" + did);
+        const proof = imgEl && !imgEl.classList.contains("hidden") ? imgEl.src : "";
+        if (!proof) return toast("Upload foto bukti transfer terlebih dahulu.");
+        await cloudUpdate(COLS.deposits, did, { status: "SOLVED", transferProof: proof, solvedAt: new Date().toISOString() });
+        toast(`Pencairan ${did} berstatus SOLVED!`);
+      } catch (_) {}
+    };
+
+    function renderPayoutListForRole(boxId, role) {
+      try {
+        const u = me();
+        const box = $(boxId);
+        if (!u || !box) return;
+        const list = state.deposits.filter((d) => d.userId === u.id && (!role || d.role === role));
+        box.innerHTML = list.length ? list.map((d) => {
+          const solved = d.status === "SOLVED";
+          const encDid = encodeURIComponent(String(d.id || ""));
+          return `<div class="rounded-xl border ${solved ? "border-emerald-300 bg-emerald-50/70" : "border-amber-300 bg-amber-50/70"} p-2.5 flex items-center justify-between gap-2 text-xs"><div><div class="font-extrabold">${esc(d.id)} • ${rp(d.amount)}</div><div class="text-[10px] text-slate-500">${esc(formatWibDateTime(d.createdAt))}</div><span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${solved ? "bg-emerald-600 text-white" : "bg-amber-400 text-slate-950"}">${esc(d.status)}</span></div>${solved && d.transferProof ? `<button type="button" onclick="viewTransferProof('${encDid}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-700 text-white text-[10px] font-extrabold">Lihat Bukti</button>` : `<span class="text-[10px] font-bold text-slate-500">Menunggu Admin</span>`}</div>`;
+        }).join("") : `<div class="text-[11px] text-slate-400">Belum ada riwayat pencairan.</div>`;
+      } catch (_) {}
+    }
+
     window.renderAdminSetoran = () => {
       try {
-        const done = state.orders.filter((o) => normalizeStatus(o.status) === "selesai");
-        const cRev = done.reduce((s, o) => s + Number(o.serviceFee || 0), 0);
-        const mRev = done.reduce((s, o) => s + Number(o.merchCut || 0), 0);
-        const dRev = done.reduce((s, o) => s + Number(o.driverCut || 0), 0);
+        const doneOrders = state.orders.filter((o) => o.status === "Selesai");
+        const drvNetTotal = doneOrders.reduce((s, o) => s + Number(o.driverNet || 0), 0);
+        const merchNetTotal = doneOrders.reduce((s, o) => s + Number(o.merchNet || 0), 0);
         if ($("adminRevenueBreakdown")) {
-          $("adminRevenueBreakdown").innerHTML = `<div class="text-xs font-extrabold">Pendapatan Bersih Master Admin</div><div class="grid grid-cols-3 gap-1.5 text-center text-[10px]"><div class="rounded-xl bg-sky-50 p-2"><div>Customer</div><b>${rp(cRev)}</b></div><div class="rounded-xl bg-amber-50 p-2"><div>Merchant</div><b>${rp(mRev)}</b></div><div class="rounded-xl bg-emerald-50 p-2"><div>Driver</div><b>${rp(dRev)}</b></div></div><div class="rounded-xl bg-indigo-950 text-white px-3 py-2 flex justify-between text-xs font-extrabold"><span>Total Bersih Admin:</span><span class="text-amber-300">${rp(cRev + mRev + dRev)}</span></div>`;
+          $("adminRevenueBreakdown").innerHTML = `<div class="text-xs font-extrabold text-slate-900">Hak Setoran Selesai (${doneOrders.length} Order)</div><div class="grid grid-cols-2 gap-2 text-xs"><div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-2.5"><div class="text-[10px] font-bold text-emerald-800">HAK BERSIH DRIVER</div><div class="text-sm font-extrabold text-emerald-900">${rp(drvNetTotal)}</div></div><div class="rounded-2xl bg-amber-50 border border-amber-200 p-2.5"><div class="text-[10px] font-bold text-amber-800">HAK BERSIH MERCHANT</div><div class="text-sm font-extrabold text-amber-900">${rp(merchNetTotal)}</div></div></div>`;
         }
         const q = String($("inSearchSetoran")?.value || "").trim().toLowerCase();
+        const dateFilter = String($("inSetoranDate")?.value || "").trim();
+        const monthFilter = String($("inSetoranMonth")?.value || "").trim();
         const pageSize = Number($("selSetoranPageSize")?.value || 5);
-        const list = state.deposits.filter((d) => {
-          if (state.setoranRoleFilter !== "ALL" && d.role !== state.setoranRoleFilter) return false;
-          return !q || [d.id, d.userName, d.role, d.status, String(d.amount)].some((v) => String(v || "").toLowerCase().includes(q));
-        });
+        const list = state.deposits
+          .slice()
+          .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+          .filter((d) => {
+            if (state.setoranRoleFilter !== "ALL" && d.role !== state.setoranRoleFilter) return false;
+            if (!matchesDateMonthFilter(d.createdAt, dateFilter, monthFilter)) return false;
+            return !q || [d.id, d.userName, d.role, String(d.amount), d.status].some((v) => String(v || "").toLowerCase().includes(q));
+          });
         const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
         if (state.setoranPage > totalPages) state.setoranPage = totalPages;
         const slice = list.slice((state.setoranPage - 1) * pageSize, state.setoranPage * pageSize);
         if ($("adminSetoranList")) {
-          $("adminSetoranList").innerHTML = slice.map((d) => {
+          $("adminSetoranList").innerHTML = slice.length ? slice.map((d) => {
             const solved = d.status === "SOLVED";
-            const encProof = encodeURIComponent(String(d.transferProof || ""));
-            return `<div class="rounded-2xl border ${solved ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40"} p-3 space-y-2 text-xs">
-              <div class="flex justify-between gap-2"><div><div class="font-extrabold">${esc(d.userName)} • <span class="uppercase">${esc(d.role)}</span></div><div class="text-[10.5px] text-slate-600">${esc(d.id)} • ${esc(d.userPhone || "-")} • ${esc(formatWibDateTime(d.createdAt))}</div></div><div class="text-right"><div class="font-extrabold text-indigo-950">${rp(d.amount)}</div><span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${solved ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"}">${esc(d.status)}</span></div></div>
-              ${!solved ? `<div class="space-y-1.5 pt-1 border-t border-slate-200"><label class="block text-[10px] font-bold">Upload Bukti Transfer</label><input type="file" accept="image/*" onchange="handleImgPreview(this,'prevDepProof_${esc(d.id)}')" class="w-full text-[10px]" /><img id="prevDepProof_${esc(d.id)}" class="w-full h-24 object-cover rounded-xl hidden" /><button type="button" onclick="markDepositSolved('${esc(d.id)}')" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-[10.5px] font-extrabold">Tandai SOLVED</button></div>`
-                : `<div class="flex justify-between items-center pt-1 border-t border-emerald-200"><span class="text-[10px] text-emerald-800 font-bold">Selesai: ${esc(formatWibDateTime(d.solvedAt))}</span>${d.transferProof ? `<button type="button" onclick="viewProofSimple('Bukti Transfer ${esc(d.id)}','${encProof}')" class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold">Lihat Bukti</button>` : ""}</div>`}
-            </div>`;
-          }).join("") || `<div class="text-xs text-slate-400 text-center py-4">Belum ada data transfer.</div>`;
+            const encDid = encodeURIComponent(String(d.id || ""));
+            return `<div class="rounded-2xl border ${solved ? "border-emerald-300 bg-emerald-50/60" : "border-amber-300 bg-amber-50/70"} p-3 space-y-2 text-xs"><div class="flex justify-between gap-2"><div><div class="font-extrabold">${esc(d.userName)} <span class="uppercase text-[10px] px-1.5 py-0.5 rounded bg-slate-200">${esc(d.role)}</span></div><div class="text-[10px] text-slate-500">${esc(d.id)} • ${esc(d.userPhone)} • ${esc(formatWibDateTime(d.createdAt))}</div></div><div class="text-right"><div class="font-extrabold">${rp(d.amount)}</div><span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${solved ? "bg-emerald-600 text-white" : "bg-amber-400 text-slate-950"}">${esc(d.status)}</span></div></div>${!solved ? `<div class="space-y-1.5 pt-1"><input type="file" accept="image/*" onchange="handleImgPreview(this,'prevDepProof_${esc(d.id)}')" class="w-full text-[10.5px]" /><img id="prevDepProof_${esc(d.id)}" class="w-full h-24 object-cover rounded-xl hidden border" /><button type="button" onclick="markDepositSolved('${esc(d.id)}')" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">Upload Bukti &amp; Tandai SOLVED</button></div>` : `<button type="button" onclick="viewTransferProof('${encDid}')" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-[10.5px] font-extrabold">Lihat Bukti Transfer</button>`}</div>`;
+          }).join("") : `<div class="text-xs text-slate-400 text-center py-4">Belum ada data transfer.</div>`;
         }
         if ($("adminSetoranPager")) $("adminSetoranPager").innerHTML = `<span>Hal ${state.setoranPage}/${totalPages}</span><div class="flex gap-1"><button type="button" ${state.setoranPage <= 1 ? "disabled" : ""} onclick="state.setoranPage--; renderAdminSetoran()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Prev</button><button type="button" ${state.setoranPage >= totalPages ? "disabled" : ""} onclick="state.setoranPage++; renderAdminSetoran()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Next</button></div>`;
       } catch (_) {}
@@ -3474,277 +3828,386 @@
     window.renderAdminBatch = () => {
       try {
         const q = String($("inSearchBatch")?.value || "").trim().toLowerCase();
+        const dateFilter = String($("inBatchDate")?.value || "").trim();
+        const monthFilter = String($("inBatchMonth")?.value || "").trim();
         const pageSize = Number($("selBatchPageSize")?.value || 5);
-        const solvedList = state.deposits.filter((d) => d.status === "SOLVED" && (!q || [d.id, d.userName, d.role, String(d.amount)].some((v) => String(v || "").toLowerCase().includes(q))));
+        const solvedList = state.deposits
+          .filter((d) => d.status === "SOLVED")
+          .sort((a, b) => String(b.solvedAt || b.createdAt || "").localeCompare(String(a.solvedAt || a.createdAt || "")))
+          .filter((d) => {
+            if (!matchesDateMonthFilter(d.solvedAt || d.createdAt, dateFilter, monthFilter)) return false;
+            return !q || [d.id, d.userName, d.role, String(d.amount)].some((v) => String(v || "").toLowerCase().includes(q));
+          });
         const totalPages = Math.max(1, Math.ceil(solvedList.length / pageSize));
         if (state.batchPage > totalPages) state.batchPage = totalPages;
         const slice = solvedList.slice((state.batchPage - 1) * pageSize, state.batchPage * pageSize);
         if ($("adminBatchList")) {
-          $("adminBatchList").innerHTML = slice.map((d) => {
-            const encProof = encodeURIComponent(String(d.transferProof || ""));
-            return `<div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3 space-y-2 text-xs"><div class="flex justify-between gap-2"><div><div class="font-extrabold">${esc(d.id)} • ${esc(d.userName)}</div><div class="text-[10px] text-slate-500 uppercase">${esc(d.role)} • ${esc(formatWibDateTime(d.solvedAt || d.createdAt))}</div></div><div class="text-right"><div class="font-extrabold text-emerald-700">${rp(d.amount)}</div><span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-extrabold">SOLVED</span></div></div>${d.transferProof ? `<div class="flex items-center gap-2.5 pt-1 border-t border-emerald-200"><img src="${d.transferProof}" onclick="viewProofSimple('Dokumentasi Transfer ${esc(d.id)}','${encProof}')" class="w-16 h-16 object-cover rounded-xl border cursor-pointer" /><div class="flex-1 text-[10.5px] text-slate-600">Dokumentasi transfer tersimpan.</div><button type="button" onclick="viewProofSimple('Dokumentasi Transfer ${esc(d.id)}','${encProof}')" class="px-2.5 py-1.5 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold">Buka Foto</button></div>` : ""}</div>`;
-          }).join("") || `<div class="text-xs text-slate-400 text-center py-4">Belum ada batch SOLVED.</div>`;
+          $("adminBatchList").innerHTML = slice.length ? slice.map((d) => {
+            const encDid = encodeURIComponent(String(d.id || ""));
+            return `<div class="rounded-2xl border border-emerald-300 bg-emerald-50/70 p-3 space-y-2 text-xs"><div class="flex justify-between"><div><div class="font-extrabold text-emerald-950">${esc(d.id)} • ${esc(d.userName)} (${esc(d.role)})</div><div class="text-[10px] text-slate-600">Solved: ${esc(formatWibDateTime(d.solvedAt || d.createdAt))}</div></div><div class="font-extrabold text-emerald-800">${rp(d.amount)}</div></div>${d.transferProof ? `<img src="${d.transferProof}" onclick="viewTransferProof('${encDid}')" class="w-full h-32 object-cover rounded-xl border border-emerald-300 cursor-pointer" />` : ""}</div>`;
+          }).join("") : `<div class="text-xs text-slate-400 text-center py-4">Belum ada Batch SOLVED.</div>`;
         }
         if ($("adminBatchPager")) $("adminBatchPager").innerHTML = `<span>Hal ${state.batchPage}/${totalPages}</span><div class="flex gap-1"><button type="button" ${state.batchPage <= 1 ? "disabled" : ""} onclick="state.batchPage--; renderAdminBatch()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Prev</button><button type="button" ${state.batchPage >= totalPages ? "disabled" : ""} onclick="state.batchPage++; renderAdminBatch()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Next</button></div>`;
       } catch (_) {}
     };
 
-    function renderRolePayouts(listId, role) {
-      try {
-        const u = me();
-        const box = $(listId);
-        if (!u || !box) return;
-        const items = state.deposits.filter((d) => d.userId === u.id && (!role || d.role === role));
-        box.innerHTML = items.length ? items.map((d) => {
-          const solved = d.status === "SOLVED";
-          const encProof = encodeURIComponent(String(d.transferProof || ""));
-          return `<div class="rounded-xl border ${solved ? "border-emerald-200 bg-emerald-50/50" : "border-amber-200 bg-amber-50/50"} p-2.5 text-xs space-y-1.5"><div class="flex justify-between items-center"><div><div class="font-extrabold">${esc(d.id)} • ${rp(d.amount)}</div><div class="text-[10px] text-slate-500">${esc(formatWibDateTime(d.solvedAt || d.createdAt))}</div></div><span class="px-2 py-0.5 rounded-full text-[9.5px] font-extrabold ${solved ? "bg-emerald-600 text-white" : "bg-amber-400 text-slate-950"}">${esc(d.status)}</span></div>${solved && d.transferProof ? `<button type="button" onclick="viewProofSimple('Bukti Transfer Admin (${esc(d.id)})','${encProof}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold">Lihat Bukti Transfer</button>` : ""}</div>`;
-        }).join("") : `<div class="text-[11px] text-slate-400">Belum ada riwayat pencairan.</div>`;
-      } catch (_) {}
-    }
-
     window.saveTariffConfig = async (e) => {
       e.preventDefault();
       try {
-        await cloudSet(COLS.config, "tariff", {
+        const next = {
           base: Number($("inTariffBase")?.value || 3000),
           perKm: Number($("inTariffPerKm")?.value || 2000),
           minFare: Number($("inTariffMin")?.value || 8000),
           servicePct: Number($("inTariffServicePct")?.value || 5),
           driverPct: Number($("inTariffDriverPct")?.value || 10),
           merchPct: Number($("inTariffMerchPct")?.value || 10)
-        });
+        };
+        await cloudSet(COLS.config, "tariff", next);
         toast("Tarif & komisi tersimpan!");
       } catch (_) {}
     };
 
-    window.renderAdminKasAndOrders = () => {
+    window.renderAdminKas = () => {
       try {
-        const done = state.orders.filter((o) => normalizeStatus(o.status) === "selesai");
-        const cRev = done.reduce((s, o) => s + Number(o.serviceFee || 0), 0);
-        const mRev = done.reduce((s, o) => s + Number(o.merchCut || 0), 0);
-        const dRev = done.reduce((s, o) => s + Number(o.driverCut || 0), 0);
+        const done = state.orders.filter((o) => o.status === "Selesai");
+        const custFee = done.reduce((s, o) => s + Number(o.serviceFee || 0), 0);
+        const drvCut = done.reduce((s, o) => s + Number(o.driverCut || 0), 0);
+        const merchCut = done.reduce((s, o) => s + Number(o.merchCut || 0), 0);
+        const total = custFee + drvCut + merchCut;
         if ($("adminKasSummary")) {
-          $("adminKasSummary").innerHTML = `<div class="rounded-2xl bg-sky-50 p-3"><div class="text-[10px] font-bold text-sky-700">Layanan Customer</div><div class="text-sm font-extrabold">${rp(cRev)}</div></div><div class="rounded-2xl bg-amber-50 p-3"><div class="text-[10px] font-bold text-amber-700">Potongan Merchant</div><div class="text-sm font-extrabold">${rp(mRev)}</div></div><div class="rounded-2xl bg-emerald-50 p-3"><div class="text-[10px] font-bold text-emerald-700">Potongan Driver</div><div class="text-sm font-extrabold">${rp(dRev)}</div></div><div class="rounded-2xl bg-indigo-950 text-white p-3"><div class="text-[10px] font-bold text-indigo-300">Total Kas Bersih</div><div class="text-sm font-extrabold text-amber-300">${rp(cRev + mRev + dRev)}</div></div>`;
+          $("adminKasSummary").innerHTML = `<div class="rounded-2xl bg-sky-50 border border-sky-200 p-3"><div class="text-[10px] font-bold text-sky-800">POTONGAN CUSTOMER</div><div class="text-sm font-extrabold text-sky-950">${rp(custFee)}</div></div><div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3"><div class="text-[10px] font-bold text-emerald-800">KOMISI DRIVER</div><div class="text-sm font-extrabold text-emerald-950">${rp(drvCut)}</div></div><div class="rounded-2xl bg-amber-50 border border-amber-200 p-3"><div class="text-[10px] font-bold text-amber-800">KOMISI MERCHANT</div><div class="text-sm font-extrabold text-amber-950">${rp(merchCut)}</div></div><div class="rounded-2xl bg-slate-900 text-white p-3"><div class="text-[10px] font-bold text-amber-300">KAS BERSIH ADMIN</div><div class="text-sm font-extrabold text-emerald-400">${rp(total)}</div></div>`;
         }
+      } catch (_) {}
+    };
+
+    window.renderAdminOrders = () => {
+      try {
         const q = String($("inSearchAdminOrder")?.value || "").trim().toLowerCase();
-        const st = String($("selAdminOrderStatus")?.value || "ALL");
+        const stFilt = String($("selAdminOrderStatus")?.value || "ALL");
+        const dateFilter = String($("inAdminOrderDate")?.value || "").trim();
+        const monthFilter = String($("inAdminOrderMonth")?.value || "").trim();
         const pageSize = Number($("selAdminOrderPageSize")?.value || 5);
-        const list = state.orders.filter((o) => {
-          if (st !== "ALL" && !String(o.status || "").toLowerCase().includes(st.toLowerCase())) return false;
-          return !q || [o.id, o.customerName, o.driverName, o.storeName, o.pickupAddr, o.destAddr, o.status].some((v) => String(v || "").toLowerCase().includes(q));
-        });
+        const list = state.orders
+          .slice()
+          .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")))
+          .filter((o) => {
+            if (stFilt !== "ALL") {
+              const os = String(o.status || "");
+              if (stFilt === "Menunggu" && !os.includes("Menunggu")) return false;
+              if (stFilt === "Diterima" && !os.includes("Diterima")) return false;
+              if (stFilt === "Menuju" && !os.includes("Menuju")) return false;
+              if (stFilt === "Sampai" && !os.includes("Sampai")) return false;
+              if (stFilt === "Selesai" && normalizeStatus(os) !== "selesai") return false;
+              if (stFilt === "Dibatalkan" && !normalizeStatus(os).includes("batal")) return false;
+            }
+            if (!matchesDateMonthFilter(o.createdAt, dateFilter, monthFilter)) return false;
+            return !q || [o.id, o.customerName, o.driverName, o.storeName, o.pickupAddr, o.destAddr, o.status].some((v) => String(v || "").toLowerCase().includes(q));
+          });
         const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
         if (state.adminOrderPage > totalPages) state.adminOrderPage = totalPages;
         const slice = list.slice((state.adminOrderPage - 1) * pageSize, state.adminOrderPage * pageSize);
         if ($("adminOrdersList")) {
-          $("adminOrdersList").innerHTML = slice.map((o) => `<div class="rounded-2xl border border-indigo-100 bg-slate-50/70 p-3 space-y-1 text-xs"><div class="flex justify-between"><div><span class="font-extrabold">${esc(o.id)}</span> • ${esc(o.status)}<div class="text-[10px] text-slate-500">${esc(formatWibDateTime(o.createdAt))}</div></div><span class="font-extrabold text-indigo-900">${rp(o.total)}</span></div><div class="text-[11px] font-bold">Cust: ${esc(o.customerName)} • Drv: ${esc(o.driverName || "-")}</div><div class="text-[10.5px] text-slate-600">A: ${esc(o.pickupAddr)} → B: ${esc(o.destAddr)}</div></div>`).join("") || `<div class="text-xs text-slate-400 text-center py-4">Tidak ada order.</div>`;
+          $("adminOrdersList").innerHTML = slice.length ? slice.map((o) => `<div class="rounded-2xl border border-slate-200 bg-white p-3 space-y-1.5 text-xs"><div class="flex justify-between gap-2"><div><div class="font-extrabold">${esc(o.id)} • ${esc(o.status)}</div><div class="text-[10px] text-slate-500">${esc(formatWibDateTime(o.createdAt))}</div><div class="text-[11px] text-slate-600">Cust: <b>${esc(o.customerName)}</b> • Drv: <b>${esc(o.driverName || "-")}</b></div></div><div class="text-right font-extrabold text-indigo-900">${rp(o.total)}</div></div><div class="text-[10.5px] text-slate-600">A: ${esc(o.pickupAddr)} → B: ${esc(o.destAddr)}</div></div>`).join("") : `<div class="text-xs text-slate-400 text-center py-4">Tidak ada order.</div>`;
         }
-        if ($("adminOrdersPager")) $("adminOrdersPager").innerHTML = `<span>Hal ${state.adminOrderPage}/${totalPages}</span><div class="flex gap-1"><button type="button" ${state.adminOrderPage <= 1 ? "disabled" : ""} onclick="state.adminOrderPage--; renderAdminOrders()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Prev</button><button type="button" ${state.adminOrderPage >= totalPages ? "disabled" : ""} onclick="state.adminOrderPage++; renderAdminOrders()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Next</button></div>`;
+        if ($("adminOrdersPager")) $("adminOrdersPager").innerHTML = `<span>Hal ${state.adminOrderPage}/${totalPages} (${list.length} order)</span><div class="flex gap-1"><button type="button" ${state.adminOrderPage <= 1 ? "disabled" : ""} onclick="state.adminOrderPage--; renderAdminOrders()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Prev</button><button type="button" ${state.adminOrderPage >= totalPages ? "disabled" : ""} onclick="state.adminOrderPage++; renderAdminOrders()" class="px-2 py-1 rounded bg-slate-100 disabled:opacity-40">Next</button></div>`;
       } catch (_) {}
     };
-    window.renderAdminOrders = window.renderAdminKasAndOrders;
 
     window.exportExcelReport = () => {
       try {
-        if (typeof XLSX === "undefined") return toast("Library XLSX belum siap.");
+        if (typeof XLSX === "undefined") return toast("Library XLSX belum dimuat.");
         const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.orders), "Orders");
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.topups.map(({ proof, ...rest }) => rest)), "Topups");
-        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.deposits.map(({ transferProof, ...rest }) => rest)), "Setoran");
-        XLSX.writeFile(wb, `OjekinWarga_${getWibDateKey(new Date()) || "report"}.xlsx`);
-        toast("File .XLSX berhasil diunduh!");
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.orders.map((o) => ({
+          ID: o.id,
+          Waktu_WIB: formatWibDateTime(o.createdAt),
+          Customer: o.customerName,
+          Driver: o.driverName || "-",
+          Toko: o.storeName || "-",
+          KM: o.km,
+          Ongkir: o.shipFare,
+          Biaya_Layanan: o.serviceFee,
+          Belanja_Menu: o.foodTotal,
+          Total: o.total,
+          Status: o.status
+        }))), "Orders");
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(state.deposits.map((d) => ({
+          ID: d.id,
+          Waktu_WIB: formatWibDateTime(d.createdAt),
+          Nama: d.userName,
+          Peran: d.role,
+          Nominal: d.amount,
+          Status: d.status
+        }))), "Pencairan");
+        XLSX.writeFile(wb, `Ojekin_Warga_45_${new Date().toISOString().slice(0, 10)}.xlsx`);
+        toast("Laporan .XLSX diunduh!");
       } catch (_) {
         toast("Gagal mengekspor .XLSX.");
       }
     };
 
-    // Master Render Loop
+    // Master Render
     function renderAll() {
       try {
         const u = me();
-        if (u && state.view === "home") state.view = u.role;
-        if (!u && ["customer", "driver", "merchant", "admin"].includes(state.view)) state.view = "home";
-        ["vHome", "vAuth", "vCustomer", "vDriver", "vMerchant", "vAdmin"].forEach((id) => toggle(id, false));
-        const map = { home: "vHome", auth: "vAuth", customer: "vCustomer", driver: "vDriver", merchant: "vMerchant", admin: "vAdmin" };
-        toggle(map[state.view] || "vHome", true);
-
+        toggle("vHome", state.view === "home");
+        toggle("vAuth", state.view === "auth");
+        toggle("vCustomer", state.view === "customer");
+        toggle("vDriver", state.view === "driver");
+        toggle("vMerchant", state.view === "merchant");
+        toggle("vAdmin", state.view === "admin");
         toggle("btnBackHome", state.view !== "home");
-        toggle("sessionBar", !!u);
+
         if (u) {
+          toggle("sessionBar", true);
           setTxt("sessName", u.name);
-          setTxt("sessRole", `Portal ${String(u.role || "").toUpperCase()} • ${u.phone || ""}`);
-          setTxt("sessBal", rp(u.role === "customer" ? u.balance : u.earnings));
+          setTxt("sessRole", `Portal ${String(u.role || "").toUpperCase()} • ${u.phone || "Pusat"}`);
+          setTxt("sessBal", u.role === "customer" ? rp(u.balance || 0) : u.role === "admin" ? "ADMIN" : rp(u.earnings || 0));
+        } else {
+          toggle("sessionBar", false);
+          forceHideCustomerDriverPopup(false);
         }
 
         const t = state.tariff || {};
-        setTxt("custTariffLiveNote", `Dasar ${rp(t.base)} + ${rp(t.perKm)}/km (Min ${rp(t.minFare)}) • Layanan ${t.servicePct}%`);
-        setTxt("drvTariffBanner", `Komisi App ${t.driverPct}% (Bersih Driver ${100 - Number(t.driverPct || 10)}%)`);
-        setTxt("merchTariffBanner", `Komisi App ${t.merchPct}% (Bersih Toko ${100 - Number(t.merchPct || 10)}%)`);
-        if ($("inTariffBase")) $("inTariffBase").value = t.base ?? 3000;
-        if ($("inTariffPerKm")) $("inTariffPerKm").value = t.perKm ?? 2000;
-        if ($("inTariffMin")) $("inTariffMin").value = t.minFare ?? 8000;
-        if ($("inTariffServicePct")) $("inTariffServicePct").value = t.servicePct ?? 5;
-        if ($("inTariffDriverPct")) $("inTariffDriverPct").value = t.driverPct ?? 10;
-        if ($("inTariffMerchPct")) $("inTariffMerchPct").value = t.merchPct ?? 10;
+        setTxt("custTariffLiveNote", `Dasar ${rp(t.base)} + ${rp(t.perKm)}/km (Min ${rp(t.minFare)}) • Layanan ${t.servicePct}% • OSRM Lintas Wilayah`);
+        setTxt("drvTariffBanner", `Komisi App ${t.driverPct}% (Pendapatan Bersih Driver ${100 - Number(t.driverPct || 10)}%)`);
+        setTxt("merchTariffBanner", `Skema Merchant Aktif: Komisi App ${t.merchPct}% (Pendapatan Bersih Toko ${100 - Number(t.merchPct || 10)}%)`);
 
         if ($("topupAccountsInfo")) {
-          $("topupAccountsInfo").innerHTML = state.topupAccounts.map((a) => `<div>• <b>${esc(a.provider)}</b>: <span class="font-mono font-bold">${esc(a.number)}</span> (${esc(a.holder)})</div>`).join("");
+          $("topupAccountsInfo").innerHTML = state.topupAccounts.map((a) => `<div>• <b>${esc(a.provider)}</b>: ${esc(a.number)} (a.n. ${esc(a.holder)})</div>`).join("");
         }
         if ($("selTopupMethod")) {
-          $("selTopupMethod").innerHTML = state.topupAccounts.map((a) => `<option value="${esc(a.provider)} - ${esc(a.number)}">${esc(a.provider)} (${esc(a.number)})</option>`).join("");
+          $("selTopupMethod").innerHTML = state.topupAccounts.map((a) => `<option value="${esc(a.provider)} (${esc(a.number)})">${esc(a.provider)} — ${esc(a.number)}</option>`).join("");
         }
 
-        if (u?.role === "customer") {
+        if (u?.role === "customer" && state.view === "customer") {
           setTxt("custBalText", rp(u.balance || 0));
-          updateFareDisplay();
           renderCartSummary();
-          renderCustomerCatalog();
+          updateFareDisplay();
           renderCustomerOrders();
-          renderRolePayouts("custPayoutsList", "customer");
+          renderPayoutListForRole("custPayoutsList", "customer");
+          renderCallCenterViews();
           renderCustomerDriverPopup();
         } else {
-          closeCustomerDriverPopup(false);
+          forceHideCustomerDriverPopup(false);
         }
 
-        if (u?.role === "driver") {
+        if (u?.role === "driver" && state.view === "driver") {
           setTxt("drvEarnText", rp(u.earnings || 0));
           renderDriverOrders();
-          renderRolePayouts("drvPayoutsList", "driver");
+          renderPayoutListForRole("drvPayoutsList", "driver");
+          renderCallCenterViews();
           if (state.activeDriverGuideOrderId) renderDriverGuideModal();
         } else {
           closeDriverGuideModal();
         }
 
-        if (u?.role === "merchant") {
+        if (u?.role === "merchant" && state.view === "merchant") {
           setTxt("merchEarnText", rp(u.earnings || 0));
           const mine = state.stores.filter((s) => s.merchantId === u.id);
-          const sOpts = mine.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("") || `<option value="">Belum ada toko</option>`;
-          if ($("selMenuStore")) $("selMenuStore").innerHTML = sOpts;
+          const myIds = new Set(mine.map((s) => s.id));
+          if ($("selMenuStore")) $("selMenuStore").innerHTML = mine.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
           if ($("selMerchPreviewStore")) {
-            const cur = $("selMerchPreviewStore").value;
-            $("selMerchPreviewStore").innerHTML = sOpts;
-            if (cur && [...$("selMerchPreviewStore").options].some((o) => o.value === cur)) $("selMerchPreviewStore").value = cur;
+            const prev = $("selMerchPreviewStore").value;
+            $("selMerchPreviewStore").innerHTML = mine.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+            if (prev && mine.some((s) => s.id === prev)) $("selMerchPreviewStore").value = prev;
           }
           if ($("merchStoresList")) {
-            $("merchStoresList").innerHTML = mine.map((s) => `<div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-3 flex items-center justify-between gap-2 text-xs"><div class="flex items-center gap-2.5 min-w-0">${s.photo ? `<img src="${s.photo}" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-amber-200" />` : ""}<div class="min-w-0"><div class="font-extrabold truncate">${esc(s.name)}</div><div class="text-[10.5px] text-slate-600 truncate">${esc(s.address)}</div></div></div><div class="flex gap-1 shrink-0"><button type="button" onclick="editStoreById('${esc(s.id)}')" class="px-2.5 py-1 rounded-xl bg-white border border-amber-300 font-extrabold text-[10px]">Edit</button><button type="button" onclick="deleteStoreById('${esc(s.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-600 text-white font-extrabold text-[10px]">Hapus</button></div></div>`).join("") || `<div class="text-xs text-slate-400 text-center py-3">Belum ada toko.</div>`;
+            $("merchStoresList").innerHTML = mine.map((s) => {
+              const encSid = encodeURIComponent(String(s.id || ""));
+              return `<div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-3 flex items-center justify-between gap-2 text-xs"><div><div class="font-extrabold text-slate-900">${esc(s.name)}</div><div class="text-[11px] text-slate-600">${esc(s.address)}</div></div><div class="flex gap-1 shrink-0"><button type="button" onclick="editStoreById(decodeURIComponent('${encSid}'))" class="px-2.5 py-1 rounded-xl bg-white border border-amber-300 font-extrabold text-[10.5px]">Edit</button><button type="button" onclick="deleteStoreById(decodeURIComponent('${encSid}'))" class="px-2.5 py-1 rounded-xl bg-rose-600 text-white font-extrabold text-[10.5px]">Delete</button></div></div>`;
+            }).join("") || `<div class="text-xs text-slate-400">Belum ada toko.</div>`;
           }
           if ($("merchOrdersList")) {
-            const ids = new Set(mine.map((s) => s.id));
-            const mOrd = state.orders.filter((o) => ids.has(o.storeId));
-            $("merchOrdersList").innerHTML = mOrd.map((o) => `<div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-3 text-xs space-y-1.5"><div class="flex justify-between"><div><span class="font-extrabold">${esc(o.id)}</span> • ${esc(o.status)}<div class="text-[10px] text-slate-500">${esc(formatWibDateTime(o.createdAt))}</div></div><span class="font-extrabold text-amber-800">${rp(o.merchNet || o.foodTotal || 0)}</span></div><div class="text-[11px] text-slate-700">${(o.items || []).map((i) => `${esc(i.name)} (${i.qty}x)`).join(", ")}</div>${o.driverId && !isOrderFinishedOrCancelled(o.status) ? `<button type="button" onclick="openOrderChat('${esc(o.id)}','driver_merch')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-white text-[10px] font-extrabold">Chat Driver (${esc(o.driverName)})</button>` : ""}</div>`).join("") || `<div class="text-xs text-slate-400 text-center py-4">Belum ada order toko.</div>`;
+            const mOrd = state.orders.filter((o) => myIds.has(o.storeId));
+            $("merchOrdersList").innerHTML = mOrd.map((o) => `<div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-3 space-y-1.5 text-xs"><div class="flex justify-between"><div><div class="font-extrabold">${esc(o.id)} • ${esc(o.customerName)}</div><div class="text-[10px] text-slate-500">${esc(formatWibDateTime(o.createdAt))}</div><span class="text-[10px] font-extrabold text-amber-900">${esc(o.status)}</span></div><div class="font-extrabold text-emerald-700">${rp(o.merchNet || 0)}</div></div><div class="text-[11px] text-slate-700">${(o.items || []).map((i) => `${esc(i.name)} (${i.qty}x)`).join(", ")}</div>${o.driverId ? `<button type="button" onclick="openOrderChat('${esc(o.id)}','driver_merch')" class="px-2.5 py-1 rounded-xl bg-amber-500 text-white text-[10px] font-extrabold">Chat Driver</button>` : ""}</div>`).join("") || `<div class="text-xs text-slate-400 text-center py-4">Belum ada order masuk.</div>`;
           }
           renderMerchantMenuPreview();
-          renderRolePayouts("merchPayoutsList", "merchant");
+          renderPayoutListForRole("merchPayoutsList", "merchant");
+          renderCallCenterViews();
         }
 
-        if (u?.role === "admin") {
+        if (u?.role === "admin" && state.view === "admin") {
+          if ($("inTariffBase")) $("inTariffBase").value = t.base ?? 3000;
+          if ($("inTariffPerKm")) $("inTariffPerKm").value = t.perKm ?? 2000;
+          if ($("inTariffMin")) $("inTariffMin").value = t.minFare ?? 8000;
+          if ($("inTariffServicePct")) $("inTariffServicePct").value = t.servicePct ?? 5;
+          if ($("inTariffDriverPct")) $("inTariffDriverPct").value = t.driverPct ?? 10;
+          if ($("inTariffMerchPct")) $("inTariffMerchPct").value = t.merchPct ?? 10;
           renderAdminTopups();
           renderAdminUsers();
+          renderCallCenterViews();
           renderAdminSetoran();
           renderAdminBatch();
-          renderAdminKasAndOrders();
+          renderAdminKas();
+          renderAdminOrders();
         }
-
-        renderCallCenterWidgets();
-        if ($("modalChat") && !$("modalChat").classList.contains("hidden")) renderChatMessages();
-        evaluateAlarms();
       } catch (err) {
         console.warn("renderAll:", err);
       }
     }
 
-    // Firestore Real-Time Listeners with Safe Guards
-    function bindCloudListeners() {
+    // Real-time Firestore Listeners
+    function listenCol(colName, onData) {
       try {
-        const bind = (col, onList) => {
-          onSnapshot(collection(db, col), (snap) => {
-            try {
-              setTxt("cloudStatus", "Cloud Aktif • aplikasi-toko-1ff5f");
-              const d = $("cloudDot");
-              if (d) d.className = "w-2 h-2 rounded-full bg-emerald-500";
-              onList(snap.docs.map((x) => ({ id: x.id, ...(x.data() || {}) })));
-              renderAll();
-            } catch (_) {}
-          }, () => {
-            try {
-              setTxt("cloudStatus", "Mode Lokal / Sinkronisasi");
-              const d = $("cloudDot");
-              if (d) d.className = "w-2 h-2 rounded-full bg-amber-400";
-            } catch (_) {}
-          });
-        };
+        onSnapshot(
+          collection(db, colName),
+          (snap) => {
+            const rows = [];
+            snap.forEach((d) => rows.push({ id: d.id, ...(d.data() || {}) }));
+            setTxt("cloudStatus", "Cloud: aplikasi-toko-1ff5f (Live)");
+            if ($("cloudDot")) $("cloudDot").className = "w-2 h-2 rounded-full bg-emerald-400";
+            onData(rows);
+          },
+          () => {
+            setTxt("cloudStatus", "Cloud: Mode Offline");
+            if ($("cloudDot")) $("cloudDot").className = "w-2 h-2 rounded-full bg-rose-500";
+          }
+        );
+      } catch (_) {}
+    }
 
-        bind(COLS.users, (list) => { state.users = list; });
-        bind(COLS.orders, (list) => { state.orders = list; });
-        bind(COLS.stores, (list) => { state.stores = list; });
-        bind(COLS.menus, (list) => { state.menus = list; });
-        bind(COLS.topups, (list) => { state.topups = list; });
-        bind(COLS.deposits, (list) => { state.deposits = list; });
+    listenCol(COLS.users, (rows) => {
+      state.users = rows;
+      const cur = me();
+      if (cur && cur.role !== "admin" && state.sessionToken) {
+        if (cur.activeSessionId && cur.activeSessionId !== state.sessionToken) {
+          toast("Sesi akun ini telah diambil alih / dilepas.");
+          state.userId = "";
+          state.sessionToken = "";
+          try {
+            sessionStorage.removeItem(TAB_KEY);
+            sessionStorage.removeItem(TAB_KEY + "_tok");
+          } catch (_) {}
+          state.view = "home";
+        }
+      }
+      renderAll();
+    });
 
-        bind(COLS.config, (docs) => {
-          docs.forEach((item) => {
-            if (item.id === "tariff") state.tariff = { ...state.tariff, ...item };
-            if (item.id === "admin_security" && item.adminPin) state.adminPin = String(item.adminPin);
-            if (item.id === "topup_accounts" && Array.isArray(item.items)) state.topupAccounts = item.items;
-            if (item.id === "callcenters" && Array.isArray(item.items)) state.callCenters = item.items;
-          });
-        });
+    listenCol(COLS.sessions, (rows) => {
+      state.sessions = rows;
+      const cur = me();
+      if (cur && cur.role !== "admin" && state.sessionToken) {
+        const mySes = rows.find((s) => s.id === cur.id);
+        if (mySes && mySes.token && mySes.token !== state.sessionToken) {
+          toast("Sesi login Anda berakhir karena login baru atau di-reset Admin.");
+          state.userId = "";
+          state.sessionToken = "";
+          try {
+            sessionStorage.removeItem(TAB_KEY);
+            sessionStorage.removeItem(TAB_KEY + "_tok");
+          } catch (_) {}
+          state.view = "home";
+        }
+      }
+      renderAll();
+    });
 
-        bind(COLS.chats, (list) => {
-          const prev = state.chats;
-          state.chats = list;
-          const u = me();
-          if (!u) return;
-          list.forEach((m) => {
-            if (!state.seenChatIds.has(m.id)) {
-              state.seenChatIds.add(m.id);
-              if (prev.length > 0 && m.senderId !== u.id) {
-                startAlarmLoop(`Pesan Baru dari ${m.senderName || "Warga"}`, m.text || "", { type: "chat", orderId: m.orderId, channel: m.channel || "cust_driver" });
+    listenCol(COLS.orders, (rows) => {
+      state.orders = rows;
+      renderAll();
+      evaluateAlarms();
+    });
+
+    listenCol(COLS.stores, (rows) => {
+      state.stores = rows;
+      renderAll();
+    });
+
+    listenCol(COLS.menus, (rows) => {
+      state.menus = rows;
+      renderAll();
+    });
+
+    listenCol(COLS.topups, (rows) => {
+      state.topups = rows;
+      renderAll();
+      evaluateAlarms();
+    });
+
+    listenCol(COLS.deposits, (rows) => {
+      state.deposits = rows;
+      renderAll();
+    });
+
+    listenCol(COLS.config, (rows) => {
+      rows.forEach((r) => {
+        if (r.id === "tariff") state.tariff = { ...state.tariff, ...r };
+        if (r.id === "admin_security" && r.adminPin) state.adminPin = String(r.adminPin);
+        if (r.id === "topup_accounts" && Array.isArray(r.items)) state.topupAccounts = r.items;
+        if (r.id === "call_centers" && Array.isArray(r.items)) state.callCenters = r.items;
+      });
+      renderAll();
+    });
+
+    listenCol(COLS.chats, (rows) => {
+      const prev = state.chats.length > 0;
+      state.chats = rows;
+      const u = me();
+      if (prev && u) {
+        rows.forEach((m) => {
+          if (!state.seenChatIds.has(m.id)) {
+            state.seenChatIds.add(m.id);
+            if (m.senderId !== u.id) {
+              const ord = state.orders.find((o) => o.id === m.orderId);
+              if (ord && !isOrderFinishedOrCancelled(ord.status)) {
+                startAlarmLoop(`Chat Baru dari ${m.senderName}`, `${m.orderId}: ${m.text}`, { type: "chat", orderId: m.orderId, channel: m.channel || "cust_driver" });
               }
             }
-          });
-        });
-
-        bind(COLS.calls, (list) => {
-          state.calls = list;
-          const u = me();
-          if (!u) return;
-          const inc = list.find((c) => c.calleeId === u.id && c.status === "ringing" && !state.seenCallIds.has(c.id));
-          if (inc) {
-            state.seenCallIds.add(inc.id);
-            activeCallId = inc.id;
-            setTxt("callPeerName", inc.callerName || "Panggilan Masuk");
-            setTxt("callStatusText", "Panggilan Suara Masuk...");
-            toggle("callIncomingActions", true);
-            toggle("callActiveActions", false);
-            if ($("linkFallbackTel")) $("linkFallbackTel").href = `tel:${String(inc.callerPhone || "").replace(/\D/g, "")}`;
-            toggle("modalCall", true);
-          }
-          if (activeCallId) {
-            const cur = list.find((c) => c.id === activeCallId);
-            if (cur?.status === "connected" && rtcPeer && !rtcPeer.currentRemoteDescription && cur.answer) {
-              rtcPeer.setRemoteDescription(new RTCSessionDescription(cur.answer)).catch(() => {});
-              setTxt("callStatusText", "Terhubung");
-              startCallClock();
-            } else if (!cur || cur.status === "ended") {
-              endVoiceCall(false);
-            }
           }
         });
-      } catch (err) {
-        console.warn("bindCloudListeners:", err);
+      } else {
+        rows.forEach((m) => state.seenChatIds.add(m.id));
       }
-    }
+      if (!$("modalChat")?.classList.contains("hidden")) renderChatMessages();
+    });
 
-    try {
-      setTxt("btnGlobalAlarm", state.alarmSilent ? "Alarm: Silent" : "Alarm: Aktif");
-      setTxt("btnMerchAlarmMode", state.alarmSilent ? "Alarm: Silent" : "Alarm: Aktif");
-      bindCloudListeners();
-      renderAll();
-    } catch (err) {
-      console.warn("Init:", err);
+    listenCol(COLS.calls, (rows) => {
+      state.calls = rows;
+      const u = me();
+      if (!u) return;
+      const inc = rows.find((c) => c.calleeId === u.id && c.status === "ringing");
+      if (inc && !state.seenCallIds.has(inc.id)) {
+        state.seenCallIds.add(inc.id);
+        activeCallId = inc.id;
+        setTxt("callPeerName", inc.callerName || "Panggilan Masuk");
+        setTxt("callStatusText", "Panggilan Suara Masuk...");
+        toggle("callIncomingActions", true);
+        toggle("callActiveActions", false);
+        if ($("linkFallbackTel")) $("linkFallbackTel").href = `tel:${String(inc.callerPhone || "").replace(/\D/g, "")}`;
+        toggle("modalCall", true);
+        playBeepTone(960, 0.35);
+      }
+      if (activeCallId) {
+        const cur = rows.find((c) => c.id === activeCallId);
+        if (cur?.status === "connected" && rtcPeer && !rtcPeer.currentRemoteDescription && cur.answer) {
+          rtcPeer.setRemoteDescription(new RTCSessionDescription(cur.answer)).catch(() => {});
+          setTxt("callStatusText", "Terhubung");
+          startCallClock();
+        }
+        if (cur?.status === "ended") endVoiceCall(false);
+      }
+    });
+
+    // Release session lock on page close / reload
+    window.addEventListener("pagehide", () => {
+      if (state.userId && state.userId !== "master_admin") {
+        releaseSessionLock(state.userId, state.sessionToken);
+      }
+    });
+    window.addEventListener("beforeunload", () => {
+      if (state.userId && state.userId !== "master_admin") {
+        releaseSessionLock(state.userId, state.sessionToken);
+      }
+    });
+
+    const alarmLbl = state.alarmSilent ? "Alarm: Silent" : "Alarm: Aktif";
+    setTxt("btnGlobalAlarm", alarmLbl);
+    setTxt("btnMerchAlarmMode", alarmLbl);
+    if (state.userId && state.userId !== "master_admin" && state.sessionToken) {
+      startSessionHeartbeat();
     }
+    renderAll();
   </script>
 </body>
 </html>
